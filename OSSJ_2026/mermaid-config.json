@@ -1,0 +1,15 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "DejaVu Sans",
+    "fontSize": "22px",
+    "primaryColor": "#ffe4f1",
+    "primaryTextColor": "#301020",
+    "primaryBorderColor": "#ab1d60",
+    "lineColor": "#84516a",
+    "secondaryColor": "#fff7fb",
+    "tertiaryColor": "#ffcee5",
+    "edgeLabelBackground": "#fff4fa"
+  },
+  "flowchart": {"curve": "linear", "nodeSpacing": 35, "rankSpacing": 40, "htmlLabels": false}
+}

@@ -1,0 +1,6 @@
+flowchart LR
+  P["Prepared input"] --> S["Saved submission attempt"]
+  S --> K{"Outcome known?"}
+  K -->|Yes| W["Watch saved run"]
+  K -->|No| R["Reconcile attempt"]
+  R --> W

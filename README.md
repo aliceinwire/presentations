@@ -17,6 +17,16 @@ You can still run `make` inside an individual presentation directory to work on 
 Both build paths use `.marprc.yml`, which enables the local SVG diagrams needed
 for PDF export. Marp CLI and a supported browser must be installed.
 
+## Open Source Summit Japan 2026
+
+`OSSJ_2026/` contains **Beyond Pass/Fail: Kernel Testing for Developers,
+Applications, AI**, with speaker notes, Mermaid diagrams and a CIP selftest
+report example. Build it with `make -C OSSJ_2026`.
+
+The Markdown comments contain the speaker notes. A separate copy and build
+instructions are in `OSSJ_2026/notes/`. The report is available in Markdown and
+HTML under `OSSJ_2026/examples/` and is published alongside the slides.
+
 ## LPC 2026
 
 `LPC_2026_MC/` contains the kci-dev presentation for the Kernel Testing &

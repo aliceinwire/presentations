@@ -1,0 +1,6 @@
+flowchart LR
+  R["Comparison report"] --> I{"Incomplete?"}
+  I -->|Yes| E["Exit 2: incomplete or error"]
+  I -->|No| P{"Selected category present?"}
+  P -->|Yes| F["Exit 1: policy triggered"]
+  P -->|No| S["Exit 0: policy clear"]

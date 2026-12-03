@@ -34,7 +34,7 @@ KernelCI produces evidence about kernels. The useful outcome for a developer is 
 
 I created kci-dev to make KernelCI accessible in a developer's workflow. This year I have been extending that work into a reusable Python interface and shared result interpretation. I will show how those pieces support command-line users, applications, and agents, using recorded examples from stable and CIP kernels.
 
-The published session title is “Beyond Pass/Fail: Kernel Testing for Developers, Applications, AI”. The conference slot is 40 minutes. This deck is paced for approximately 35 minutes plus questions. Development status is dated 30 November 2026. Historical examples retain their collection dates.
+The published session title is “Beyond Pass/Fail: Kernel Testing for Developers, Applications, AI”. The conference slot is 40 minutes. This deck is paced for approximately 35 minutes plus questions. Development status is dated 3 December 2026. Historical examples retain their collection dates.
 
 Sources:
 Session details: https://www.cybertrust.co.jp/info/2026/1118-open-source-summit-japan.html
@@ -76,7 +76,7 @@ Author and project roles: https://www.cybertrust.co.jp/blog/linux-learning/kerne
 
 **A maintainer still owns the patch or release decision.**
 
-<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/libs/regression.py">Regression service</a></div>
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/libs/regression.py">Regression service</a></div>
 
 <!--
 Think of a maintainer preparing a stable update or reviewing a patch series. A red result can be a new kernel problem, an existing problem, a failed test build, or a problem in the testing infrastructure. A green result can cover only part of the intended work.
@@ -84,7 +84,7 @@ Think of a maintainer preparing a stable update or reviewing a patch series. A r
 The central question is what changed for this kernel under comparable conditions. I will first show why a status label needs context. Then we will look at the shared library and two applications that use it. Finally, we will see how MCP exposes the same operations to an agent. The goal is to give each consumer enough evidence to reach a consistent, appropriately limited conclusion.
 
 Sources:
-Regression service: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/libs/regression.py
+Regression service: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/libs/regression.py
 -->
 
 ---
@@ -99,23 +99,24 @@ Regression service: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf
 | September | RegressionReport, #307 | Shared classification and CI gates |
 | September–October | Release review and Patchwork tools | Concrete applications of the API |
 | October | v0.1.12 and configuration fix, #327 | Released reports, more reliable routing |
-| November | Missing-issue reporting, #330 | Open fix for incomplete triage reports |
+| December | Shared reports and MCP, #330 / #332 | Six more tools and explicit tool hints |
 
-<div class="sources"><a href="https://github.com/kernelci/kci-dev/pull/277">Python API</a> <a href="https://github.com/kernelci/kci-dev/pull/307">RegressionReport</a> <a href="https://github.com/kernelci/kci-dev/releases/tag/v0.1.12">v0.1.12</a> <a href="https://github.com/kernelci/kci-dev/pull/327">Configuration</a> <a href="https://github.com/kernelci/kci-dev/pull/330">Open issue-report fix</a></div>
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/pull/277">Python API</a> <a href="https://github.com/kernelci/kci-dev/pull/307">RegressionReport</a> <a href="https://github.com/kernelci/kci-dev/releases/tag/v0.1.12">v0.1.12</a> <a href="https://github.com/kernelci/kci-dev/pull/327">Configuration</a> <a href="https://github.com/kernelci/kci-dev/pull/330">Shared reports</a> <a href="https://github.com/kernelci/kci-dev/pull/332">Tool hints</a></div>
 
 <!--
 The Python API merged on 3 July. It exposes KernelCIClient and a command-compatible helper, run_command. The shared regression-report service merged on 3 September and shipped in v0.1.12 on 23 October.
 
-The release-review and Patchwork applications make the API's value visible in complete workflows. I also worked on reliability around the interfaces, including the compare and gate configuration fix merged on 30 October. That fix is on main after v0.1.12, so it should not be described as part of the release.
+The release-review and Patchwork applications make the API's value visible in complete workflows. I also worked on reliability around the interfaces, including the compare and gate configuration fix merged on 30 October. That fix is on main after v0.1.12.
 
-The most recent public pull request shown here is #330, opened on 25 November. It remains open as of 30 November. Its proposed behavior is to report missing issue associations correctly and preserve meaningful JSON and error behavior.
+On 3 December, #330 merged the shared checkout issue reports and six MCP tools. The CLI and MCP now use the same Python methods for missing and new issues. MCP also exposes the existing tree report and hardware build, boot and test methods. #332 adds explicit annotations for read-only and action tools. These additions are on main after v0.1.12.
 
 Sources:
 Python API: https://github.com/kernelci/kci-dev/pull/277
 RegressionReport: https://github.com/kernelci/kci-dev/pull/307
 v0.1.12: https://github.com/kernelci/kci-dev/releases/tag/v0.1.12
 Configuration: https://github.com/kernelci/kci-dev/pull/327
-Open issue-report fix: https://github.com/kernelci/kci-dev/pull/330
+Shared reports: https://github.com/kernelci/kci-dev/pull/330
+Tool hints: https://github.com/kernelci/kci-dev/pull/332
 -->
 
 ---
@@ -216,7 +217,7 @@ Suite-result implementation: https://github.com/kernelci/kernelci-core/blob/a258
 
 `KernelCIClient` retrieves evidence. `RegressionReport` classifies it.
 
-<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/api.py">Public client</a> <a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/libs/regression.py">Pure classifier</a> <a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/mcp/tools_dashboard.py">MCP comparison</a></div>
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/api.py">Public client</a> <a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/libs/regression.py">Pure classifier</a> <a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/mcp/tools_dashboard.py">MCP comparison</a></div>
 
 <!--
 The architecture connects several user interfaces to a common Python layer. The CLI comparison and gate, the release-review application, and the MCP compare_checkouts tool all use the public client. KernelCIClient fetches the requested result sets and can use RegressionReport to classify them.
@@ -226,9 +227,9 @@ RegressionReport itself has no HTTP or Click dependencies. That separation makes
 The public client also exposes other operations, including Maestro submission and KCIDB reporting. The diagram concentrates on comparison. It does not imply that every application has identical policy, identical collection rules, or identical coverage requirements.
 
 Sources:
-Public client: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/api.py
-Pure classifier: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/libs/regression.py
-MCP comparison: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/mcp/tools_dashboard.py
+Public client: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/api.py
+Pure classifier: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/libs/regression.py
+MCP comparison: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/mcp/tools_dashboard.py
 -->
 
 ---
@@ -240,30 +241,34 @@ MCP comparison: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4b
 ```python
 from kcidev import KernelCIClient
 
-client = KernelCIClient()
-summary = client.get_summary(
-    origin="maestro",
+checkout = dict(
+    origin="maestro", tree="cip",
     giturl="https://git.kernel.org/pub/scm/linux/kernel/git/cip/linux-cip.git",
     branch="linux-5.10.y-cip",
     commit="bd8b111cdf1d9897bf4d826b7305a9c16bfe5f71",
 )
+client = KernelCIClient()
+missing = client.get_missing_issues(**checkout, kind="all")
+new = client.get_new_issues(**checkout)
 ```
 
-Python data and recoverable `KciDevError` exceptions.\
-Public Dashboard queries need no submission token.
+Shared checkout reports return Python lists.\
+Lookup failures raise `KciDevError`.
 
-<div class="sources"><a href="https://github.com/kernelci/kci-dev/pull/277">Library contribution</a> <a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/api.py">API and error behavior</a></div>
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/pull/330">Shared report contribution</a> <a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/api.py">API and error behavior</a></div>
 
 <!--
-This is a concrete read-only query for the CIP revision we just examined. An application imports KernelCIClient, selects a repository, branch, origin and exact commit, and receives Python data.
+This example selects the historical CIP revision explicitly, including its tree name. It illustrates the shared issue-report methods merged in #330. It is a query example, not a new capture of that checkout's results.
 
-The application does not need to parse a human-readable terminal table. Recoverable client failures use KciDevError, so the application can distinguish an unsuccessful request from a valid empty response and decide how to present or retry it.
+get_missing_issues checks build and boot results whose status is not PASS and returns only those with a confirmed empty issue lookup. kind can select builds, boots or both. Each entry retains its original status, checkout coordinates, result ID and Dashboard link.
 
-For integrations that need existing command behavior, run_command remains available. New integrations should use the public client methods where possible. A query that succeeds today can fail later because the service is unavailable or the data is no longer retained, so useful reports preserve the inputs and collection time.
+get_new_issues returns tracked issue versions whose first incident matches the exact repository, branch, tree and commit. The methods raise KciDevError for failed or malformed lookups, so a caller can distinguish a valid empty list from a collection failure. A failed later lookup does not return an earlier partial report as success.
+
+The commit argument is a hash. If tree is omitted, the client resolves a unique matching tree name and rejects missing or ambiguous matches. Giving tree explicitly is useful when querying a historical checkout. These queries use the configured Dashboard API and need no Maestro submission token.
 
 Sources:
-Library contribution: https://github.com/kernelci/kci-dev/pull/277
-API and error behavior: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/api.py
+Shared report contribution: https://github.com/kernelci/kci-dev/pull/330
+API and error behavior: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/api.py
 -->
 
 ---
@@ -284,7 +289,7 @@ Each execution is matched using:
 
 Result IDs remain attached as links back to the evidence.
 
-<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/libs/regression.py">Identity implementation</a></div>
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/libs/regression.py">Identity implementation</a></div>
 
 <!--
 Comparing only a test name would mix unrelated environments. The shared report keeps the result kind, origin, platform, architecture, compiler, configuration and path. Builds, boots and tests are processed separately. Within each kind, the remaining identity fields determine the comparison groups.
@@ -294,7 +299,7 @@ The result IDs themselves are not the stable identity across revisions. They ide
 There are limits. Unknown metadata can weaken matching, and this identity does not encode every environmental factor such as firmware or a lab device's transient state. A classification is an investigation signal with provenance, rather than proof of the physical cause.
 
 Sources:
-Identity implementation: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/libs/regression.py
+Identity implementation: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/libs/regression.py
 -->
 
 ---
@@ -314,7 +319,7 @@ Identity implementation: https://github.com/kernelci/kci-dev/blob/5ce34218c564dc
 
 History can refine the classification. These labels do not prove cause.
 
-<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/libs/regression.py">Classification and precedence</a></div>
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/libs/regression.py">Classification and precedence</a></div>
 
 <!--
 These are the six categories in RegressionReport. The table gives the usual transitions, while the backup slide records the exact precedence rules. A valid history classification can affect whether a matching failure is considered a regression, and an unstable history classification takes priority for matched results.
@@ -324,7 +329,7 @@ The word unstable needs care. The implementation also uses it for status changes
 Unchanged matching passes are omitted from the report's change list. Applications that need total execution counts must retain the underlying observations. Counts in the report are classified executions, not counts of unique confirmed kernel bugs.
 
 Sources:
-Classification and precedence: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/libs/regression.py
+Classification and precedence: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/libs/regression.py
 -->
 
 ---
@@ -344,7 +349,7 @@ Illustrative input: one identity, two observations per revision
 
 Occurrence indexes preserve multiplicity. They do not establish physical retry lineage.
 
-<div class="sources"><a href="https://github.com/kernelci/kci-dev/pull/307">Duplicate preservation</a> <a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/libs/regression.py">Pairing algorithm</a></div>
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/pull/307">Duplicate preservation</a> <a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/libs/regression.py">Pairing algorithm</a></div>
 
 <!--
 If results are reduced to one dictionary entry per identity, a repeated execution can overwrite another execution. My regression-report service groups observations and retains an occurrence index, preserving both results in this illustrative example.
@@ -355,7 +360,7 @@ This distinction matters for interpretation. Two failed observations do not auto
 
 Sources:
 Duplicate preservation: https://github.com/kernelci/kci-dev/pull/307
-Pairing algorithm: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/libs/regression.py
+Pairing algorithm: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/libs/regression.py
 -->
 
 ---
@@ -369,7 +374,7 @@ Pairing algorithm: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9
 An exit code of `0` means the selected category policy did not trigger.\
 Required coverage needs its own definition.
 
-<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/subcommands/results/__init__.py">Gate implementation</a></div>
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/subcommands/results/__init__.py">Gate implementation</a></div>
 
 <!--
 The gate handles incomplete evidence before evaluating the selected failure categories. An incomplete comparison or command error exits with code two. A complete report containing a selected category exits with code one. Otherwise the command exits zero.
@@ -379,7 +384,7 @@ The default failure category is regression. A caller may also choose missing or 
 Zero has a limited meaning: none of the selected categories triggered the policy for the observations collected. It cannot establish that every required test ran, because the current report has no independent declaration of the required test set.
 
 Sources:
-Gate implementation: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/subcommands/results/__init__.py
+Gate implementation: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/subcommands/results/__init__.py
 -->
 
 ---
@@ -402,7 +407,7 @@ kci-dev results gate \
 
 The example variables are inputs supplied by the calling workflow.
 
-<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/subcommands/results/__init__.py">Gate options</a> <a href="https://github.com/kernelci/kci-dev/pull/327">Configuration fix</a></div>
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/subcommands/results/__init__.py">Gate options</a> <a href="https://github.com/kernelci/kci-dev/pull/327">Configuration fix</a></div>
 
 <!--
 Here the workflow supplies explicit baseline and candidate hashes instead of relying on the latest two tested checkouts. Adjacent entries in a testing history are not necessarily adjacent Git commits.
@@ -412,7 +417,7 @@ The command emits a structured report and communicates the gate outcome through 
 This example selects regression and missing. It illustrates the policy mechanism rather than prescribing one universal release rule. The compare and gate configuration fix in #327 is on main after v0.1.12, so deployments using explicit settings or instances should select a revision containing it.
 
 Sources:
-Gate options: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/subcommands/results/__init__.py
+Gate options: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/subcommands/results/__init__.py
 Configuration fix: https://github.com/kernelci/kci-dev/pull/327
 -->
 
@@ -431,7 +436,7 @@ Configuration fix: https://github.com/kernelci/kci-dev/pull/327
 
 An empty change list cannot answer all four questions.
 
-<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/api.py">Core comparison</a> <a href="https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/client.py">Release-review adapter</a></div>
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/api.py">Core comparison</a> <a href="https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/client.py">Release-review adapter</a></div>
 
 <!--
 There are two different sources of incompleteness: the tool may fail to retrieve evidence, or the available evidence may not cover the required work. A successful request can still return no useful executions for the question we intended to ask.
@@ -441,7 +446,7 @@ In current kci-dev, compare_results marks history request failures and certain i
 The release-review application adds a head check and records collection limitations. That is a useful application-level protection and a candidate for a shared guarantee. We should keep the implemented protections separate from the additional coverage contract we still need.
 
 Sources:
-Core comparison: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/api.py
+Core comparison: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/api.py
 Release-review adapter: https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/client.py
 -->
 
@@ -692,7 +697,7 @@ The packaged MCP tool calls the public client directly.
 
 Discover the tools exposed by the deployed server.
 
-<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/mcp/tools_dashboard.py">Registered MCP comparison tool</a> <a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/docs/mcp.md">MCP documentation</a> <a href="https://github.com/kernelci/kci-dev/pull/278">MCP contribution</a></div>
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/mcp/tools_dashboard.py">Registered MCP comparison tool</a> <a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/docs/mcp.md">MCP documentation</a> <a href="https://github.com/kernelci/kci-dev/pull/278">MCP contribution</a></div>
 
 <!--
 MCP is another interface to the public client. In the inspected source, compare_checkouts calls KernelCIClient.compare_results and returns the report, including duplicate occurrences and the incomplete flag. The model does not need to invent its own regression classification from a screenshot or aggregate counts.
@@ -702,9 +707,75 @@ This tool is part of the packaged server's registered read-only tools. A hosted 
 The MCP server was contributed by Ben Copeland and builds on the Python API I introduced. Clients discover the tools exposed by the deployed server through MCP.
 
 Sources:
-Registered MCP comparison tool: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/mcp/tools_dashboard.py
-MCP documentation: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/docs/mcp.md
+Registered MCP comparison tool: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/mcp/tools_dashboard.py
+MCP documentation: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/docs/mcp.md
 MCP contribution: https://github.com/kernelci/kci-dev/pull/278
+-->
+
+---
+
+<!-- _class: table -->
+
+## Checkout issue reports
+
+| MCP tool | What it returns |
+| :--- | :--- |
+| `list_missing_issues` | Non-PASS builds and boots with no associated issue |
+| `list_new_issues` | Tracked issue versions first observed on this exact checkout |
+
+Both call the shared `KernelCIClient` report methods.\
+The CLI uses them through `results issues --missing` and `--new`.
+
+Lookup failures return errors. Check `matched` before concluding no matches.
+
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/api.py">Shared Python methods</a> <a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/mcp/tools_dashboard.py">MCP issue tools</a> <a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/subcommands/results/__init__.py">CLI issue reports</a></div>
+
+<!--
+These two MCP tools reuse get_missing_issues and get_new_issues. Both require a repository URL, branch and commit hash, with optional origin, architecture and tree. Supplying tree avoids ambiguous tree resolution.
+
+Missing issues means missing associations for non-PASS build and boot results. The report preserves the source status, including values other than FAIL. It excludes passing results and includes an entry only after the related-issue lookup confirms an empty list. kind selects builds, boots or all, with all as the default.
+
+New issues are already tracked issue versions. Their first-incident metadata must match the selected repository, branch, tree, commit and issue version. Missing metadata does not establish newness. The shared checkout report deduplicates issue ID and version pairs. These meanings differ from RegressionReport's new and missing categories, which describe executions present on only one side of a comparison.
+
+MCP returns a results page for missing issues and an issues page for new issues. limit defaults to 20, offset to 0, and fields can project the returned entries. Pagination happens after the complete checkout scan, so a small page does not bound upstream work. The CLI --json form returns one array, including [] for a successful empty report. Lookup failures propagate instead of yielding a misleading partial success.
+
+Sources:
+Shared Python methods: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/api.py
+MCP issue tools: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/mcp/tools_dashboard.py
+CLI issue reports: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/subcommands/results/__init__.py
+-->
+
+---
+
+<!-- _class: table -->
+
+## Tree history and hardware results
+
+| MCP tool | Question it supports |
+| :--- | :--- |
+| `get_tree_report` | What changed across this tree's recent history? |
+| `get_hardware_builds` | Which builds ran for this hardware? |
+| `get_hardware_boots` | Which boot results did it produce? |
+| `get_hardware_tests` | Which test results did it produce? |
+
+Tree history defaults to 24 hours and history size 10.\
+Hardware results cover the last 7 days, with status and lab filters.
+
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/mcp/tools_dashboard.py">MCP report tools</a> <a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/api.py">Shared client methods</a> <a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/docs/mcp.md">Query controls</a></div>
+
+<!--
+These four tools expose existing KernelCIClient methods through MCP. get_tree_report returns the Dashboard report unchanged, including checkout metadata, status summaries, build issues, possible regressions, fixed regressions and unstable tests with their histories. It uses repository URL and branch, with an optional test_path list such as ["boot", "ltp.%"].
+
+The tree-report defaults are history_size 10, max_age_in_hours 24 and min_age_in_hours 0. History size must be from 2 to 100. The maximum age is from 1 to 720 hours, and minimum age must be nonnegative and smaller than maximum age. These inputs bound the query window but do not impose a total response-size cap. Use compare_checkouts when the question needs an exact baseline and candidate.
+
+For hardware, discover names with list_hardware. The build, boot and test tools retrieve the last seven days from the corresponding client method. status accepts pass, fail, inconclusive or all, and lab filters by lab. Each response has its named builds, boots or tests page, total before filtering and matched after filtering. A missing lab match can report labs_present. The existing get_hardware_summary provides aggregate context.
+
+Hardware limit defaults to 20 and ranges from 0 to 100, with offset and optional fields projection. Filtering and pagination happen after retrieval from the Dashboard. This constrains the returned page, while backend retrieval can still be large.
+
+Sources:
+MCP report tools: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/mcp/tools_dashboard.py
+Shared client methods: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/api.py
+Query controls: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/docs/mcp.md
 -->
 
 ---
@@ -713,29 +784,31 @@ MCP contribution: https://github.com/kernelci/kci-dev/pull/278
 
 ## An evidence-led MCP investigation
 
-**Example request**
-
 “Compare these revisions, show the new failures, and explain which conclusions the evidence supports.”
 
 | Step | Tool or evidence |
 | :--- | :--- |
 | Select the revisions | `list_trees`, `list_commits` |
-| Obtain classifications | `compare_checkouts`, where exposed |
-| Inspect a candidate | `get_build`, `get_test`, known issues |
-| Explain the result | Linked logs, artifacts and collection limits |
+| Compare the checkouts | `compare_checkouts` |
+| Find issue context | `list_missing_issues`, `list_new_issues` |
+| Explain a candidate | `get_build`, `get_test`, linked logs and artifacts |
 
-<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/docs/mcp.md">MCP tools and response limits</a> <a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/mcp/tools_dashboard.py">Tool implementations</a></div>
+Discover which tools the deployed server exposes before the demonstration.
+
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/docs/mcp.md">MCP tools and response limits</a> <a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/mcp/tools_dashboard.py">Tool implementations</a></div>
 
 <!--
-This is a suggested demonstration request, not a transcript of a live run. The first step establishes the exact repository, branch, origin and commits. The comparison tool then provides the shared classification when the deployed server exposes it.
+This is a suggested demonstration request, not a transcript of a live run. The first step establishes the exact repository, branch, origin and commits. compare_checkouts provides the shared classification when the deployed server exposes it.
 
-The agent can inspect individual result IDs, retrieve known issues and follow the log or artifact links. Logs are bounded and may be truncated. The relevant compiler error may be outside the returned excerpt or in a different artifact, as the CIP selftest example illustrates.
+The issue-report tools add context for the selected checkout. list_missing_issues finds build and boot results without a tracked issue association. list_new_issues finds tracked issue versions first observed there. Neither replaces the baseline-to-candidate comparison. get_tree_report can add a recent-history view, while the hardware tools support investigation of a particular board or machine.
 
-The final explanation should preserve the selected revisions, result identity, evidence links and limitations. If a comparison tool is absent, raw query tools can still support investigation, but the agent should identify any locally inferred classification rather than presenting it as the server's report.
+The agent can then inspect individual result IDs and follow log or artifact links. Logs are bounded and may be truncated. The relevant compiler error may be outside the returned excerpt or in a different artifact, as the CIP selftest example illustrates.
+
+The final explanation should preserve the selected revisions, result identity, evidence links and limitations. A hosted deployment or connector may expose fewer tools than the current source. Any locally inferred classification should be identified separately from the server's report.
 
 Sources:
-MCP tools and response limits: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/docs/mcp.md
-Tool implementations: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/mcp/tools_dashboard.py
+MCP tools and response limits: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/docs/mcp.md
+Tool implementations: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/mcp/tools_dashboard.py
 -->
 
 ---
@@ -811,27 +884,35 @@ Artifact manifest: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097c
 
 ---
 
+<!-- _class: table -->
+
 ## Evidence and actions have different boundaries
 
-- Dashboard queries can run without a submission token.
-- Maestro actions require the configured endpoint and credentials.
-- Tool annotations describe intent. Client policy controls approval.
-- Reports retain errors, uncertainty and source IDs.
+| Tools | `readOnlyHint` | Registration needs |
+| :--- | :--- | :--- |
+| Dashboard queries | `True` | No Maestro submission token |
+| Maestro node reads | `True` | API URL |
+| Retry, checkout, patchset | `False` | Pipeline URL and token |
 
-The agent explains the report. Maintainers choose the next action.
+Annotations describe operations. They do not grant authorization.
 
-<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/docs/mcp.md">MCP configuration</a> <a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/mcp/tools_maestro.py">Action registration</a></div>
+Authenticated local actions remain available.
+
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/pull/332">Tool annotations</a> <a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/mcp/tools_dashboard.py">Dashboard registration</a> <a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/mcp/tools_maestro.py">Maestro registration</a></div>
 
 <!--
-Read-only Dashboard tools are available without a submission token. Maestro node access depends on the configured API, and job-triggering operations require the pipeline endpoint and token. The hosted public endpoint described by KernelCI exposes read-only queries.
+PR #332 merged on 3 December and adds explicit ToolAnnotations. Dashboard queries and Maestro get_node/list_nodes use readOnlyHint=True. retry_job, trigger_checkout and trigger_patchset use readOnlyHint=False. Both groups use destructiveHint=False and openWorldHint=True.
 
-The server marks read-only tools and state-changing tools differently. These annotations are useful information for a client, but they are not an authorization mechanism by themselves. The client and deployment decide which actions are available and when approval is needed.
+These are metadata hints. They neither supply credentials nor enforce authorization. openWorldHint describes interaction with external systems. Client policy can use the metadata when deciding how to present or approve an operation.
 
-For a local setup, stdio is the simplest transport. The built-in HTTP transport has no authentication layer of its own, so network exposure needs an explicit deployment decision. This separation lets a report remain inspectable before someone decides to retry, submit a patchset, or contact a maintainer.
+The registration conditions remain intact. Maestro node tools register when api_url is configured. The action tools register when pipeline_url and token are configured. The annotation change does not remove authenticated local actions. Public Dashboard queries use the selected Dashboard endpoint without a Maestro submission token.
+
+The public read-only deployment and a locally authenticated server can therefore expose different capabilities. Discover the actual tool set. For a local setup, stdio is the simplest transport. The built-in HTTP transport has no authentication layer of its own, so deployment must provide any access control it requires.
 
 Sources:
-MCP configuration: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/docs/mcp.md
-Action registration: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/mcp/tools_maestro.py
+Tool annotations: https://github.com/kernelci/kci-dev/pull/332
+Dashboard registration: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/mcp/tools_dashboard.py
+Maestro registration: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/mcp/tools_maestro.py
 -->
 
 ---
@@ -849,7 +930,7 @@ Action registration: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fd
 
 The integration must preserve the limits of the evidence it receives.
 
-<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/api.py">Public client</a> <a href="https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/report.py">Release-review policy</a></div>
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/api.py">Public client</a> <a href="https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/report.py">Release-review policy</a></div>
 
 <!--
 A reusable interface reduces duplicated implementation, but it cannot choose every policy for every consumer. A command-line user, a patch bot and a release service may use the same result data while having different requirements about acceptable coverage and timing.
@@ -859,7 +940,7 @@ The common layer should make requests, errors, identities and classifications pr
 We should move generally useful guarantees into the shared layer once their semantics are clear. Validating that historical context belongs to the selected candidate is one example. Defining every downstream project's release policy inside the client would be a different responsibility.
 
 Sources:
-Public client: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/api.py
+Public client: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/api.py
 Release-review policy: https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/report.py
 -->
 
@@ -869,30 +950,32 @@ Release-review policy: https://github.com/aliceinwire/kci_release_review/blob/b3
 
 ## Current status of the recent work
 
-Status on **30 November 2026**
+Status on **3 December 2026**
 
 | Work | Status |
 | :--- | :--- |
-| Python API, shared reports and gates | Released in v0.1.11 / v0.1.12 |
+| Python API, shared comparisons and gates | Released in v0.1.11 / v0.1.12 |
 | Compare/gate configuration fix, #327 | Merged after v0.1.12 |
-| Missing-issue reporting fix, #330 | Open pull request |
-| Legacy selftest skip handling | Draft work, not an upstream fix |
+| Shared issue reports and six MCP tools, #330 | Merged on 3 December |
+| MCP tool annotations, #332 | Merged on 3 December |
 | Required-coverage policy | Further interface work |
 
-<div class="sources"><a href="https://github.com/kernelci/kci-dev/releases/tag/v0.1.12">Release</a> <a href="https://github.com/kernelci/kci-dev/pull/327">Merged configuration fix</a> <a href="https://github.com/kernelci/kci-dev/pull/330">Open issue-report fix</a> <a href="https://github.com/kernelci/kernelci-core/blob/a258b3636e1526a27e7d8ed93b6745eb0c38549f/kernelci/kbuild.py">Current legacy fallback</a></div>
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/releases/tag/v0.1.12">Latest release</a> <a href="https://github.com/kernelci/kci-dev/pull/327">Configuration fix</a> <a href="https://github.com/kernelci/kci-dev/pull/330">Shared reports</a> <a href="https://github.com/kernelci/kci-dev/pull/332">Tool annotations</a></div>
 
 <!--
-These statuses deliberately separate released behavior, newer main-branch work and work still under development. The API shipped in v0.1.11. The shared report and gates shipped in v0.1.12. The settings and instance fix is newer than that release.
+The latest release remains v0.1.12, published on 23 October. The Python API shipped in v0.1.11, and the shared comparison report and gates shipped in v0.1.12. The selected-settings fix is newer than that release.
 
-PR #330 is still open. Its changes address missing-issue reports, valid JSON output and unsuccessful lookup handling. It should not be presented as deployed behavior or as an MCP integration already merged upstream.
+PR #330 merged on 3 December. It shares checkout issue reporting between the CLI, Python API and MCP, fixes JSON and lookup failure handling, and adds six MCP tools. PR #332 merged the same day and adds read-only and action annotations. The source snapshot for this talk is cea26ee4e3b9450178271deb82ac13b42be66667.
 
-The legacy selftest skip proposal is draft work. Its scope is narrow: recognize selected foreign-architecture suites when a usable build report is absent, while retaining explicit build failures. It does not resolve the partial-artifact false-pass case demonstrated by memfd. Required-coverage policy is also a future interface concern, rather than an existing release guarantee.
+These merged additions require a source revision containing them. The current main branch still reports package version 0.1.12, so the commit ID distinguishes it from the published release. The deployed server's tool list must also be checked before relying on a particular capability.
+
+Required-coverage policy remains further interface work. The historical selftest example concerns a separate kernelci-core reporting path and does not become a corrected result merely because kci-dev's issue-report code changed.
 
 Sources:
-Release: https://github.com/kernelci/kci-dev/releases/tag/v0.1.12
-Merged configuration fix: https://github.com/kernelci/kci-dev/pull/327
-Open issue-report fix: https://github.com/kernelci/kci-dev/pull/330
-Current legacy fallback: https://github.com/kernelci/kernelci-core/blob/a258b3636e1526a27e7d8ed93b6745eb0c38549f/kernelci/kbuild.py
+Latest release: https://github.com/kernelci/kci-dev/releases/tag/v0.1.12
+Configuration fix: https://github.com/kernelci/kci-dev/pull/327
+Shared reports: https://github.com/kernelci/kci-dev/pull/330
+Tool annotations: https://github.com/kernelci/kci-dev/pull/332
 -->
 
 ---
@@ -904,21 +987,21 @@ Current legacy fallback: https://github.com/kernelci/kernelci-core/blob/a258b363
 2. **Required coverage is explicit.**
    Record the expected jobs, environments and completion rules.
 3. **Partial failures remain visible.**
-   Preserve build-step failures, missing artifacts and lookup errors.
+   Preserve individual build and install failures alongside artifacts.
 
 These are concrete extensions to the existing interfaces.
 
-<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/api.py">Core comparison limits</a> <a href="https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/client.py">Application history protection</a> <a href="https://github.com/kernelci/kci-dev/pull/330">Issue-report work</a> <a href="https://github.com/kernelci/kernelci-core/blob/a258b3636e1526a27e7d8ed93b6745eb0c38549f/kernelci/kbuild.py">Build result handling</a></div>
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/api.py">Core comparison limits</a> <a href="https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/client.py">Application history protection</a> <a href="https://github.com/kernelci/kci-dev/pull/330">Issue-report work</a> <a href="https://github.com/kernelci/kernelci-core/blob/a258b3636e1526a27e7d8ed93b6745eb0c38549f/kernelci/kbuild.py">Build result handling</a></div>
 
 <!--
 The next work should address guarantees that multiple applications need. First, historical classification must be scoped to the candidate under review. The release-review adapter already guards that relationship, while the common compare_results implementation still needs stronger checking.
 
 Second, coverage needs an explicit expected set. The report currently describes observations, so it cannot establish that an unobserved required job was scheduled or completed. A test plan should connect the intended jobs and environments to completion evidence.
 
-Third, partial failure must survive every transformation. The selftest example shows why artifact presence is not enough. The issue-report work shows why an unsuccessful lookup cannot become an empty list of problems. These guarantees improve every user interface that builds on the same layer.
+Third, partial failure must survive every transformation. The selftest example shows why artifact presence is not enough. The merged issue-report work now propagates unsuccessful lookups instead of treating them as an empty list of problems. The remaining build-evidence work must preserve each failed step even when other artifacts exist. These guarantees improve every user interface that builds on the same layer.
 
 Sources:
-Core comparison limits: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/api.py
+Core comparison limits: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/api.py
 Application history protection: https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/client.py
 Issue-report work: https://github.com/kernelci/kci-dev/pull/330
 Build result handling: https://github.com/kernelci/kernelci-core/blob/a258b3636e1526a27e7d8ed93b6745eb0c38549f/kernelci/kbuild.py
@@ -933,16 +1016,17 @@ Build result handling: https://github.com/kernelci/kernelci-core/blob/a258b3636e
 | Contribution | Contributors |
 | :--- | :--- |
 | kci-dev direction, Python API, RegressionReport | Arisu Tachibana |
+| Shared issue reports and recent MCP extensions | Arisu Tachibana |
 | MCP server and patchset command | Ben Copeland |
 | KCIDB submission and storage commands | Denys Fedoryshchenko |
 | Earlier comparison and issue/validation workflows | Gustavo Padovan, Jeny Sadadia and others |
 
 KernelCI maintainers, lab operators and users make the evidence possible.
 
-<div class="sources"><a href="https://github.com/kernelci/kci-dev/releases/tag/v0.1.8">v0.1.8 contributions</a> <a href="https://github.com/kernelci/kci-dev/releases/tag/v0.1.11">v0.1.11 contributions</a> <a href="https://github.com/kernelci/kci-dev/releases/tag/v0.1.12">v0.1.12 contributions</a></div>
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/releases/tag/v0.1.8">v0.1.8 contributions</a> <a href="https://github.com/kernelci/kci-dev/releases/tag/v0.1.11">v0.1.11 contributions</a> <a href="https://github.com/kernelci/kci-dev/releases/tag/v0.1.12">v0.1.12 contributions</a> <a href="https://github.com/kernelci/kci-dev/pull/330">Shared reports</a> <a href="https://github.com/kernelci/kci-dev/pull/332">Tool annotations</a></div>
 
 <!--
-I want the ownership of this work to be clear. I created kci-dev, continue to lead it, and contributed the public Python API and shared RegressionReport service. Ben Copeland contributed the MCP server and patchset command. Denys Fedoryshchenko contributed external KCIDB build submission and storage support.
+I want the ownership of this work to be clear. I created kci-dev, continue to lead it, and contributed the public Python API and shared RegressionReport service. My recent additions share checkout issue reports with the CLI and MCP, expose tree and hardware reports, and annotate tool behavior. Ben Copeland contributed the MCP server and patchset command. Denys Fedoryshchenko contributed external KCIDB build submission and storage support.
 
 Earlier comparison work by Gustavo Padovan, and issue and validation workflows by Jeny Sadadia and other contributors, are part of the foundation. Lab operators and maintainers keep the underlying evidence available.
 
@@ -952,6 +1036,8 @@ Sources:
 v0.1.8 contributions: https://github.com/kernelci/kci-dev/releases/tag/v0.1.8
 v0.1.11 contributions: https://github.com/kernelci/kci-dev/releases/tag/v0.1.11
 v0.1.12 contributions: https://github.com/kernelci/kci-dev/releases/tag/v0.1.12
+Shared reports: https://github.com/kernelci/kci-dev/pull/330
+Tool annotations: https://github.com/kernelci/kci-dev/pull/332
 -->
 
 ---
@@ -1024,7 +1110,7 @@ The main talk ends here. The remaining slides are backup material for questions 
 
 FAIL and ERROR count as failure. Other unchanged results are omitted.
 
-<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/libs/regression.py">Classifier source</a></div>
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/libs/regression.py">Classifier source</a></div>
 
 <!--
 This table follows the inspected _classify implementation in order. Missing or new executions are classified before history is consulted. For matched observations, unstable history takes priority. The regression and fixed history classifications still require an appropriate candidate status.
@@ -1032,7 +1118,7 @@ This table follows the inspected _classify implementation in order. Missing or n
 The final unequal-status rule is why unstable should not be interpreted as a statistical flakiness diagnosis. For example, SKIP to PASS reaches this category. This behavior is an explicit current contract and can be discussed separately from any future refinement of the vocabulary.
 
 Sources:
-Classifier source: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/kcidev/libs/regression.py
+Classifier source: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/kcidev/libs/regression.py
 -->
 
 ---
@@ -1044,23 +1130,23 @@ Classifier source: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9
 | Component | Source snapshot |
 | :--- | :--- |
 | kci-dev latest release | `v0.1.12`, 23 October 2026 |
-| kci-dev current source | `5ce34218c564`, 24 November 2026 |
+| kci-dev current source | `cea26ee4e3b9`, 3 December 2026 |
 | kci-patchwork | `1acedb7ab59a`, 6 October 2026 |
 | kci_release_review | `b328d0a60e46`, 30 September 2026 |
 | kernelci-core suite logic | `a258b3636e15`, 27 November 2026 |
 
 Historical run evidence retains its original collection date and scope.
 
-<div class="sources"><a href="https://github.com/kernelci/kci-dev/releases/tag/v0.1.12">Release</a> <a href="https://github.com/kernelci/kci-dev/tree/5ce34218c564dca5fdf9c4be901a881ab77b130e">Current kci-dev</a> <a href="https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10">Patchwork snapshot</a> <a href="https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442">Release-review snapshot</a> <a href="https://github.com/kernelci/kernelci-core/blob/a258b3636e1526a27e7d8ed93b6745eb0c38549f/kernelci/kbuild.py">Core snapshot</a></div>
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/releases/tag/v0.1.12">Release</a> <a href="https://github.com/kernelci/kci-dev/tree/cea26ee4e3b9450178271deb82ac13b42be66667">Current kci-dev</a> <a href="https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10">Patchwork snapshot</a> <a href="https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442">Release-review snapshot</a> <a href="https://github.com/kernelci/kernelci-core/blob/a258b3636e1526a27e7d8ed93b6745eb0c38549f/kernelci/kbuild.py">Core snapshot</a></div>
 
 <!--
-These identifiers make the version distinctions reproducible. The latest release found on 30 November was v0.1.12. The current main snapshot contains subsequent changes, including #327 and MCP analytics from #328. The latter is community work and is not attributed to me.
+These identifiers make the version distinctions reproducible. The latest release on 3 December is v0.1.12. The current main snapshot contains subsequent changes, including #327, MCP analytics from #328, the shared reports and six MCP tools from #330, and annotations from #332. The analytics work in #328 is a community contribution.
 
-The application repositories have their own pinned dependencies. A package version string alone may not distinguish a development commit from the release it preceded, so the application manifests pin source revisions. Recorded October reports are historical captures, rather than results refreshed for this talk.
+The application repositories have their own pinned dependencies. The current kci-dev main branch still has package version 0.1.12. A version string therefore cannot distinguish this snapshot from the release. Pin the source revision when the integration needs post-release behavior. Recorded October reports are historical captures, rather than results refreshed for this talk.
 
 Sources:
 Release: https://github.com/kernelci/kci-dev/releases/tag/v0.1.12
-Current kci-dev: https://github.com/kernelci/kci-dev/tree/5ce34218c564dca5fdf9c4be901a881ab77b130e
+Current kci-dev: https://github.com/kernelci/kci-dev/tree/cea26ee4e3b9450178271deb82ac13b42be66667
 Patchwork snapshot: https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10
 Release-review snapshot: https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442
 Core snapshot: https://github.com/kernelci/kernelci-core/blob/a258b3636e1526a27e7d8ed93b6745eb0c38549f/kernelci/kbuild.py
@@ -1073,26 +1159,32 @@ Core snapshot: https://github.com/kernelci/kernelci-core/blob/a258b3636e1526a27e
 ## Backup: local MCP setup
 
 ```bash
+git clone https://github.com/kernelci/kci-dev.git
+cd kci-dev
+git checkout --detach cea26ee4e3b9450178271deb82ac13b42be66667
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install 'kci-dev[mcp]==0.1.12'
+python -m pip install '.[mcp]'
 kci-dev mcp
 ```
 
 Register the command as a stdio server in a compatible MCP client.
 
-For the configuration fix after v0.1.12, pin a commit containing #327.\
+This commit includes #330 and #332, beyond the v0.1.12 release.\
 Public hosted endpoint: `https://mcp.kernelci.org/mcp`
 
-<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/docs/mcp.md">MCP documentation</a> <a href="https://kernelci.org/2026/09/">Hosted endpoint description</a></div>
+<div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/docs/mcp.md">MCP documentation</a> <a href="https://github.com/kernelci/kci-dev/tree/cea26ee4e3b9450178271deb82ac13b42be66667">Source snapshot</a> <a href="https://kernelci.org/2026/09/">Hosted endpoint description</a></div>
 
 <!--
-This installation example chooses the published release explicitly and does not assume a distribution package already includes every optional dependency. It can run in a normal Python environment on Gentoo. The stdio server is intended to be launched by an MCP client, so running it alone will wait for protocol traffic.
+This installation pins the exact source revision inspected for the talk, including the shared issue reports, six added MCP tools and annotations. It uses a virtual environment and installs the optional MCP dependencies. It can run in a normal Python environment on Gentoo. Register the absolute path to .venv/bin/kci-dev with mcp as its argument when the client does not inherit the activated environment.
 
-For workflows that require changes merged after v0.1.12, install an explicitly selected source revision instead of assuming the release contains them. The public hosted endpoint is an alternative documented by KernelCI. Its advertised tool set should be checked before attempting a particular demonstration.
+The stdio server waits for protocol traffic when started alone. The published v0.1.12 package does not include the later changes even though the inspected main branch retains the same package version. Pinning the commit makes the example reproducible.
+
+The public hosted endpoint is an alternative documented by KernelCI. Its deployment can differ from this local source revision. Inspect the advertised tools before using the new report examples. Local actions remain available when the selected configuration has a pipeline URL and token.
 
 Sources:
-MCP documentation: https://github.com/kernelci/kci-dev/blob/5ce34218c564dca5fdf9c4be901a881ab77b130e/docs/mcp.md
+MCP documentation: https://github.com/kernelci/kci-dev/blob/cea26ee4e3b9450178271deb82ac13b42be66667/docs/mcp.md
+Source snapshot: https://github.com/kernelci/kci-dev/tree/cea26ee4e3b9450178271deb82ac13b42be66667
 Hosted endpoint description: https://kernelci.org/2026/09/
 -->
 
@@ -1136,16 +1228,17 @@ Observed artifacts: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097
 - [#307: shared RegressionReport](https://github.com/kernelci/kci-dev/pull/307)
 - [#321: exact issue date ranges](https://github.com/kernelci/kci-dev/pull/321)
 - [#327: compare and gate configuration](https://github.com/kernelci/kci-dev/pull/327)
-- [#330: missing-issue reporting, open](https://github.com/kernelci/kci-dev/pull/330)
+- [#330: shared issue reports and six MCP tools](https://github.com/kernelci/kci-dev/pull/330)
+- [#332: MCP tool annotations](https://github.com/kernelci/kci-dev/pull/332)
 - [Pipeline #1630: separate patchset tarball processing](https://github.com/kernelci/kernelci-pipeline/pull/1630)
 - [Dashboard #2084: kci-dev command generator](https://github.com/kernelci/dashboard/pull/2084)
 
-Status date: 30 November 2026
+Status date: 3 December 2026
 
 <!--
 These links identify recent authored contributions in the common client and surrounding integration. #321 added explicit issue date boundaries. Pipeline #1630 merged on 5 October and excluded patchset nodes from normal checkout tarball processing. Dashboard #2084 merged on 24 September and updated the kci-dev command generator.
 
-The open status of #330 is intentional. The presence of a pull request or a local draft should not be confused with a released feature.
+Both #330 and #332 merged on 3 December. The former adds shared checkout issue reporting and six MCP tools. The latter adds metadata hints while preserving the existing credential conditions for local actions. They are newer than the v0.1.12 release.
 -->
 
 ---

@@ -4,7 +4,7 @@
 
 Arisu Tachibana, 7 December 2026.
 
-The deck contains 34 main slides and 6 backup slides. The suggested timings
+The deck contains 36 main slides and 6 backup slides. The suggested timings
 allow approximately 35 minutes for the talk and 5 minutes for questions.
 Speaker notes and source links appear in the Marp comments and
 [SPEAKER_NOTES.md](SPEAKER_NOTES.md).
@@ -39,6 +39,11 @@ and [HTML](../examples/CIP_Selftest_Report.html). Its evidence was reviewed on
 1 December 2026. The report retains the selected revision, recorded statuses,
 artifact links, interpretation and collection limits.
 
-Development status in the talk is dated 30 November 2026. Historical examples
+Development status in the talk is dated 3 December 2026. Historical examples
 retain their original dates. The presentation distinguishes released features,
 merged changes and work still in progress.
+
+The kci-dev source snapshot is `cea26ee4e3b9450178271deb82ac13b42be66667`.
+It includes the shared reports and MCP additions from #330 and #332.
+The latest published release remains v0.1.12, and the local setup slide pins
+the source commit to include these later changes.

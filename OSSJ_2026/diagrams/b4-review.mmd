@@ -1,0 +1,7 @@
+flowchart LR
+  S["Selected email revision"] --> L["Link tested commit"]
+  S --> P["Confirm test request"]
+  L --> D["Dashboard results"]
+  P --> T["Saved patchset and tree IDs"]
+  D --> R["Refresh review evidence"]
+  T --> R

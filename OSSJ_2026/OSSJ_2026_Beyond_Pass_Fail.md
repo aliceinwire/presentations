@@ -381,7 +381,7 @@ Recorded candidate and result IDs: https://github.com/aliceinwire/presentations/
 
 ---
 
-## Carry the finding into release review
+## Turn comparisons into a release-review report
 
 **`kci_release_review`** uses the public Python client.
 

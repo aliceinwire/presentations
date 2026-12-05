@@ -187,7 +187,7 @@ A useful release report carries this identity and its evidence links into the re
 Sources:
 Recorded candidate and result IDs: https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json
 
-## 13. Carry the finding into release review
+## 13. Turn comparisons into a release-review report
 
 Timing: 13:00-14:05
 

@@ -13,6 +13,7 @@
 <h3 id="kernel-testing-for-developers-applications-ai">Kernel Testing for Developers, Applications, AI</h3>
 <p><strong>Arisu Tachibana</strong></p>
 <p>kci-dev creator and project lead<br />
+Gentoo Kernel Project lead<br />
 Cybertrust Japan Co., Ltd.</p>
 <p>Open Source Summit Japan 2026<br />
 7 December 2026</p>
@@ -77,6 +78,39 @@ Build recorded on 27 November 2026</p>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="4" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="4" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+<h2 id="memfd-is-not-alone">memfd is not alone</h2>
+<p>Same build: <strong>62 PASS</strong> and <strong>5 FAIL</strong> selftest build records</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Reported</th>
+<th style="text-align:left">Suites</th>
+<th style="text-align:left">What the log shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">PASS</td>
+<td style="text-align:left"><code>android</code>, <code>arm64</code>, <code>bpf</code>, <code>core</code>, <code>drivers.dma-buf</code>, <code>memfd</code>, <code>rseq</code>, <code>vm</code></td>
+<td style="text-align:left">Failed <code>make</code> targets</td>
+</tr>
+<tr>
+<td style="text-align:left">FAIL</td>
+<td style="text-align:left"><code>kexec</code>, <code>powerpc</code>, <code>sparc64</code>, <code>x86</code></td>
+<td style="text-align:left"><code>Skipping non-existent dir</code></td>
+</tr>
+<tr>
+<td style="text-align:left">FAIL</td>
+<td style="text-align:left"><code>gpio</code></td>
+<td style="text-align:left">No matching log line</td>
+</tr>
+</tbody>
+</table>
+<p><strong>8 PASS records hide failed targets. 4 of 5 FAILs are skipped directories.</strong></p>
+<div class="sources"><a href="https://api.kernelci.org/viewer?node_id=6b0982bc286e1965eccb38fa">Selftest build records</a> <a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz">Full selftest build log</a></div>
+<footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="5" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
 <h2 id="every-result-needs-its-operation">Every result needs its operation</h2>
 <table>
 <thead>
@@ -108,46 +142,7 @@ Build recorded on 27 November 2026</p>
 <div class="sources"><a href="https://github.com/kernelci/kernelci-core/blob/a258b3636e1526a27e7d8ed93b6745eb0c38549f/kernelci/kbuild.py">Suite-result implementation</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="5" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
-<h2 id="preserve-the-failure-at-its-source">Preserve the failure at its source</h2>
-<p><strong>Proposed kernelci-core change for older kernels</strong></p>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">Evidence for <code>memfd</code></th>
-<th style="text-align:left">Legacy fallback</th>
-<th style="text-align:left">Proposed fallback</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">Scripts installed, <code>memfd_test</code> build failed</td>
-<td style="text-align:left">PASS</td>
-<td style="text-align:left"><strong>FAIL</strong></td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>Attribute explicit <code>make</code> failures to the affected suite.</li>
-<li>Preserve the failure even when other files were installed.</li>
-<li>Keep usable native build reports authoritative.</li>
-</ul>
-<p>Development fork, 4 December. Integration and deployment remain pending.</p>
-<div class="sources"><a href="https://github.com/aliceinwire/kernelci-core/blob/65a7e5b23f78b31e1818f9206dd249478ed7c612/kernelci/kbuild.py">Proposed reporting fix</a> <a href="https://github.com/kernelci/kernelci-core/blob/8ebc606a4dfa66b62b1cb213fb880efcda467d3f/kernelci/kbuild.py">Upstream report handling</a></div>
-<footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
-</section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-theme="gyaru-2026" data-lang="en" lang="en" data-marpit-pagination="6" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
-<h2 id="i-build-tools-for-this-investigation">I build tools for this investigation</h2>
-<ul>
-<li>I created <strong>kci-dev</strong> in 2024 and lead its development.</li>
-<li>I lead the <strong>Gentoo Kernel Project</strong> and created GKernelCI.</li>
-<li>I contribute to <strong>KernelCI infrastructure</strong> and <strong>CIP testing</strong>.</li>
-</ul>
-<p>My work connects kernel test evidence to the maintainer's next step.</p>
-<div class="sources"><a href="https://kernelci.org/2026/09/">Project history</a> <a href="https://www.cybertrust.co.jp/blog/linux-learning/kernelci-2025-q4-updates.html">Author and project roles</a></div>
-<footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
-</section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="takeaway" data-theme="gyaru-2026" data-lang="en" lang="en" class="takeaway" data-marpit-pagination="7" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:takeaway;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="takeaway" data-theme="gyaru-2026" data-lang="en" lang="en" class="takeaway" data-marpit-pagination="6" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:takeaway;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
 <h2 id="what-changed-and-what-needs-attention">What changed, and what needs attention?</h2>
 <p><strong>For one build:</strong> what actually happened?</p>
 <p><strong>For a candidate revision:</strong> which comparable results changed?</p>
@@ -156,14 +151,14 @@ Build recorded on 27 November 2026</p>
 <div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/libs/regression.py">Regression service</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="diagram" data-theme="gyaru-2026" data-lang="en" lang="en" class="diagram" data-marpit-pagination="8" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:diagram;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="diagram" data-theme="gyaru-2026" data-lang="en" lang="en" class="diagram" data-marpit-pagination="7" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:diagram;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
 <h2 id="give-tools-the-same-evidence">Give tools the same evidence</h2>
 <p><img src="diagrams/shared-interface.svg" alt="" style="width:1090px;" /></p>
 <p><code>KernelCIClient</code> retrieves evidence. <code>RegressionReport</code> classifies it.</p>
 <div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/api.py">Public client</a> <a href="https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/libs/regression.py">Pure classifier</a> <a href="https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/mcp/tools_dashboard.py">MCP comparison</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="9" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="8" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
 <h2 id="fewer-failures-can-hide-a-new-regression">Fewer failures can hide a new regression</h2>
 <p>Recorded <code>linux-6.6.y</code> comparison, 5 October 2026</p>
 <table>
@@ -201,7 +196,7 @@ Build recorded on 27 November 2026</p>
 <div class="sources"><a href="https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json">Recorded comparison and full hashes</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="10" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="9" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
 <h2 id="compare-the-same-work-on-both-revisions">Compare the same work on both revisions</h2>
 <p><code>base</code> and <code>head</code> identify the revisions.</p>
 <p>Each execution is matched using:</p>
@@ -231,7 +226,7 @@ Build recorded on 27 November 2026</p>
 <div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/libs/regression.py">Identity implementation</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="11" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="11" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="10" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
 <h2 id="separate-new-failures-from-existing-ones">Separate new failures from existing ones</h2>
 <table>
 <thead>
@@ -271,7 +266,7 @@ Build recorded on 27 November 2026</p>
 <div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/libs/regression.py">Classification and precedence</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table compact" data-theme="gyaru-2026" data-lang="en" lang="en" class="table compact" data-marpit-pagination="12" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table compact;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="11" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table compact" data-theme="gyaru-2026" data-lang="en" lang="en" class="table compact" data-marpit-pagination="11" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table compact;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
 <h2 id="the-report-points-to-one-changed-test">The report points to one changed test</h2>
 <p><strong>Watchdog timeout query: PASS to FAIL</strong></p>
 <table>
@@ -304,8 +299,8 @@ Build recorded on 27 November 2026</p>
 <div class="sources"><a href="https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json">Recorded candidate and result IDs</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="13" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-theme="gyaru-2026" data-lang="en" lang="en" data-marpit-pagination="13" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
-<h2 id="carry-the-finding-into-release-review">Carry the finding into release review</h2>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-theme="gyaru-2026" data-lang="en" lang="en" data-marpit-pagination="12" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+<h2 id="turn-comparisons-into-a-release-review-report">Turn comparisons into a release-review report</h2>
 <p><strong><code>kci_release_review</code></strong> uses the public Python client.</p>
 <ul>
 <li>Keep the changed test and both source observations.</li>
@@ -317,7 +312,7 @@ Required coverage remains <strong>not assessed</strong>.</p>
 <div class="sources"><a href="https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/README.md">Application source and behavior</a> <a href="https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/report.py">Report implementation</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="14" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="diagram" data-theme="gyaru-2026" data-lang="en" lang="en" class="diagram" data-marpit-pagination="14" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:diagram;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="13" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="diagram" data-theme="gyaru-2026" data-lang="en" lang="en" class="diagram" data-marpit-pagination="13" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:diagram;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
 <h2 id="choose-when-the-workflow-stops-for-review">Choose when the workflow stops for review</h2>
 <p><img src="diagrams/gate-decision.svg" alt="" style="width:1000px;" /></p>
 <p><strong>0:</strong> selected checks clear. <strong>1:</strong> review needed. <strong>2:</strong> incomplete or error.<br />
@@ -325,7 +320,7 @@ The gate compares existing results against your chosen policy.</p>
 <div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/subcommands/results/__init__.py">Gate implementation</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="15" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="code" data-theme="gyaru-2026" data-lang="en" lang="en" class="code" data-marpit-pagination="15" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:code;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="14" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="code" data-theme="gyaru-2026" data-lang="en" lang="en" class="code" data-marpit-pagination="14" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:code;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
 <h2 id="when-a-patch-has-no-results-yet">When a patch has no results yet</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">kci-patchwork run \
   <span class="hljs-string">&#x27;https://patchwork.kernel.org/series/1178390/&#x27;</span> \
@@ -339,14 +334,7 @@ Adding <code>--submit</code> requests submission and watching.</p>
 <div class="sources"><a href="https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/README.md">Patchwork application</a> <a href="https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/docs/workflow.md">Workflow details</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="16" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="diagram" data-theme="gyaru-2026" data-lang="en" lang="en" class="diagram" data-marpit-pagination="16" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:diagram;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
-<h2 id="keep-track-of-the-submitted-attempt">Keep track of the submitted attempt</h2>
-<p><img src="diagrams/patchwork-flow.svg" alt="" style="width:1090px;" /></p>
-<p>Saved state lets a later invocation continue or reconcile the same attempt.</p>
-<div class="sources"><a href="https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/docs/workflow.md">Submission and recovery workflow</a></div>
-<footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
-</section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="17" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="17" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="15" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="15" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
 <h2 id="completed-jobs-can-leave-missing-evidence">Completed jobs can leave missing evidence</h2>
 <p>CIP series <strong>1178390</strong>, recorded staging recovery on 6 October 2026</p>
 <table>
@@ -379,7 +367,7 @@ Adding <code>--submit</code> requests submission and watching.</p>
 <div class="sources"><a href="https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/patchwork-series-1178390-completed.json">Recorded terminal evidence and provenance</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="18" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="diagram" data-theme="gyaru-2026" data-lang="en" lang="en" class="diagram" data-marpit-pagination="18" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:diagram;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="16" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="diagram" data-theme="gyaru-2026" data-lang="en" lang="en" class="diagram" data-marpit-pagination="16" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:diagram;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
 <h2 id="keep-the-evidence-beside-the-patch">Keep the evidence beside the patch</h2>
 <p><strong>Development branch, 4 December 2026</strong></p>
 <p><img src="diagrams/b4-review.svg" alt="" style="width:1080px;height:320px;" /></p>
@@ -388,39 +376,7 @@ The integration imports <code>KernelCIClient</code> from kci-dev v0.1.13.</p>
 <div class="sources"><a href="https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/docs/maintainer/review.rst">b4 development workflow</a> <a href="https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/src/b4/kernelci.py">Result lookup</a> <a href="https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/src/b4/kernelci_submit.py">Patch submission</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="19" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="19" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
-<h2 id="each-workflow-keeps-its-review-policy">Each workflow keeps its review policy</h2>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">Application</th>
-<th style="text-align:left">Evidence it uses</th>
-<th style="text-align:left">What it gives the reviewer</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">Release review</td>
-<td style="text-align:left">Shared <code>RegressionReport</code></td>
-<td style="text-align:left">Changes between tested revisions</td>
-</tr>
-<tr>
-<td style="text-align:left">Patchwork application</td>
-<td style="text-align:left">Maestro job subtrees</td>
-<td style="text-align:left">Comparison for a submitted patch run</td>
-</tr>
-<tr>
-<td style="text-align:left">b4 development integration</td>
-<td style="text-align:left">Linked results or submitted-tree jobs</td>
-<td style="text-align:left">Outcomes for the selected email revision</td>
-</tr>
-</tbody>
-</table>
-<p>All use <code>KernelCIClient</code>. Coverage and follow-up remain workflow decisions.</p>
-<div class="sources"><a href="https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/client.py">Release-review adapter</a> <a href="https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/kci_patchwork/comparison.py">Patchwork comparison</a> <a href="https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/src/b4/kernelci.py">b4 result lookup</a></div>
-<footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
-</section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="20" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="20" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="17" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="17" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
 <h2 id="mcp-exposes-the-shared-comparison">MCP exposes the shared comparison</h2>
 <table>
 <thead>
@@ -449,7 +405,7 @@ The integration imports <code>KernelCIClient</code> from kci-dev v0.1.13.</p>
 <div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/mcp/tools_dashboard.py">Registered MCP comparison tool</a> <a href="https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/docs/mcp.md">MCP documentation</a> <a href="https://github.com/kernelci/kci-dev/pull/278">MCP contribution</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="21" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="report-request" data-theme="gyaru-2026" data-lang="en" lang="en" class="report-request" data-marpit-pagination="21" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:report-request;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="18" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="report-request" data-theme="gyaru-2026" data-lang="en" lang="en" class="report-request" data-marpit-pagination="18" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:report-request;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
 <h2 id="return-to-the-cip-build-in-chatgpt">Return to the CIP build in ChatGPT</h2>
 <p><strong>Example request with KernelCI MCP connected</strong></p>
 <p>“Review this CIP build. Check the selftest statuses against the logs and artifacts. Write a report with a findings table, evidence links and next steps. Separate observations from interpretation.”</p>
@@ -476,42 +432,10 @@ The integration imports <code>KernelCIClient</code> from kci-dev v0.1.13.</p>
 </tr>
 </tbody>
 </table>
-<div class="sources"><a href="https://kernelci-api.westus3.cloudapp.azure.com/viewer?node_id=6b097cc9286e1965eccb32af">CIP build record</a> <a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz">Selftest log</a> <a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json">Artifact manifest</a></div>
+<div class="sources"><a href="https://api.kernelci.org/viewer?node_id=6b097cc9286e1965eccb32af">CIP build record</a> <a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz">Selftest log</a> <a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json">Artifact manifest</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="22" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="22" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
-<h2 id="trace-each-finding-to-its-evidence">Trace each finding to its evidence</h2>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">Question about the CIP build</th>
-<th style="text-align:left">Evidence to inspect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">Which revision and environment?</td>
-<td style="text-align:left"><code>get_build</code> and the selected result IDs</td>
-</tr>
-<tr>
-<td style="text-align:left">What did the service report?</td>
-<td style="text-align:left"><code>get_test</code> for the two suite records</td>
-</tr>
-<tr>
-<td style="text-align:left">Did <code>memfd_test</code> build?</td>
-<td style="text-align:left">Linked selftest log and artifact manifest</td>
-</tr>
-<tr>
-<td style="text-align:left">What remains unknown?</td>
-<td style="text-align:left">Missing lookup responses and absent runtime evidence</td>
-</tr>
-</tbody>
-</table>
-<p>Keep the reported status beside the supported interpretation.</p>
-<div class="sources"><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz">CIP selftest log</a> <a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json">Artifact manifest</a> <a href="https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/mcp/tools_dashboard.py">MCP tools</a></div>
-<footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
-</section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="23" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="report-example" data-theme="gyaru-2026" data-lang="en" lang="en" class="report-example" data-marpit-pagination="23" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:report-example;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="19" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="report-example" data-theme="gyaru-2026" data-lang="en" lang="en" class="report-example" data-marpit-pagination="19" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:report-example;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
 <h2 id="chatgpt-report-findings-and-next-steps">ChatGPT report: findings and next steps</h2>
 <p><strong>v5.10.275-cip80, ARM64, GCC 14</strong><br />
 Evidence reviewed 1 December. Reporting proposal updated 5 December.</p>
@@ -539,7 +463,7 @@ Evidence reviewed 1 December. Reporting proposal updated 5 December.</p>
 <div class="sources"><a href="https://api.kernelci.org/viewer?node_id=6b0982bc286e1965eccb3930">sparc64 record</a> <a href="https://api.kernelci.org/viewer?node_id=6b0982bc286e1965eccb391a">memfd record</a> <a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz">Build log</a> <a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json">Artifact manifest</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="24" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="24" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="20" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="20" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
 <h2 id="keep-test-requests-explicit">Keep test requests explicit</h2>
 <table>
 <thead>
@@ -572,7 +496,7 @@ Evidence reviewed 1 December. Reporting proposal updated 5 December.</p>
 <div class="sources"><a href="https://github.com/kernelci/kci-dev/pull/332">Tool annotations</a> <a href="https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/mcp/tools_dashboard.py">Dashboard registration</a> <a href="https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/mcp/tools_maestro.py">Maestro registration</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="25" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="25" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="21" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="21" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
 <h2 id="coverage-needs-an-explicit-test-plan">Coverage needs an explicit test plan</h2>
 <table>
 <thead>
@@ -604,7 +528,7 @@ Evidence reviewed 1 December. Reporting proposal updated 5 December.</p>
 <div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/api.py">Core comparison</a> <a href="https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/client.py">Release-review adapter</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="26" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="26" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="22" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="22" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
 <h2 id="what-you-can-use-today">What you can use today</h2>
 <p>Status on <strong>5 December 2026</strong></p>
 <table>
@@ -640,7 +564,7 @@ Evidence reviewed 1 December. Reporting proposal updated 5 December.</p>
 <div class="sources"><a href="https://github.com/kernelci/kci-dev/releases/tag/v0.1.13">v0.1.13 release</a> <a href="https://github.com/kernelci/kci-dev/pull/334">MCP dependency</a> <a href="https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/docs/maintainer/review.rst">b4 development work</a> <a href="https://github.com/aliceinwire/kernelci-core/blob/65a7e5b23f78b31e1818f9206dd249478ed7c612/kernelci/kbuild.py">Selftest proposal</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="27" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-theme="gyaru-2026" data-lang="en" lang="en" data-marpit-pagination="27" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="23" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-theme="gyaru-2026" data-lang="en" lang="en" data-marpit-pagination="23" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
 <h2 id="what-the-next-review-still-needs">What the next review still needs</h2>
 <ol>
 <li><strong>History belongs to the selected candidate.</strong><br />
@@ -654,7 +578,7 @@ Preserve individual build and install failures alongside artifacts.</li>
 <div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/api.py">Core comparison limits</a> <a href="https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/client.py">Application history protection</a> <a href="https://github.com/kernelci/kci-dev/pull/330">Issue-report work</a> <a href="https://github.com/kernelci/kernelci-core/blob/a258b3636e1526a27e7d8ed93b6745eb0c38549f/kernelci/kbuild.py">Build result handling</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="28" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="28" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="24" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="24" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
 <h2 id="this-is-community-work">This is community work</h2>
 <table>
 <thead>
@@ -690,8 +614,8 @@ Preserve individual build and install failures alongside artifacts.</li>
 <div class="sources"><a href="https://github.com/kernelci/kci-dev/releases/tag/v0.1.8">v0.1.8 contributions</a> <a href="https://github.com/kernelci/kci-dev/releases/tag/v0.1.11">v0.1.11 contributions</a> <a href="https://github.com/kernelci/kci-dev/releases/tag/v0.1.12">v0.1.12 contributions</a> <a href="https://github.com/kernelci/kci-dev/pull/330">Shared reports</a> <a href="https://github.com/kernelci/kci-dev/pull/332">Tool annotations</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="29" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="29" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
-<h2 id="for-memfd-the-next-step-is-a-rebuild">For memfd, the next step is a rebuild</h2>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="25" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="25" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+<h2 id="for-memfd-backport-the-upstream-header-fix">For memfd, backport the upstream header fix</h2>
 <table>
 <thead>
 <tr>
@@ -709,17 +633,21 @@ Preserve individual build and install failures alongside artifacts.</li>
 <td style="text-align:left">No, despite the suite's recorded PASS</td>
 </tr>
 <tr>
+<td style="text-align:left">Why not?</td>
+<td style="text-align:left">Missing <code>&lt;fcntl.h&gt;</code>; GCC 14 makes implicit declarations errors</td>
+</tr>
+<tr>
 <td style="text-align:left">Did the test run successfully?</td>
 <td style="text-align:left">These build records do not establish that</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Investigate the compiler errors and rebuild the selftests.</strong></p>
+<p><strong>Backport upstream <code>1c49e3783f88</code> to 5.10-cip, then rebuild the selftests.</strong></p>
 <p>Check for <code>memfd_test</code> before assessing runtime results.</p>
-<div class="sources"><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz">CIP selftest log</a> <a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json">Artifact manifest</a> <a href="https://github.com/kernelci/kci-dev">Project and contribution guide</a></div>
+<div class="sources"><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz">CIP selftest log</a> <a href="https://git.kernel.org/torvalds/c/1c49e3783f88">Upstream fix</a> <a href="https://gcc.gnu.org/gcc-14/porting_to.html">GCC 14 porting notes</a> <a href="https://github.com/kernelci/kci-dev">Project and contribution guide</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="30" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="closing" data-theme="gyaru-2026" data-lang="en" lang="en" class="closing" data-marpit-pagination="30" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:closing;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="26" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="closing" data-theme="gyaru-2026" data-lang="en" lang="en" class="closing" data-marpit-pagination="26" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:closing;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
 <h2 id="questions-and-discussion">Questions and discussion</h2>
 <h3 id="what-evidence-is-missing-from-your-next-review">What evidence is missing from your next review?</h3>
 <p><a href="https://kci.dev">kci.dev</a><br />
@@ -728,6 +656,105 @@ Preserve individual build and install failures alongside artifacts.</li>
 <a href="https://github.com/aliceinwire/kci_release_review">kci_release_review</a></p>
 <p><strong>Arisu Tachibana</strong><br />
 <a href="mailto:arisu.tachibana@miraclelinux.com">arisu.tachibana@miraclelinux.com</a></p>
+<footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="27" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table backup" data-theme="gyaru-2026" data-lang="en" lang="en" class="table backup" data-marpit-pagination="27" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table backup;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+<h2 id="backup-preserve-the-failure-at-its-source">Backup: Preserve the failure at its source</h2>
+<p><strong>Proposed kernelci-core change for older kernels</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Evidence for <code>memfd</code></th>
+<th style="text-align:left">Legacy fallback</th>
+<th style="text-align:left">Proposed fallback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Scripts installed, <code>memfd_test</code> build failed</td>
+<td style="text-align:left">PASS</td>
+<td style="text-align:left"><strong>FAIL</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Attribute explicit <code>make</code> failures to the affected suite.</li>
+<li>Preserve the failure even when other files were installed.</li>
+<li>Keep usable native build reports authoritative.</li>
+</ul>
+<p>Development fork, 4 December. Integration and deployment remain pending.</p>
+<div class="sources"><a href="https://github.com/aliceinwire/kernelci-core/blob/65a7e5b23f78b31e1818f9206dd249478ed7c612/kernelci/kbuild.py">Proposed reporting fix</a> <a href="https://github.com/kernelci/kernelci-core/blob/8ebc606a4dfa66b62b1cb213fb880efcda467d3f/kernelci/kbuild.py">Upstream report handling</a></div>
+<footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="28" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="diagram backup" data-theme="gyaru-2026" data-lang="en" lang="en" class="diagram backup" data-marpit-pagination="28" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:diagram backup;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+<h2 id="backup-keep-track-of-the-submitted-attempt">Backup: Keep track of the submitted attempt</h2>
+<p><img src="diagrams/patchwork-flow.svg" alt="" style="width:1090px;" /></p>
+<p>Saved state lets a later invocation continue or reconcile the same attempt.</p>
+<div class="sources"><a href="https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/docs/workflow.md">Submission and recovery workflow</a></div>
+<footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="29" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table backup" data-theme="gyaru-2026" data-lang="en" lang="en" class="table backup" data-marpit-pagination="29" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table backup;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+<h2 id="backup-each-workflow-keeps-its-review-policy">Backup: Each workflow keeps its review policy</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Application</th>
+<th style="text-align:left">Evidence it uses</th>
+<th style="text-align:left">What it gives the reviewer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Release review</td>
+<td style="text-align:left">Shared <code>RegressionReport</code></td>
+<td style="text-align:left">Changes between tested revisions</td>
+</tr>
+<tr>
+<td style="text-align:left">Patchwork application</td>
+<td style="text-align:left">Maestro job subtrees</td>
+<td style="text-align:left">Comparison for a submitted patch run</td>
+</tr>
+<tr>
+<td style="text-align:left">b4 development integration</td>
+<td style="text-align:left">Linked results or submitted-tree jobs</td>
+<td style="text-align:left">Outcomes for the selected email revision</td>
+</tr>
+</tbody>
+</table>
+<p>All use <code>KernelCIClient</code>. Coverage and follow-up remain workflow decisions.</p>
+<div class="sources"><a href="https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/client.py">Release-review adapter</a> <a href="https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/kci_patchwork/comparison.py">Patchwork comparison</a> <a href="https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/src/b4/kernelci.py">b4 result lookup</a></div>
+<footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="30" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table backup" data-theme="gyaru-2026" data-lang="en" lang="en" class="table backup" data-marpit-pagination="30" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table backup;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
+<h2 id="backup-trace-each-finding-to-its-evidence">Backup: Trace each finding to its evidence</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Question about the CIP build</th>
+<th style="text-align:left">Evidence to inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Which revision and environment?</td>
+<td style="text-align:left"><code>get_build</code> and the selected result IDs</td>
+</tr>
+<tr>
+<td style="text-align:left">What did the service report?</td>
+<td style="text-align:left"><code>get_test</code> for the two suite records</td>
+</tr>
+<tr>
+<td style="text-align:left">Did <code>memfd_test</code> build?</td>
+<td style="text-align:left">Linked selftest log and artifact manifest</td>
+</tr>
+<tr>
+<td style="text-align:left">What remains unknown?</td>
+<td style="text-align:left">Missing lookup responses and absent runtime evidence</td>
+</tr>
+</tbody>
+</table>
+<p>Keep the reported status beside the supported interpretation.</p>
+<div class="sources"><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz">CIP selftest log</a> <a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json">Artifact manifest</a> <a href="https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/mcp/tools_dashboard.py">MCP tools</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="31" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table backup" data-theme="gyaru-2026" data-lang="en" lang="en" class="table backup" data-marpit-pagination="31" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table backup;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="45" data-size="16:9">
@@ -1148,12 +1175,13 @@ b4 review tui
 <script>!function(){"use strict";const t={h1:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"1"},style:"display: block; font-size: 2em; margin-block-start: 0.67em; margin-block-end: 0.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h2:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"2"},style:"display: block; font-size: 1.5em; margin-block-start: 0.83em; margin-block-end: 0.83em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h3:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"3"},style:"display: block; font-size: 1.17em; margin-block-start: 1em; margin-block-end: 1em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h4:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"4"},style:"display: block; margin-block-start: 1.33em; margin-block-end: 1.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h5:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"5"},style:"display: block; font-size: 0.83em; margin-block-start: 1.67em; margin-block-end: 1.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h6:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"6"},style:"display: block; font-size: 0.67em; margin-block-start: 2.33em; margin-block-end: 2.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},span:{proto:()=>HTMLSpanElement},pre:{proto:()=>HTMLElement,style:"display: block; font-family: monospace; white-space: pre; margin: 1em 0; --marp-auto-scaling-white-space: pre;"}},e="data-marp-auto-scaling-wrapper",i="data-marp-auto-scaling-svg",n="data-marp-auto-scaling-container";class s extends HTMLElement{container;containerSize;containerObserver;svg;svgComputedStyle;svgPreserveAspectRatio="xMinYMid meet";wrapper;wrapperSize;wrapperObserver;constructor(){super();const t=t=>([e])=>{const{width:i,height:n}=e.contentRect;this[t]={width:i,height:n},this.updateSVGRect()};this.attachShadow({mode:"open"}),this.containerObserver=new ResizeObserver(t("containerSize")),this.wrapperObserver=new ResizeObserver((...e)=>{t("wrapperSize")(...e),this.flushSvgDisplay()})}static get observedAttributes(){return["data-downscale-only"]}connectedCallback(){this.shadowRoot.innerHTML=`\n<style>\n  svg[${i}] { display: block; width: 100%; height: auto; vertical-align: top; }\n  span[${n}] { display: table; white-space: var(--marp-auto-scaling-white-space, nowrap); width: max-content; }\n</style>\n<div ${e}>\n  <svg part="svg" ${i}>\n    <foreignObject><span ${n}><slot></slot></span></foreignObject>\n  </svg>\n</div>\n    `.split(/\n\s*/).join(""),this.wrapper=this.shadowRoot.querySelector(`div[${e}]`)??void 0;const t=this.svg;this.svg=this.wrapper?.querySelector(`svg[${i}]`)??void 0,this.svg!==t&&(this.svgComputedStyle=this.svg?window.getComputedStyle(this.svg):void 0),this.container=this.svg?.querySelector(`span[${n}]`)??void 0,this.observe()}disconnectedCallback(){this.svg=void 0,this.svgComputedStyle=void 0,this.wrapper=void 0,this.container=void 0,this.observe()}attributeChangedCallback(){this.observe()}flushSvgDisplay(){const{svg:t}=this;t&&(t.style.display="inline",requestAnimationFrame(()=>{t.style.display=""}))}observe(){this.containerObserver.disconnect(),this.wrapperObserver.disconnect(),this.wrapper&&this.wrapperObserver.observe(this.wrapper),this.container&&this.containerObserver.observe(this.container),this.svgComputedStyle&&this.observeSVGStyle(this.svgComputedStyle)}observeSVGStyle(t){const e=()=>{const i=(()=>{const e=t.getPropertyValue("--preserve-aspect-ratio");if(e)return e.trim();return`x${(({textAlign:t,direction:e})=>{if(t.endsWith("left"))return"Min";if(t.endsWith("right"))return"Max";if("start"===t||"end"===t){let i="rtl"===e;return"end"===t&&(i=!i),i?"Max":"Min"}return"Mid"})(t)}YMid meet`})();i!==this.svgPreserveAspectRatio&&(this.svgPreserveAspectRatio=i,this.updateSVGRect()),t===this.svgComputedStyle&&requestAnimationFrame(e)};e()}updateSVGRect(){let t=Math.ceil(this.containerSize?.width??0);const e=Math.ceil(this.containerSize?.height??0);void 0!==this.dataset.downscaleOnly&&(t=Math.max(t,this.wrapperSize?.width??0));const i=this.svg?.querySelector(":scope > foreignObject");if(i?.setAttribute("width",`${t}`),i?.setAttribute("height",`${e}`),this.svg&&(this.svg.setAttribute("viewBox",`0 0 ${t} ${e}`),this.svg.setAttribute("preserveAspectRatio",this.svgPreserveAspectRatio),this.svg.style.height=t<=0||e<=0?"0":""),this.container){const t=this.svgPreserveAspectRatio.toLowerCase();this.container.style.marginLeft=t.startsWith("xmid")||t.startsWith("xmax")?"auto":"0",this.container.style.marginRight=t.startsWith("xmi")?"auto":"0"}}}const r=(t,{attrs:e={},style:i})=>class extends t{constructor(...t){super(...t);for(const[t,i]of Object.entries(e))this.hasAttribute(t)||this.setAttribute(t,i);this._shadow()}static get observedAttributes(){return["data-auto-scaling"]}connectedCallback(){this._update()}attributeChangedCallback(){this._update()}_shadow(){if(!this.shadowRoot)try{this.attachShadow({mode:"open"})}catch(t){if(!(t instanceof Error&&"NotSupportedError"===t.name))throw t}return this.shadowRoot}_update(){const t=this._shadow();if(t){const e=i?`<style>:host { ${i} }</style>`:"";let n="<slot></slot>";const{autoScaling:s}=this.dataset;if(void 0!==s){n=`<marp-auto-scaling exportparts="svg:auto-scaling" ${"downscale-only"===s?"data-downscale-only":""}>${n}</marp-auto-scaling>`}t.innerHTML=e+n}}};let o;const a=()=>o??(o=!!document.createElement("div",{is:"marp-auto-scaling"}).outerHTML.startsWith("<div is"),o),l=Symbol();let c;const d="marpitSVGPolyfill:setZoomFactor,",h=Symbol(),g=Symbol();const p=()=>{const t="Apple Computer, Inc."===navigator.vendor,e=t?[v]:[],i={then:e=>(t?(async()=>{if(void 0===c){const t=document.createElement("canvas");t.width=10,t.height=10;const e=t.getContext("2d"),i=new Image(10,10),n=new Promise(t=>{i.addEventListener("load",()=>t())});i.crossOrigin="anonymous",i.src="data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%2210%22%20viewBox%3D%220%200%201%201%22%3E%3CforeignObject%20width%3D%221%22%20height%3D%221%22%20requiredExtensions%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%3E%3Cdiv%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%20style%3D%22width%3A%201px%3B%20height%3A%201px%3B%20background%3A%20red%3B%20position%3A%20relative%22%3E%3C%2Fdiv%3E%3C%2FforeignObject%3E%3C%2Fsvg%3E",await n,e.drawImage(i,0,0),c=e.getImageData(5,5,1,1).data[3]<128}return c})().then(t=>{null==e||e(t?[v]:[])}):null==e||e([]),i)};return Object.assign(e,i)};let m,u;function v(t){const e="object"==typeof t&&t.target||document,i="object"==typeof t?t.zoom:t;window[g]||(Object.defineProperty(window,g,{configurable:!0,value:!0}),document.body.style.zoom=1.0001,document.body.offsetHeight,document.body.style.zoom=1,window.addEventListener("message",({data:t,origin:e})=>{if(e===window.origin)try{if(t&&"string"==typeof t&&t.startsWith(d)){const[,e]=t.split(","),i=Number.parseFloat(e);Number.isNaN(i)||(u=i)}}catch(t){console.error(t)}}));let n=!1;Array.from(e.querySelectorAll("svg[data-marpit-svg]"),t=>{var e,s,r,o;t.style.transform||(t.style.transform="translateZ(0)");const a=i||u||t.currentScale||1;m!==a&&(m=a,n=a);const l=t.getBoundingClientRect(),{length:c}=t.children;for(let i=0;i<c;i+=1){const n=t.children[i];if(n.getScreenCTM){const t=n.getScreenCTM();if(t){const i=null!==(s=null===(e=n.x)||void 0===e?void 0:e.baseVal.value)&&void 0!==s?s:0,c=null!==(o=null===(r=n.y)||void 0===r?void 0:r.baseVal.value)&&void 0!==o?o:0,d=n.children.length;for(let e=0;e<d;e+=1){const s=n.children[e];if("SECTION"===s.tagName){const{style:e}=s;e.transformOrigin||(e.transformOrigin=`${-i}px ${-c}px`),e.transform=`scale(${a}) matrix(${t.a}, ${t.b}, ${t.c}, ${t.d}, ${t.e-l.left}, ${t.f-l.top}) translateZ(0.0001px)`;break}}}}}}),!1!==n&&Array.from(e.querySelectorAll("iframe"),({contentWindow:t})=>{null==t||t.postMessage(`${d}${n}`,"null"===window.origin?"*":window.origin)})}function w({once:t=!1,target:e=document}={}){const i=function(t=document){if(t[h])return t[h];let e=!0;const i=()=>{e=!1,delete t[h]};Object.defineProperty(t,h,{configurable:!0,value:i});let n=[],s=!1;(async()=>{try{n=await p()}finally{s=!0}})();const r=()=>{for(const e of n)e({target:t});s&&0===n.length||e&&window.requestAnimationFrame(r)};return r(),i}(e);return t?(i(),()=>{}):i}m=1,u=void 0;const b=Symbol(),y=(e=document)=>{if("undefined"==typeof window)throw new Error("Marp Core's browser script is valid only in browser context.");if(((e=document)=>{const i=window[l];i||customElements.define("marp-auto-scaling",s);for(const n of Object.keys(t)){const s=`marp-${n}`,o=t[n].proto();a()&&o!==HTMLElement?i||customElements.define(s,r(o,{style:t[n].style}),{extends:n}):(i||customElements.define(s,r(HTMLElement,t[n])),e.querySelectorAll(`${n}[is="${s}"]`).forEach(t=>{t.outerHTML=t.outerHTML.replace(new RegExp(`^<${n}`,"i"),`<${s}`).replace(new RegExp(`</${n}>$`,"i"),`</${s}>`)}))}window[l]=!0})(e),e[b])return e[b];const i=w({target:e}),n=()=>{i(),delete e[b]},o=Object.assign(n,{cleanup:n,update:()=>y(e)});return Object.defineProperty(e,b,{configurable:!0,value:o}),o},f=document.currentScript;y(f?f.getRootNode():document)}();
 </script></foreignObject></svg></div><div class="bespoke-marp-note" data-index="0" tabindex="0"><p>A maintainer opens a test result and sees PASS. What can they safely conclude, and what should they do next? I want to begin with a real CIP build where answering that question requires looking beyond the status field.
 
-I created kci-dev and lead its development. The public Python API, comparison reports and MCP integrations make KernelCI evidence available inside the tools developers already use. Today I will follow the questions that evidence needs to answer, then return to the opening build with a report and a concrete next step.
+I created kci-dev and lead its development. I also lead the Gentoo Kernel Project and contribute to KernelCI infrastructure and CIP testing. The public Python API, comparison reports and MCP integrations make KernelCI evidence available inside the tools developers already use. Today I will follow the questions that evidence needs to answer, then return to the opening build with a report and a concrete next step.
 
 The published session title is “Beyond Pass/Fail: Kernel Testing for Developers, Applications, AI”. Development status is dated 5 December 2026. Recorded examples retain their original collection dates.
 
 Sources:
-Session details: https://www.cybertrust.co.jp/info/2026/1118-open-source-summit-japan.html</p></div><div class="bespoke-marp-note" data-index="1" tabindex="0"><p>Pause on the memfd row. Ask the audience what the PASS establishes. Someone who notices build.kselftest has already found the first limitation: this record describes building selftest artifacts. It cannot tell us whether the test ran successfully on a board.
+Session details: https://www.cybertrust.co.jp/info/2026/1118-open-source-summit-japan.html
+Author and project roles: https://www.cybertrust.co.jp/blog/linux-learning/kernelci-2025-q4-updates.html</p></div><div class="bespoke-marp-note" data-index="1" tabindex="0"><p>Pause on the memfd row. Ask the audience what the PASS establishes. Someone who notices build.kselftest has already found the first limitation: this record describes building selftest artifacts. It cannot tell us whether the test ran successfully on a board.
 
 Now keep that narrower interpretation in mind. Did the selftest itself finish building? We need the log and the installed artifacts to answer that, and they contain a surprise.
 
@@ -1166,43 +1194,33 @@ memfd record: https://api.kernelci.org/viewer?node_id=6b0982bc286e1965eccb391a</
 
 That is a false PASS even within the build phase. Some files survived, which is weaker evidence than a successful build of the whole suite. The sparc64 row presents a different problem: its log explicitly records a skipped directory, so the FAIL label does not establish a runtime failure there either.
 
-We can identify failed selftest compilation alongside a successful kernel image. We still cannot infer a runtime kernel regression or name an introducing commit. Before comparing results or automating a response, we have to preserve what operation each result actually describes.
+We can identify failed selftest compilation alongside a successful kernel image. We still cannot infer a runtime kernel regression or name an introducing commit. And memfd is not the only suite affected.
 
 Sources:
 Full selftest build log: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz
-Artifact metadata: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json</p></div><div class="bespoke-marp-note" data-index="3" tabindex="0"><p>The opening question has two parts: what operation does PASS describe, and does the evidence support that status? A kernel image, a selftest binary and a test execution are different outcomes. Success in one phase does not establish success in the next.
+Artifact metadata: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json</p></div><div class="bespoke-marp-note" data-index="3" tabindex="0"><p>memfd was not an isolated case. The selftest build node for this kernel has 67 suite records: 62 PASS and 5 FAIL. Eight of the PASS records belong to suites whose make targets failed in the log: android, arm64, bpf, core, drivers.dma-buf, memfd, rseq and vm.
+
+Four of the five FAIL records name directories that the installer skipped because they were absent from the build output. The fifth, gpio, has no matching line in this log, so its FAIL needs separate investigation.
+
+The log contains 1,138 implicit function declaration errors. The 67 stored suite records were checked on 6 December 2026. Before comparing results or automating a response, we have to preserve what operation each result actually describes.
+
+Sources:
+Selftest build records: https://api.kernelci.org/viewer?node_id=6b0982bc286e1965eccb38fa
+Full selftest build log: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz</p></div><div class="bespoke-marp-note" data-index="4" tabindex="0"><p>The opening question has two parts: what operation does PASS describe, and does the evidence support that status? A kernel image, a selftest binary and a test execution are different outcomes. Success in one phase does not establish success in the next.
 
 kernelci-core can use per-suite exit statuses when the kernel supplies a usable build report. Its older fallback checks installed files. Any file under a suite can produce PASS, even when another target failed. That inspected behavior fits the CIP evidence, although we have not established the exact source revision inside the historical build container.
 
-Keeping build.kselftest in the result path makes the phase visible. We also need the producer to preserve failures within that phase. That is the immediate repair.
+Keeping build.kselftest in the result path makes the phase visible. We also need the producer to preserve failures within that phase. That is the immediate repair, and the backup slides show a proposed kernelci-core change for older kernels.
 
 Sources:
-Suite-result implementation: https://github.com/kernelci/kernelci-core/blob/a258b3636e1526a27e7d8ed93b6745eb0c38549f/kernelci/kbuild.py</p></div><div class="bespoke-marp-note" data-index="4" tabindex="0"><p>The memfd finding has a concrete response: preserve attributable build failures when kernelci-core falls back to installed-file checks.
-
-My proposed change reads the build logs when there is no usable native report. It recognizes explicit nonzero make failures with absolute target paths under known selftest directories and attributes them to the most specific suite. Installed scripts cannot override an identified failure. Usable native reports retain precedence.
-
-For this evidence, the proposed classification is FAIL. The development commit is 65a7e5b23f78b31e1818f9206dd249478ed7c612. Integration and deployment remain pending as of 5 December. It cannot recover every failure from a log and leaves the absent-directory skip problem separate.
-
-kci-dev reads the status the service supplies. Its comparison service does not independently diagnose compiler logs. Correcting result production and helping a maintainer investigate are complementary parts of the work.
-
-Sources:
-Proposed reporting fix: https://github.com/aliceinwire/kernelci-core/blob/65a7e5b23f78b31e1818f9206dd249478ed7c612/kernelci/kbuild.py
-Upstream report handling: https://github.com/kernelci/kernelci-core/blob/8ebc606a4dfa66b62b1cb213fb880efcda467d3f/kernelci/kbuild.py</p></div><div class="bespoke-marp-note" data-index="5" tabindex="0"><p>This investigation is the kind of work I want our tools to support. My perspective comes from maintaining kernels and working on the infrastructure that tests them.
-
-I started kci-dev in 2024, and it became an official KernelCI project. This year's public Python API and shared regression-report service extend that work beyond a terminal command. Applications can retrieve the same evidence and reuse the comparison logic.
-
-The CIP build illustrates a recurring need across those workflows. Once we have understood one record, the next question is whether anything changed between the revisions we care about. That is where the shared interface becomes useful.
-
-Sources:
-Project history: https://kernelci.org/2026/09/
-Author and project roles: https://www.cybertrust.co.jp/blog/linux-learning/kernelci-2025-q4-updates.html</p></div><div class="bespoke-marp-note" data-index="6" tabindex="0"><p>For the CIP build, the log tells us to investigate a selftest compilation failure. A release review asks an additional question: is a failure new, already present, or only apparent because the tested environments changed?
+Suite-result implementation: https://github.com/kernelci/kernelci-core/blob/a258b3636e1526a27e7d8ed93b6745eb0c38549f/kernelci/kbuild.py</p></div><div class="bespoke-marp-note" data-index="5" tabindex="0"><p>For the CIP build, the log tells us to investigate a selftest compilation failure. A release review asks an additional question: is a failure new, already present, or only apparent because the tested environments changed?
 
 The tool needs to compare the intended revisions and keep enough identity to avoid mixing unrelated observations. Then it needs to show a reviewer what deserves attention, including where the evidence is incomplete.
 
 These questions provide the structure for the applications I will show. The recorded release and patch examples use their own revisions and dates. They illustrate the same review problems, and are separate from the November memfd investigation.
 
 Sources:
-Regression service: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/libs/regression.py</p></div><div class="bespoke-marp-note" data-index="7" tabindex="0"><p>A CLI command, a release report and an MCP client can start from the same public interface. That lets the work of retrieving and comparing evidence live in one place.
+Regression service: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/libs/regression.py</p></div><div class="bespoke-marp-note" data-index="6" tabindex="0"><p>A CLI command, a release report and an MCP client can start from the same public interface. That lets the work of retrieving and comparing evidence live in one place.
 
 The architecture connects several user interfaces to a common Python layer. The CLI comparison and gate, the release-review application, and the MCP compare_checkouts tool all use the public client. KernelCIClient fetches the requested result sets and can use RegressionReport to classify them.
 
@@ -1215,7 +1233,7 @@ To see why the comparison matters, look at a release report whose total number o
 Sources:
 Public client: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/api.py
 Pure classifier: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/libs/regression.py
-MCP comparison: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/mcp/tools_dashboard.py</p></div><div class="bespoke-marp-note" data-index="8" tabindex="0"><p>A lower failure count looks encouraging. Before accepting that impression, ask whether the candidate ran the same work and whether any matching test became worse.
+MCP comparison: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/mcp/tools_dashboard.py</p></div><div class="bespoke-marp-note" data-index="7" tabindex="0"><p>A lower failure count looks encouraging. Before accepting that impression, ask whether the candidate ran the same work and whether any matching test became worse.
 
 This is a historical report, not a live count. The baseline is commit 79643295eba17affbd16ca97f3ef04c90266b28c and the candidate is a91a6aa9253c64936f0bd8273a2a3c11522ec9c3, on linux-6.6.y. The recorded candidate corresponds to the v6.6.158 report.
 
@@ -1226,7 +1244,7 @@ The identity-based comparison retained one regression candidate. It also contain
 The useful next step is to match individual observations. That is how the report finds the regression candidate hidden by the improved total.
 
 Sources:
-Recorded comparison and full hashes: https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json</p></div><div class="bespoke-marp-note" data-index="9" tabindex="0"><p>The release totals combine different observation sets. A test with the same short name on another board or configuration is not an interchangeable observation.
+Recorded comparison and full hashes: https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json</p></div><div class="bespoke-marp-note" data-index="8" tabindex="0"><p>The release totals combine different observation sets. A test with the same short name on another board or configuration is not an interchangeable observation.
 
 Comparing only a test name would mix unrelated environments. The shared report keeps the result kind, origin, platform, architecture, compiler, configuration and path. Builds, boots and tests are processed separately. Within each kind, the remaining identity fields determine the comparison groups.
 
@@ -1237,7 +1255,7 @@ There are limits. Unknown metadata can weaken matching, and this identity does n
 Once matching is explicit, the report can separate a new failure from one that was already present.
 
 Sources:
-Identity implementation: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/libs/regression.py</p></div><div class="bespoke-marp-note" data-index="10" tabindex="0"><p>A maintainer needs different follow-up for a newly failing observation, an existing failure, and a result that is absent. These categories preserve that distinction.
+Identity implementation: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/libs/regression.py</p></div><div class="bespoke-marp-note" data-index="9" tabindex="0"><p>A maintainer needs different follow-up for a newly failing observation, an existing failure, and a result that is absent. These categories preserve that distinction.
 
 These are the six categories in RegressionReport. The table gives the usual transitions, while the backup slide records the exact precedence rules. A valid history classification can affect whether a matching failure is considered a regression, and an unstable history classification takes priority for matched results.
 
@@ -1248,7 +1266,7 @@ Unchanged matching passes are omitted from the report's change list. Application
 Now return to the recorded release comparison. Its regression candidate identifies a specific watchdog test and the environment in which it changed.
 
 Sources:
-Classification and precedence: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/libs/regression.py</p></div><div class="bespoke-marp-note" data-index="11" tabindex="0"><p>Here is the payoff from matching the evidence. The reviewer has a concrete test to inspect even though the overall failure count improved.
+Classification and precedence: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/libs/regression.py</p></div><div class="bespoke-marp-note" data-index="10" tabindex="0"><p>Here is the payoff from matching the evidence. The reviewer has a concrete test to inspect even though the overall failure count improved.
 
 The regression candidate has a concrete identity and links to both observations. The baseline test ID is maestro:6aa951a120239ade903b8b85 and the candidate test ID is maestro:6ac10d6da3f195e1aa2b706c. The full configuration is retained in the JSON, including the Chromebook and module-compression settings.
 
@@ -1259,7 +1277,7 @@ The report keeps the candidate even though the overall number of failed tests fe
 A useful release report carries this identity and its evidence links into the review, together with the limits of the comparison.
 
 Sources:
-Recorded candidate and result IDs: https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json</p></div><div class="bespoke-marp-note" data-index="12" tabindex="0"><p>The watchdog finding should remain inspectable after we leave the terminal. This application turns the shared comparison into a report another maintainer can review.
+Recorded candidate and result IDs: https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json</p></div><div class="bespoke-marp-note" data-index="11" tabindex="0"><p>The watchdog finding should remain inspectable after we leave the terminal. This application turns the shared comparison into a report another maintainer can review.
 
 The release-review application is a concrete example of importing kci-dev into a separate tool. It uses the public client directly and preserves the library's comparison classifications rather than calling the CLI and parsing text.
 
@@ -1271,7 +1289,7 @@ A CI workflow can use the same categories to decide when to stop for review. Tha
 
 Sources:
 Application source and behavior: https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/README.md
-Report implementation: https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/report.py</p></div><div class="bespoke-marp-note" data-index="13" tabindex="0"><p>The release example gives us a concrete policy: draw attention to regression candidates. The gate makes a chosen policy available to a calling script by comparing existing results.
+Report implementation: https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/report.py</p></div><div class="bespoke-marp-note" data-index="12" tabindex="0"><p>The release example gives us a concrete policy: draw attention to regression candidates. The gate makes a chosen policy available to a calling script by comparing existing results.
 
 It checks incompleteness first. An incomplete comparison or command error exits two. A complete report containing a selected failure category exits one. Otherwise the command exits zero.
 
@@ -1282,7 +1300,7 @@ Zero means the selected categories did not trigger for the collected observation
 The gate does not schedule testing. A patch without results needs a separate submission workflow, which is the next example.
 
 Sources:
-Gate implementation: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/subcommands/results/__init__.py</p></div><div class="bespoke-marp-note" data-index="14" tabindex="0"><p>At this point the reviewer needs new evidence. kci-patchwork starts with a selected series and a base checkout, then prepares a reproducible submission request.
+Gate implementation: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/subcommands/results/__init__.py</p></div><div class="bespoke-marp-note" data-index="13" tabindex="0"><p>At this point the reviewer needs new evidence. kci-patchwork starts with a selected series and a base checkout, then prepares a reproducible submission request.
 
 kci-patchwork accepts a complete series URL and resolves the ordered patch set through the Patchwork API. Preparation stores the inputs and a manifest, giving later stages a stable record of what was selected.
 
@@ -1290,22 +1308,11 @@ BASE_NODE must identify an appropriate existing checkout in the chosen instance.
 
 The command on this slide prepares the run. Adding --submit starts the submission and watch workflow. The application uses kci-dev's public client for KernelCI operations. It is a standalone integration, and does not claim that the Patchwork website has embedded kci-dev or that a review comment has been posted.
 
-Once a request crosses the network, we also need to know which attempt we are watching. Otherwise a connection problem can leave the reviewer uncertain about what actually ran.
+The application also saves each submission attempt, so a later run can reconcile it after a network failure. The backup slides show that flow. Even a completed attempt leaves one more question: did it produce evidence comparable with the baseline?
 
 Sources:
 Patchwork application: https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/README.md
-Workflow details: https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/docs/workflow.md</p></div><div class="bespoke-marp-note" data-index="15" tabindex="0"><p>The identity problem continues after submission: the report must describe the selected patches and the attempt we actually sent.
-
-Submission crosses a boundary where a network failure can leave the client uncertain whether a job was created. Repeating the request immediately can create duplicate work. The application therefore saves its attempt and supports reconciliation when submission is unknown.
-
-After a known submission, the watcher may return while jobs are still running. A timeout is not the same as a failed kernel test. The saved run can be inspected or watched again. Comparison begins after the patched tree reaches complete terminal results.
-
-The report retains the baseline identity, patched-tree identity and observed execution scope. Existing output directories are protected against accidental reuse. These workflow decisions belong around the API, while the API handles the KernelCI operations themselves.
-
-Even a completed attempt leaves one more question. Did it produce evidence comparable with the baseline?
-
-Sources:
-Submission and recovery workflow: https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/docs/workflow.md</p></div><div class="bespoke-marp-note" data-index="16" tabindex="0"><p>This October CIP example is a separate recorded patch run. Its successful terminal jobs let us test the assumption that a completed run gives us a complete comparison.
+Workflow details: https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/docs/workflow.md</p></div><div class="bespoke-marp-note" data-index="14" tabindex="0"><p>This October CIP example is a separate recorded patch run. Its successful terminal jobs let us test the assumption that a completed run gives us a complete comparison.
 
 This capture recovered the terminal state of an existing staging run. Public API snapshots were replayed through the unmodified collector. Local run metadata was reconstructed, so the capture is not presented as the original invocation's untouched output. No new submission was made during recovery.
 
@@ -1316,7 +1323,7 @@ Those counts do not mean 3,699 required tests failed. They show that the selecte
 The lesson matches the opening build: success applies to particular work. A kernel build PASS cannot stand in for runtime tests that are absent from the patched run.
 
 Sources:
-Recorded terminal evidence and provenance: https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/patchwork-series-1178390-completed.json</p></div><div class="bespoke-marp-note" data-index="17" tabindex="0"><p>A maintainer should be able to inspect this evidence while reviewing the email revision. My b4 development branch adds result lookup and authenticated test requests through KernelCIClient. The optional extra requires kci-dev 0.1.13 or newer.
+Recorded terminal evidence and provenance: https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/patchwork-series-1178390-completed.json</p></div><div class="bespoke-marp-note" data-index="15" tabindex="0"><p>A maintainer should be able to inspect this evidence while reviewing the email revision. My b4 development branch adds result lookup and authenticated test requests through KernelCIClient. The optional extra requires kci-dev 0.1.13 or newer.
 
 For existing results, kernelci-link saves the exact email revision with the repository, branch, full commit, origin and Dashboard endpoint. It confirms that results exist. The association remains user-supplied, so it does not prove patch equivalence.
 
@@ -1329,16 +1336,7 @@ b4 development workflow: https://github.com/aliceinwire/b4/blob/707688002335eae9
 Result lookup: https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/src/b4/kernelci.py
 Patch submission: https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/src/b4/kernelci_submit.py
 Existing-result links: https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/src/b4/kernelci_links.py
-Dependency: https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/pyproject.toml</p></div><div class="bespoke-marp-note" data-index="18" tabindex="0"><p>The shared client is already useful across these applications. Release review reuses RegressionReport. The Patchwork application compares Maestro job subtrees with its own matching and recovery policy. b4 retrieves outcomes for a linked commit or a submitted tree.
-
-Those results answer related but distinct questions. b4's summary does not establish that a patch introduced a regression, and the Patchwork comparison has its own vocabulary. Reusing the transport does not make their decision rules interchangeable.
-
-This distinction also matters when a conversational client uses the interface. It should receive the structured comparison where one exists, and explain the scope of the evidence it actually retrieved.
-
-Sources:
-Release-review adapter: https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/client.py
-Patchwork comparison: https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/kci_patchwork/comparison.py
-b4 result lookup: https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/src/b4/kernelci.py</p></div><div class="bespoke-marp-note" data-index="19" tabindex="0"><p>The next consumer is a conversational client. It can ask for the same comparison used by the CLI and Python applications.
+Dependency: https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/pyproject.toml</p></div><div class="bespoke-marp-note" data-index="16" tabindex="0"><p>The next consumer is a conversational client. It can ask for the same comparison used by the CLI and Python applications.
 
 MCP is another interface to the public client. In the inspected source, compare_checkouts calls KernelCIClient.compare_results and returns the report, including duplicate occurrences and the incomplete flag. The model does not need to invent its own regression classification from a screenshot or aggregate counts.
 
@@ -1351,30 +1349,18 @@ Now return to the opening CIP build. We can use MCP to retrieve its records and 
 Sources:
 Registered MCP comparison tool: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/mcp/tools_dashboard.py
 MCP documentation: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/docs/mcp.md
-MCP contribution: https://github.com/kernelci/kci-dev/pull/278</p></div><div class="bespoke-marp-note" data-index="20" tabindex="0"><p>Return to the same CIP build from the opening. This request asks for the investigation to become a report another maintainer can follow.
+MCP contribution: https://github.com/kernelci/kci-dev/pull/278</p></div><div class="bespoke-marp-note" data-index="17" tabindex="0"><p>Return to the same CIP build from the opening. This request asks for the investigation to become a report another maintainer can follow.
 
 The build and suite records were retrieved through KernelCI MCP on 1 December. The linked selftest log and manifest explain the recorded statuses. The request shown is a reusable example, and the report files are available as Markdown and HTML alongside the slides.
 
 MCP supplies the structured records and artifact links. ChatGPT organizes the findings and next steps. The evidence remains in the linked records and artifacts, and the report retains their historical dates.
 
-These records cover the build phase. Answering a runtime question needs separate evidence. The next slide follows each finding back to its source.
+These records cover the build phase. Answering a runtime question needs separate evidence. The next slide shows the report it produced.
 
 Sources:
-CIP build record: https://kernelci-api.westus3.cloudapp.azure.com/viewer?node_id=6b097cc9286e1965eccb32af
+CIP build record: https://api.kernelci.org/viewer?node_id=6b097cc9286e1965eccb32af
 Selftest log: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz
-Artifact manifest: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json</p></div><div class="bespoke-marp-note" data-index="21" tabindex="0"><p>For this report, we are investigating one historical build. We do not need to invent a baseline comparison to explain its compiler errors.
-
-The build and suite records establish the revision, environment, reported statuses and artifact links. Following the selftest log reveals the failed memfd_test target. The manifest confirms that other files were installed while the binary is absent. The conclusion comes from that combined evidence.
-
-A truncated log excerpt can miss the relevant failure. Check the linked artifact and state any collection limits. The known-issue lookups for these suite records returned no usable payload, so their association status remains unknown.
-
-The resulting report should let a reader follow the same path. It can state the failed compilation, retain the historical PASS observation and identify the next check without claiming successful runtime execution.
-
-Sources:
-MCP tools and response limits: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/docs/mcp.md
-Tool implementations: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/mcp/tools_dashboard.py
-CIP selftest log: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz
-Artifact manifest: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json</p></div><div class="bespoke-marp-note" data-index="22" tabindex="0"><p>This report answers the opening question. The kernel image built, but memfd_test failed to compile despite the suite's PASS. The log and manifest support that conclusion. The sparc64 log records a skipped directory, which does not establish a runtime failure.
+Artifact manifest: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json</p></div><div class="bespoke-marp-note" data-index="18" tabindex="0"><p>This report answers the opening question. The kernel image built, but memfd_test failed to compile despite the suite's PASS. The log and manifest support that conclusion. The sparc64 log records a skipped directory, which does not establish a runtime failure.
 
 The report retains the historical statuses and explains them separately. The build ran on 27 November, the evidence review took place on 1 December, and the reporting proposal update dates to 5 December.
 
@@ -1387,7 +1373,7 @@ Proposed reporting fix: https://github.com/aliceinwire/kernelci-core/blob/65a7e5
 sparc64 record: https://api.kernelci.org/viewer?node_id=6b0982bc286e1965eccb3930
 memfd record: https://api.kernelci.org/viewer?node_id=6b0982bc286e1965eccb391a
 Build log: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz
-Artifact manifest: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json</p></div><div class="bespoke-marp-note" data-index="23" tabindex="0"><p>Reading a report has not submitted a new build. New evidence requires an explicit call to a configured action tool.
+Artifact manifest: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json</p></div><div class="bespoke-marp-note" data-index="19" tabindex="0"><p>Reading a report has not submitted a new build. New evidence requires an explicit call to a configured action tool.
 
 The tool annotations added in #332 distinguish reads from actions. Dashboard queries and Maestro node reads use readOnlyHint=True. Retry, checkout and patchset submission use False. These hints describe operations. Credentials and the service enforce authorization.
 
@@ -1398,7 +1384,7 @@ The HTTP transport needs deployment-provided access control where required. For 
 Sources:
 Tool annotations: https://github.com/kernelci/kci-dev/pull/332
 Dashboard registration: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/mcp/tools_dashboard.py
-Maestro registration: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/mcp/tools_maestro.py</p></div><div class="bespoke-marp-note" data-index="24" tabindex="0"><p>The memfd investigation and the recorded patch run reveal the same gap from different directions. We need to know which operations and environments the review requires.
+Maestro registration: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/mcp/tools_maestro.py</p></div><div class="bespoke-marp-note" data-index="20" tabindex="0"><p>The memfd investigation and the recorded patch run reveal the same gap from different directions. We need to know which operations and environments the review requires.
 
 There are two different sources of incompleteness: the tool may fail to retrieve evidence, or the available evidence may not cover the required work. A successful request can still return no useful executions for the question we intended to ask.
 
@@ -1410,7 +1396,7 @@ This gives a useful boundary for adoption: use the existing reports for the evid
 
 Sources:
 Core comparison: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/api.py
-Release-review adapter: https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/client.py</p></div><div class="bespoke-marp-note" data-index="25" tabindex="0"><p>The workflows sit at different stages. kci-dev v0.1.13 is the published release from 3 December, at 121e45044c50de414b6112bd9ead415e77ba9673. It includes shared checkout issue reports, six added MCP tools, annotations and the compare/gate configuration fix.
+Release-review adapter: https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/client.py</p></div><div class="bespoke-marp-note" data-index="21" tabindex="0"><p>The workflows sit at different stages. kci-dev v0.1.13 is the published release from 3 December, at 121e45044c50de414b6112bd9ead415e77ba9673. It includes shared checkout issue reports, six added MCP tools, annotations and the compare/gate configuration fix.
 
 The release also includes Denys Fedoryshchenko's MCP analytics logging and the dependency update for Pydantic 2.14 compatibility. The setup example pins this release.
 
@@ -1422,7 +1408,7 @@ Sources:
 v0.1.13 release: https://github.com/kernelci/kci-dev/releases/tag/v0.1.13
 MCP dependency: https://github.com/kernelci/kci-dev/pull/334
 b4 development work: https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/docs/maintainer/review.rst
-Selftest proposal: https://github.com/aliceinwire/kernelci-core/blob/65a7e5b23f78b31e1818f9206dd249478ed7c612/kernelci/kbuild.py</p></div><div class="bespoke-marp-note" data-index="26" tabindex="0"><p>The examples give us specific follow-up work. The release comparison needs history belonging to the selected candidate. The release-review adapter already checks that relationship, while the common comparison needs stronger checking.
+Selftest proposal: https://github.com/aliceinwire/kernelci-core/blob/65a7e5b23f78b31e1818f9206dd249478ed7c612/kernelci/kbuild.py</p></div><div class="bespoke-marp-note" data-index="22" tabindex="0"><p>The examples give us specific follow-up work. The release comparison needs history belonging to the selected candidate. The release-review adapter already checks that relationship, while the common comparison needs stronger checking.
 
 The patch run shows why we need an expected test plan. Observed results cannot establish that every required job was scheduled and completed. Coverage needs its own declared set of jobs and environments.
 
@@ -1435,11 +1421,11 @@ Legacy selftest proposal: https://github.com/aliceinwire/kernelci-core/blob/65a7
 Core comparison limits: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/api.py
 Application history protection: https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/client.py
 Issue-report work: https://github.com/kernelci/kci-dev/pull/330
-Build result handling: https://github.com/kernelci/kernelci-core/blob/a258b3636e1526a27e7d8ed93b6745eb0c38549f/kernelci/kbuild.py</p></div><div class="bespoke-marp-note" data-index="27" tabindex="0"><p>I want the ownership of this work to be clear. I created kci-dev, continue to lead it, and contributed the public Python API and shared RegressionReport service. My recent additions share checkout issue reports with the CLI and MCP, expose tree and hardware reports, and annotate tool behavior. These ship in v0.1.13. The new b4 integration and proposed kernelci-core correction extend this work into patch review and build-result reporting. Ben Copeland contributed the MCP server and patchset command. Denys Fedoryshchenko contributed external KCIDB build submission and storage support.
+Build result handling: https://github.com/kernelci/kernelci-core/blob/a258b3636e1526a27e7d8ed93b6745eb0c38549f/kernelci/kbuild.py</p></div><div class="bespoke-marp-note" data-index="23" tabindex="0"><p>I want the ownership of this work to be clear. I created kci-dev, continue to lead it, and contributed the public Python API and shared RegressionReport service. My recent additions share checkout issue reports with the CLI and MCP, expose tree and hardware reports, and annotate tool behavior. These ship in v0.1.13. The new b4 integration and proposed kernelci-core correction extend this work into patch review and build-result reporting. Ben Copeland contributed the MCP server and patchset command. Denys Fedoryshchenko contributed external KCIDB build submission and storage support.
 
 Earlier comparison work by Gustavo Padovan, and issue and validation workflows by Jeny Sadadia and other contributors, are part of the foundation. Lab operators and maintainers keep the underlying evidence available.
 
-The applications discussed at LPC help identify concrete requirements for the common project. Contributions can start with a workflow that currently needs custom glue, an example of misleading result interpretation, or a specific guarantee that would let an existing tool use KernelCI more reliably.
+These applications help identify concrete requirements for the common project. Contributions can start with a workflow that currently needs custom glue, an example of misleading result interpretation, or a specific guarantee that would let an existing tool use KernelCI more reliably.
 
 Sources:
 v0.1.13 contributions: https://github.com/kernelci/kci-dev/releases/tag/v0.1.13
@@ -1447,9 +1433,11 @@ v0.1.8 contributions: https://github.com/kernelci/kci-dev/releases/tag/v0.1.8
 v0.1.11 contributions: https://github.com/kernelci/kci-dev/releases/tag/v0.1.11
 v0.1.12 contributions: https://github.com/kernelci/kci-dev/releases/tag/v0.1.12
 Shared reports: https://github.com/kernelci/kci-dev/pull/330
-Tool annotations: https://github.com/kernelci/kci-dev/pull/332</p></div><div class="bespoke-marp-note" data-index="28" tabindex="0"><p>Return to the PASS we started with. We can now give the maintainer a specific answer. The kernel image built, memfd_test failed to compile, and the selected records do not establish a successful runtime test.
+Tool annotations: https://github.com/kernelci/kci-dev/pull/332</p></div><div class="bespoke-marp-note" data-index="24" tabindex="0"><p>Return to the PASS we started with. We can now give the maintainer a specific answer. The kernel image built, memfd_test failed to compile, and the selected records do not establish a successful runtime test.
 
-The next step is to investigate the compiler errors and rebuild the affected selftests. The proposed reporting change preserves attributable failures for future result production. Its deployment is still pending, and the historical record keeps its original PASS value.
+The pinned CIP source includes linux/fcntl.h instead of fcntl.h in both memfd_test.c and fuse_test.c, so open, fcntl and fallocate are undeclared. Upstream commit 1c49e3783f88 replaces that include in both files and fixes exactly these diagnostics. It is included in v5.11-rc1. GCC 14 turns implicit function declarations into errors by default, so an unchanged rebuild with the same toolchain would hit them again. The next step is to backport the header fix to 5.10-cip and rebuild the selftests. The rebuild must establish whether any other failures remain.
+
+The proposed reporting change preserves attributable failures for future result production. Its deployment is still pending, and the historical record keeps its original PASS value.
 
 The wider work makes this kind of investigation usable in existing workflows. kci-dev provides shared access and comparison. Applications carry the evidence into release and patch review. MCP makes those operations available to conversational reports. Each consumer needs to retain the facts and the limits that matter to the maintainer's decision.
 
@@ -1458,10 +1446,56 @@ Invite the audience to bring one difficult result or missing piece of evidence f
 Sources:
 CIP selftest log: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz
 Artifact manifest: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json
+Upstream fix: https://git.kernel.org/torvalds/c/1c49e3783f88
+CIP memfd source: https://kernel.googlesource.com/pub/scm/linux/kernel/git/cip/linux-cip/+/bd8b111cdf1d9897bf4d826b7305a9c16bfe5f71/tools/testing/selftests/memfd/memfd_test.c
+CIP fuse source: https://kernel.googlesource.com/pub/scm/linux/kernel/git/cip/linux-cip/+/bd8b111cdf1d9897bf4d826b7305a9c16bfe5f71/tools/testing/selftests/memfd/fuse_test.c
+GCC 14 porting notes: https://gcc.gnu.org/gcc-14/porting_to.html
 Proposed reporting fix: https://github.com/aliceinwire/kernelci-core/blob/65a7e5b23f78b31e1818f9206dd249478ed7c612/kernelci/kbuild.py
-Project and contribution guide: https://github.com/kernelci/kci-dev</p></div><div class="bespoke-marp-note" data-index="29" tabindex="0"><p>Ask for one concrete review question from the audience. Which result would they want to inspect, compare or request from the tool they already use? What evidence would let them take the next step?
+Project and contribution guide: https://github.com/kernelci/kci-dev</p></div><div class="bespoke-marp-note" data-index="25" tabindex="0"><p>Ask for one concrete review question from the audience. Which result would they want to inspect, compare or request from the tool they already use? What evidence would let them take the next step?
 
-The main talk ends here. The backup slides contain the development timeline, API examples, exact classifier behavior, command syntax and version details for the discussion.</p></div><div class="bespoke-marp-note" data-index="30" tabindex="0"><p>The Python API merged on 3 July. It exposes KernelCIClient and a command-compatible helper, run_command. The shared regression-report service merged on 3 September and shipped in v0.1.12 on 23 October.
+The main talk ends here. The backup slides contain the development timeline, API examples, exact classifier behavior, command syntax and version details for the discussion.</p></div><div class="bespoke-marp-note" data-index="26" tabindex="0"><p>The memfd finding has a concrete response: preserve attributable build failures when kernelci-core falls back to installed-file checks.
+
+My proposed change reads the build logs when there is no usable native report. It recognizes explicit nonzero make failures with absolute target paths under known selftest directories and attributes them to the most specific suite. Installed scripts cannot override an identified failure. Usable native reports retain precedence.
+
+For this evidence, the proposed classification is FAIL. The development commit is 65a7e5b23f78b31e1818f9206dd249478ed7c612. Integration and deployment remain pending as of 5 December. It cannot recover every failure from a log and leaves the absent-directory skip problem separate.
+
+kci-dev reads the status the service supplies. Its comparison service does not independently diagnose compiler logs. Correcting result production and helping a maintainer investigate are complementary parts of the work.
+
+Sources:
+Proposed reporting fix: https://github.com/aliceinwire/kernelci-core/blob/65a7e5b23f78b31e1818f9206dd249478ed7c612/kernelci/kbuild.py
+Upstream report handling: https://github.com/kernelci/kernelci-core/blob/8ebc606a4dfa66b62b1cb213fb880efcda467d3f/kernelci/kbuild.py</p></div><div class="bespoke-marp-note" data-index="27" tabindex="0"><p>The identity problem continues after submission: the report must describe the selected patches and the attempt we actually sent.
+
+Submission crosses a boundary where a network failure can leave the client uncertain whether a job was created. Repeating the request immediately can create duplicate work. The application therefore saves its attempt and supports reconciliation when submission is unknown.
+
+After a known submission, the watcher may return while jobs are still running. A timeout is not the same as a failed kernel test. The saved run can be inspected or watched again. Comparison begins after the patched tree reaches complete terminal results.
+
+The report retains the baseline identity, patched-tree identity and observed execution scope. Existing output directories are protected against accidental reuse. These workflow decisions belong around the API, while the API handles the KernelCI operations themselves.
+
+Even a completed attempt leaves one more question. Did it produce evidence comparable with the baseline?
+
+Sources:
+Submission and recovery workflow: https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/docs/workflow.md</p></div><div class="bespoke-marp-note" data-index="28" tabindex="0"><p>The shared client is already useful across these applications. Release review reuses RegressionReport. The Patchwork application compares Maestro job subtrees with its own matching and recovery policy. b4 retrieves outcomes for a linked commit or a submitted tree.
+
+Those results answer related but distinct questions. b4's summary does not establish that a patch introduced a regression, and the Patchwork comparison has its own vocabulary. Reusing the transport does not make their decision rules interchangeable.
+
+This distinction also matters when a conversational client uses the interface. It should receive the structured comparison where one exists, and explain the scope of the evidence it actually retrieved.
+
+Sources:
+Release-review adapter: https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/client.py
+Patchwork comparison: https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/kci_patchwork/comparison.py
+b4 result lookup: https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/src/b4/kernelci.py</p></div><div class="bespoke-marp-note" data-index="29" tabindex="0"><p>For this report, we are investigating one historical build. We do not need to invent a baseline comparison to explain its compiler errors.
+
+The build and suite records establish the revision, environment, reported statuses and artifact links. Following the selftest log reveals the failed memfd_test target. The manifest confirms that other files were installed while the binary is absent. The conclusion comes from that combined evidence.
+
+A truncated log excerpt can miss the relevant failure. Check the linked artifact and state any collection limits. The known-issue lookups for these suite records returned no usable payload, so their association status remains unknown.
+
+The resulting report should let a reader follow the same path. It can state the failed compilation, retain the historical PASS observation and identify the next check without claiming successful runtime execution.
+
+Sources:
+MCP tools and response limits: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/docs/mcp.md
+Tool implementations: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/mcp/tools_dashboard.py
+CIP selftest log: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz
+Artifact manifest: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json</p></div><div class="bespoke-marp-note" data-index="30" tabindex="0"><p>The Python API merged on 3 July. It exposes KernelCIClient and a command-compatible helper, run_command. The shared regression-report service merged on 3 September and shipped in v0.1.12 on 23 October.
 
 The release-review and Patchwork applications make the API's value visible in complete workflows. I also worked on reliability around the interfaces, including the compare and gate configuration fix merged on 30 October. That fix now ships in v0.1.13.
 
@@ -1586,7 +1620,7 @@ Without a usable native report, the proposal scans build_kselftest.log and build
 
 Usable native reports remain authoritative. A failed or skipped aggregate build still returns the existing suite outcomes before the log fallback runs. Missing or unreadable logs leave the historical installed-file behavior in place.
 
-This narrows the false-PASS problem but does not establish complete success from the absence of a matching log line. It also does not correct the foreign-architecture false-FAIL case. Integration and deployment remain pending, and the historical records keep their recorded values.
+This narrows the false-PASS problem but does not establish complete success from the absence of a matching log line. It also does not change the FAIL recorded for skipped directories. Integration and deployment remain pending, and the historical records keep their recorded values.
 
 Sources:
 Proposed implementation: https://github.com/aliceinwire/kernelci-core/blob/65a7e5b23f78b31e1818f9206dd249478ed7c612/kernelci/kbuild.py

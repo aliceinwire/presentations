@@ -18,7 +18,7 @@ ol { padding-left: 5mm; margin: 1mm 0 2mm; }
 li { margin: 1mm 0; }
 @media screen { body { max-width: 182mm; margin: 12mm auto; padding: 0 5mm; } }
 </style></head><body><h1>CIP selftest build review</h1>
-<p>Evidence reviewed on <strong>1 December 2026</strong>. Build recorded on <strong>27 November 2026</strong>.</p>
+<p>Evidence reviewed on <strong>1 December 2026</strong>. Build recorded on <strong>27 November 2026</strong>. Reporting proposal updated on <strong>5 December 2026</strong>.</p>
 <h2>Assessment</h2>
 <p>The kernel build passed, while some selftest programs failed to compile. The selected suite statuses do not reliably describe the build evidence. These records do not establish a runtime kernel regression.</p>
 <h2>Selected build</h2>
@@ -76,9 +76,13 @@ li { margin: 1mm 0; }
 </tr>
 </tbody>
 </table>
+<h2>Proposed reporting correction</h2>
+<p>The <a href="https://github.com/aliceinwire/kernelci-core/blob/65a7e5b23f78b31e1818f9206dd249478ed7c612/kernelci/kbuild.py">kernelci-core proposal</a> preserves explicit suite build failures when older kernels do not supply a usable native build report. It attributes failed absolute make targets to the most specific selftest suite and keeps the failure visible even when scripts or other files were installed.</p>
+<p>For the selected <code>memfd</code> evidence, this rule yields <strong>FAIL</strong>. Usable native build reports retain precedence. The proposal is on a development fork and is not in upstream main as of 5 December. The historical record above remains PASS.</p>
+<p>The correction addresses result reporting. The compiler errors still require investigation and a rebuild. Foreign-architecture skip handling remains separate, and failures without attributable log targets can still escape the fallback.</p>
 <h2>Follow-up checks</h2>
 <ol>
-<li>Preserve each suite's build errors and explicit skip reasons when generating result records.</li>
+<li>Integrate the proposed failure-preserving fallback and address justified skip reasons separately.</li>
 <li>Investigate the <code>memfd</code> compiler errors, rebuild the affected selftests, and check that the expected binaries are present before assessing runtime results.</li>
 </ol>
 <h2>Scope and limitations</h2>

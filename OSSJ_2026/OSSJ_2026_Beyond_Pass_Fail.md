@@ -22,6 +22,7 @@ footer: "Arisu Tachibana / Open Source Summit Japan 2026"
 **Arisu Tachibana**
 
 kci-dev creator and project lead\
+Gentoo Kernel Project lead\
 Cybertrust Japan Co., Ltd.
 
 Open Source Summit Japan 2026\
@@ -32,12 +33,13 @@ Open Source Summit Japan 2026\
 <!--
 A maintainer opens a test result and sees PASS. What can they safely conclude, and what should they do next? I want to begin with a real CIP build where answering that question requires looking beyond the status field.
 
-I created kci-dev and lead its development. The public Python API, comparison reports and MCP integrations make KernelCI evidence available inside the tools developers already use. Today I will follow the questions that evidence needs to answer, then return to the opening build with a report and a concrete next step.
+I created kci-dev and lead its development. I also lead the Gentoo Kernel Project and contribute to KernelCI infrastructure and CIP testing. The public Python API, comparison reports and MCP integrations make KernelCI evidence available inside the tools developers already use. Today I will follow the questions that evidence needs to answer, then return to the opening build with a report and a concrete next step.
 
 The published session title is “Beyond Pass/Fail: Kernel Testing for Developers, Applications, AI”. Development status is dated 5 December 2026. Recorded examples retain their original collection dates.
 
 Sources:
 Session details: https://www.cybertrust.co.jp/info/2026/1118-open-source-summit-japan.html
+Author and project roles: https://www.cybertrust.co.jp/blog/linux-learning/kernelci-2025-q4-updates.html
 -->
 
 ---
@@ -93,11 +95,41 @@ The log changes our answer. The memfd compiler output reports implicit function 
 
 That is a false PASS even within the build phase. Some files survived, which is weaker evidence than a successful build of the whole suite. The sparc64 row presents a different problem: its log explicitly records a skipped directory, so the FAIL label does not establish a runtime failure there either.
 
-We can identify failed selftest compilation alongside a successful kernel image. We still cannot infer a runtime kernel regression or name an introducing commit. Before comparing results or automating a response, we have to preserve what operation each result actually describes.
+We can identify failed selftest compilation alongside a successful kernel image. We still cannot infer a runtime kernel regression or name an introducing commit. And memfd is not the only suite affected.
 
 Sources:
 Full selftest build log: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz
 Artifact metadata: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json
+-->
+
+---
+
+<!-- _class: table -->
+
+## memfd is not alone
+
+Same build: **62 PASS** and **5 FAIL** selftest build records
+
+| Reported | Suites | What the log shows |
+| :--- | :--- | :--- |
+| PASS | `android`, `arm64`, `bpf`, `core`, `drivers.dma-buf`, `memfd`, `rseq`, `vm` | Failed `make` targets |
+| FAIL | `kexec`, `powerpc`, `sparc64`, `x86` | `Skipping non-existent dir` |
+| FAIL | `gpio` | No matching log line |
+
+**8 PASS records hide failed targets. 4 of 5 FAILs are skipped directories.**
+
+<div class="sources"><a href="https://api.kernelci.org/viewer?node_id=6b0982bc286e1965eccb38fa">Selftest build records</a> <a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz">Full selftest build log</a></div>
+
+<!--
+memfd was not an isolated case. The selftest build node for this kernel has 67 suite records: 62 PASS and 5 FAIL. Eight of the PASS records belong to suites whose make targets failed in the log: android, arm64, bpf, core, drivers.dma-buf, memfd, rseq and vm.
+
+Four of the five FAIL records name directories that the installer skipped because they were absent from the build output. The fifth, gpio, has no matching line in this log, so its FAIL needs separate investigation.
+
+The log contains 1,138 implicit function declaration errors. The 67 stored suite records were checked on 6 December 2026. Before comparing results or automating a response, we have to preserve what operation each result actually describes.
+
+Sources:
+Selftest build records: https://api.kernelci.org/viewer?node_id=6b0982bc286e1965eccb38fa
+Full selftest build log: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz
 -->
 
 ---
@@ -122,68 +154,10 @@ The opening question has two parts: what operation does PASS describe, and does 
 
 kernelci-core can use per-suite exit statuses when the kernel supplies a usable build report. Its older fallback checks installed files. Any file under a suite can produce PASS, even when another target failed. That inspected behavior fits the CIP evidence, although we have not established the exact source revision inside the historical build container.
 
-Keeping build.kselftest in the result path makes the phase visible. We also need the producer to preserve failures within that phase. That is the immediate repair.
+Keeping build.kselftest in the result path makes the phase visible. We also need the producer to preserve failures within that phase. That is the immediate repair, and the backup slides show a proposed kernelci-core change for older kernels.
 
 Sources:
 Suite-result implementation: https://github.com/kernelci/kernelci-core/blob/a258b3636e1526a27e7d8ed93b6745eb0c38549f/kernelci/kbuild.py
--->
-
----
-
-<!-- _class: table -->
-
-## Preserve the failure at its source
-
-**Proposed kernelci-core change for older kernels**
-
-| Evidence for `memfd` | Legacy fallback | Proposed fallback |
-| :--- | :--- | :--- |
-| Scripts installed, `memfd_test` build failed | PASS | **FAIL** |
-
-- Attribute explicit `make` failures to the affected suite.
-- Preserve the failure even when other files were installed.
-- Keep usable native build reports authoritative.
-
-Development fork, 4 December. Integration and deployment remain pending.
-
-<div class="sources"><a href="https://github.com/aliceinwire/kernelci-core/blob/65a7e5b23f78b31e1818f9206dd249478ed7c612/kernelci/kbuild.py">Proposed reporting fix</a> <a href="https://github.com/kernelci/kernelci-core/blob/8ebc606a4dfa66b62b1cb213fb880efcda467d3f/kernelci/kbuild.py">Upstream report handling</a></div>
-
-<!--
-The memfd finding has a concrete response: preserve attributable build failures when kernelci-core falls back to installed-file checks.
-
-My proposed change reads the build logs when there is no usable native report. It recognizes explicit nonzero make failures with absolute target paths under known selftest directories and attributes them to the most specific suite. Installed scripts cannot override an identified failure. Usable native reports retain precedence.
-
-For this evidence, the proposed classification is FAIL. The development commit is 65a7e5b23f78b31e1818f9206dd249478ed7c612. Integration and deployment remain pending as of 5 December. It cannot recover every failure from a log and leaves the absent-directory skip problem separate.
-
-kci-dev reads the status the service supplies. Its comparison service does not independently diagnose compiler logs. Correcting result production and helping a maintainer investigate are complementary parts of the work.
-
-Sources:
-Proposed reporting fix: https://github.com/aliceinwire/kernelci-core/blob/65a7e5b23f78b31e1818f9206dd249478ed7c612/kernelci/kbuild.py
-Upstream report handling: https://github.com/kernelci/kernelci-core/blob/8ebc606a4dfa66b62b1cb213fb880efcda467d3f/kernelci/kbuild.py
--->
-
----
-
-## I build tools for this investigation
-
-- I created **kci-dev** in 2024 and lead its development.
-- I lead the **Gentoo Kernel Project** and created GKernelCI.
-- I contribute to **KernelCI infrastructure** and **CIP testing**.
-
-My work connects kernel test evidence to the maintainer's next step.
-
-<div class="sources"><a href="https://kernelci.org/2026/09/">Project history</a> <a href="https://www.cybertrust.co.jp/blog/linux-learning/kernelci-2025-q4-updates.html">Author and project roles</a></div>
-
-<!--
-This investigation is the kind of work I want our tools to support. My perspective comes from maintaining kernels and working on the infrastructure that tests them.
-
-I started kci-dev in 2024, and it became an official KernelCI project. This year's public Python API and shared regression-report service extend that work beyond a terminal command. Applications can retrieve the same evidence and reuse the comparison logic.
-
-The CIP build illustrates a recurring need across those workflows. Once we have understood one record, the next question is whether anything changed between the revisions we care about. That is where the shared interface becomes useful.
-
-Sources:
-Project history: https://kernelci.org/2026/09/
-Author and project roles: https://www.cybertrust.co.jp/blog/linux-learning/kernelci-2025-q4-updates.html
 -->
 
 ---
@@ -381,7 +355,7 @@ Recorded candidate and result IDs: https://github.com/aliceinwire/presentations/
 
 ---
 
-## Carry the finding into release review
+## Turn comparisons into a release-review report
 
 **`kci_release_review`** uses the public Python client.
 
@@ -467,38 +441,11 @@ BASE_NODE must identify an appropriate existing checkout in the chosen instance.
 
 The command on this slide prepares the run. Adding --submit starts the submission and watch workflow. The application uses kci-dev's public client for KernelCI operations. It is a standalone integration, and does not claim that the Patchwork website has embedded kci-dev or that a review comment has been posted.
 
-Once a request crosses the network, we also need to know which attempt we are watching. Otherwise a connection problem can leave the reviewer uncertain about what actually ran.
+The application also saves each submission attempt, so a later run can reconcile it after a network failure. The backup slides show that flow. Even a completed attempt leaves one more question: did it produce evidence comparable with the baseline?
 
 Sources:
 Patchwork application: https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/README.md
 Workflow details: https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/docs/workflow.md
--->
-
----
-
-<!-- _class: diagram -->
-
-## Keep track of the submitted attempt
-
-![width:1090](diagrams/patchwork-flow.svg)
-
-Saved state lets a later invocation continue or reconcile the same attempt.
-
-<div class="sources"><a href="https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/docs/workflow.md">Submission and recovery workflow</a></div>
-
-<!--
-The identity problem continues after submission: the report must describe the selected patches and the attempt we actually sent.
-
-Submission crosses a boundary where a network failure can leave the client uncertain whether a job was created. Repeating the request immediately can create duplicate work. The application therefore saves its attempt and supports reconciliation when submission is unknown.
-
-After a known submission, the watcher may return while jobs are still running. A timeout is not the same as a failed kernel test. The saved run can be inspected or watched again. Comparison begins after the patched tree reaches complete terminal results.
-
-The report retains the baseline identity, patched-tree identity and observed execution scope. Existing output directories are protected against accidental reuse. These workflow decisions belong around the API, while the API handles the KernelCI operations themselves.
-
-Even a completed attempt leaves one more question. Did it produce evidence comparable with the baseline?
-
-Sources:
-Submission and recovery workflow: https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/docs/workflow.md
 -->
 
 ---
@@ -571,35 +518,6 @@ Dependency: https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71
 
 <!-- _class: table -->
 
-## Each workflow keeps its review policy
-
-| Application | Evidence it uses | What it gives the reviewer |
-| :--- | :--- | :--- |
-| Release review | Shared `RegressionReport` | Changes between tested revisions |
-| Patchwork application | Maestro job subtrees | Comparison for a submitted patch run |
-| b4 development integration | Linked results or submitted-tree jobs | Outcomes for the selected email revision |
-
-All use `KernelCIClient`. Coverage and follow-up remain workflow decisions.
-
-<div class="sources"><a href="https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/client.py">Release-review adapter</a> <a href="https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/kci_patchwork/comparison.py">Patchwork comparison</a> <a href="https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/src/b4/kernelci.py">b4 result lookup</a></div>
-
-<!--
-The shared client is already useful across these applications. Release review reuses RegressionReport. The Patchwork application compares Maestro job subtrees with its own matching and recovery policy. b4 retrieves outcomes for a linked commit or a submitted tree.
-
-Those results answer related but distinct questions. b4's summary does not establish that a patch introduced a regression, and the Patchwork comparison has its own vocabulary. Reusing the transport does not make their decision rules interchangeable.
-
-This distinction also matters when a conversational client uses the interface. It should receive the structured comparison where one exists, and explain the scope of the evidence it actually retrieved.
-
-Sources:
-Release-review adapter: https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/client.py
-Patchwork comparison: https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/kci_patchwork/comparison.py
-b4 result lookup: https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/src/b4/kernelci.py
--->
-
----
-
-<!-- _class: table -->
-
 ## MCP exposes the shared comparison
 
 | Consumer | Entry point |
@@ -649,7 +567,7 @@ Build: `maestro:6b097cc9286e1965eccb32af`
 | Linked logs and artifact manifest | Evidence behind each finding |
 | ChatGPT | Explanation, findings table and report files |
 
-<div class="sources"><a href="https://kernelci-api.westus3.cloudapp.azure.com/viewer?node_id=6b097cc9286e1965eccb32af">CIP build record</a> <a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz">Selftest log</a> <a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json">Artifact manifest</a></div>
+<div class="sources"><a href="https://api.kernelci.org/viewer?node_id=6b097cc9286e1965eccb32af">CIP build record</a> <a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz">Selftest log</a> <a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json">Artifact manifest</a></div>
 
 <!--
 Return to the same CIP build from the opening. This request asks for the investigation to become a report another maintainer can follow.
@@ -658,44 +576,11 @@ The build and suite records were retrieved through KernelCI MCP on 1 December. T
 
 MCP supplies the structured records and artifact links. ChatGPT organizes the findings and next steps. The evidence remains in the linked records and artifacts, and the report retains their historical dates.
 
-These records cover the build phase. Answering a runtime question needs separate evidence. The next slide follows each finding back to its source.
+These records cover the build phase. Answering a runtime question needs separate evidence. The next slide shows the report it produced.
 
 Sources:
-CIP build record: https://kernelci-api.westus3.cloudapp.azure.com/viewer?node_id=6b097cc9286e1965eccb32af
+CIP build record: https://api.kernelci.org/viewer?node_id=6b097cc9286e1965eccb32af
 Selftest log: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz
-Artifact manifest: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json
--->
-
----
-
-<!-- _class: table -->
-
-## Trace each finding to its evidence
-
-| Question about the CIP build | Evidence to inspect |
-| :--- | :--- |
-| Which revision and environment? | `get_build` and the selected result IDs |
-| What did the service report? | `get_test` for the two suite records |
-| Did `memfd_test` build? | Linked selftest log and artifact manifest |
-| What remains unknown? | Missing lookup responses and absent runtime evidence |
-
-Keep the reported status beside the supported interpretation.
-
-<div class="sources"><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz">CIP selftest log</a> <a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json">Artifact manifest</a> <a href="https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/mcp/tools_dashboard.py">MCP tools</a></div>
-
-<!--
-For this report, we are investigating one historical build. We do not need to invent a baseline comparison to explain its compiler errors.
-
-The build and suite records establish the revision, environment, reported statuses and artifact links. Following the selftest log reveals the failed memfd_test target. The manifest confirms that other files were installed while the binary is absent. The conclusion comes from that combined evidence.
-
-A truncated log excerpt can miss the relevant failure. Check the linked artifact and state any collection limits. The known-issue lookups for these suite records returned no usable payload, so their association status remains unknown.
-
-The resulting report should let a reader follow the same path. It can state the failed compilation, retain the historical PASS observation and identify the next check without claiming successful runtime execution.
-
-Sources:
-MCP tools and response limits: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/docs/mcp.md
-Tool implementations: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/mcp/tools_dashboard.py
-CIP selftest log: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz
 Artifact manifest: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json
 -->
 
@@ -893,7 +778,7 @@ I want the ownership of this work to be clear. I created kci-dev, continue to le
 
 Earlier comparison work by Gustavo Padovan, and issue and validation workflows by Jeny Sadadia and other contributors, are part of the foundation. Lab operators and maintainers keep the underlying evidence available.
 
-The applications discussed at LPC help identify concrete requirements for the common project. Contributions can start with a workflow that currently needs custom glue, an example of misleading result interpretation, or a specific guarantee that would let an existing tool use KernelCI more reliably.
+These applications help identify concrete requirements for the common project. Contributions can start with a workflow that currently needs custom glue, an example of misleading result interpretation, or a specific guarantee that would let an existing tool use KernelCI more reliably.
 
 Sources:
 v0.1.13 contributions: https://github.com/kernelci/kci-dev/releases/tag/v0.1.13
@@ -908,24 +793,27 @@ Tool annotations: https://github.com/kernelci/kci-dev/pull/332
 
 <!-- _class: table -->
 
-## For memfd, the next step is a rebuild
+## For memfd, backport the upstream header fix
 
 | Question from the opening | Answer supported by the evidence |
 | :--- | :--- |
 | Did the kernel build? | Yes |
 | Did `memfd_test` compile? | No, despite the suite's recorded PASS |
+| Why not? | Missing `<fcntl.h>`; GCC 14 makes implicit declarations errors |
 | Did the test run successfully? | These build records do not establish that |
 
-**Investigate the compiler errors and rebuild the selftests.**
+**Backport upstream `1c49e3783f88` to 5.10-cip, then rebuild the selftests.**
 
 Check for `memfd_test` before assessing runtime results.
 
-<div class="sources"><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz">CIP selftest log</a> <a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json">Artifact manifest</a> <a href="https://github.com/kernelci/kci-dev">Project and contribution guide</a></div>
+<div class="sources"><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz">CIP selftest log</a> <a href="https://git.kernel.org/torvalds/c/1c49e3783f88">Upstream fix</a> <a href="https://gcc.gnu.org/gcc-14/porting_to.html">GCC 14 porting notes</a> <a href="https://github.com/kernelci/kci-dev">Project and contribution guide</a></div>
 
 <!--
 Return to the PASS we started with. We can now give the maintainer a specific answer. The kernel image built, memfd_test failed to compile, and the selected records do not establish a successful runtime test.
 
-The next step is to investigate the compiler errors and rebuild the affected selftests. The proposed reporting change preserves attributable failures for future result production. Its deployment is still pending, and the historical record keeps its original PASS value.
+The pinned CIP source includes linux/fcntl.h instead of fcntl.h in both memfd_test.c and fuse_test.c, so open, fcntl and fallocate are undeclared. Upstream commit 1c49e3783f88 replaces that include in both files and fixes exactly these diagnostics. It is included in v5.11-rc1. GCC 14 turns implicit function declarations into errors by default, so an unchanged rebuild with the same toolchain would hit them again. The next step is to backport the header fix to 5.10-cip and rebuild the selftests. The rebuild must establish whether any other failures remain.
+
+The proposed reporting change preserves attributable failures for future result production. Its deployment is still pending, and the historical record keeps its original PASS value.
 
 The wider work makes this kind of investigation usable in existing workflows. kci-dev provides shared access and comparison. Applications carry the evidence into release and patch review. MCP makes those operations available to conversational reports. Each consumer needs to retain the facts and the limits that matter to the maintainer's decision.
 
@@ -934,6 +822,10 @@ Invite the audience to bring one difficult result or missing piece of evidence f
 Sources:
 CIP selftest log: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz
 Artifact manifest: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json
+Upstream fix: https://git.kernel.org/torvalds/c/1c49e3783f88
+CIP memfd source: https://kernel.googlesource.com/pub/scm/linux/kernel/git/cip/linux-cip/+/bd8b111cdf1d9897bf4d826b7305a9c16bfe5f71/tools/testing/selftests/memfd/memfd_test.c
+CIP fuse source: https://kernel.googlesource.com/pub/scm/linux/kernel/git/cip/linux-cip/+/bd8b111cdf1d9897bf4d826b7305a9c16bfe5f71/tools/testing/selftests/memfd/fuse_test.c
+GCC 14 porting notes: https://gcc.gnu.org/gcc-14/porting_to.html
 Proposed reporting fix: https://github.com/aliceinwire/kernelci-core/blob/65a7e5b23f78b31e1818f9206dd249478ed7c612/kernelci/kbuild.py
 Project and contribution guide: https://github.com/kernelci/kci-dev
 -->
@@ -959,6 +851,129 @@ Project and contribution guide: https://github.com/kernelci/kci-dev
 Ask for one concrete review question from the audience. Which result would they want to inspect, compare or request from the tool they already use? What evidence would let them take the next step?
 
 The main talk ends here. The backup slides contain the development timeline, API examples, exact classifier behavior, command syntax and version details for the discussion.
+-->
+
+---
+
+<!-- _class: table backup -->
+
+## Backup: Preserve the failure at its source
+
+**Proposed kernelci-core change for older kernels**
+
+| Evidence for `memfd` | Legacy fallback | Proposed fallback |
+| :--- | :--- | :--- |
+| Scripts installed, `memfd_test` build failed | PASS | **FAIL** |
+
+- Attribute explicit `make` failures to the affected suite.
+- Preserve the failure even when other files were installed.
+- Keep usable native build reports authoritative.
+
+Development fork, 4 December. Integration and deployment remain pending.
+
+<div class="sources"><a href="https://github.com/aliceinwire/kernelci-core/blob/65a7e5b23f78b31e1818f9206dd249478ed7c612/kernelci/kbuild.py">Proposed reporting fix</a> <a href="https://github.com/kernelci/kernelci-core/blob/8ebc606a4dfa66b62b1cb213fb880efcda467d3f/kernelci/kbuild.py">Upstream report handling</a></div>
+
+<!--
+The memfd finding has a concrete response: preserve attributable build failures when kernelci-core falls back to installed-file checks.
+
+My proposed change reads the build logs when there is no usable native report. It recognizes explicit nonzero make failures with absolute target paths under known selftest directories and attributes them to the most specific suite. Installed scripts cannot override an identified failure. Usable native reports retain precedence.
+
+For this evidence, the proposed classification is FAIL. The development commit is 65a7e5b23f78b31e1818f9206dd249478ed7c612. Integration and deployment remain pending as of 5 December. It cannot recover every failure from a log and leaves the absent-directory skip problem separate.
+
+kci-dev reads the status the service supplies. Its comparison service does not independently diagnose compiler logs. Correcting result production and helping a maintainer investigate are complementary parts of the work.
+
+Sources:
+Proposed reporting fix: https://github.com/aliceinwire/kernelci-core/blob/65a7e5b23f78b31e1818f9206dd249478ed7c612/kernelci/kbuild.py
+Upstream report handling: https://github.com/kernelci/kernelci-core/blob/8ebc606a4dfa66b62b1cb213fb880efcda467d3f/kernelci/kbuild.py
+-->
+
+---
+
+<!-- _class: diagram backup -->
+
+## Backup: Keep track of the submitted attempt
+
+![width:1090](diagrams/patchwork-flow.svg)
+
+Saved state lets a later invocation continue or reconcile the same attempt.
+
+<div class="sources"><a href="https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/docs/workflow.md">Submission and recovery workflow</a></div>
+
+<!--
+The identity problem continues after submission: the report must describe the selected patches and the attempt we actually sent.
+
+Submission crosses a boundary where a network failure can leave the client uncertain whether a job was created. Repeating the request immediately can create duplicate work. The application therefore saves its attempt and supports reconciliation when submission is unknown.
+
+After a known submission, the watcher may return while jobs are still running. A timeout is not the same as a failed kernel test. The saved run can be inspected or watched again. Comparison begins after the patched tree reaches complete terminal results.
+
+The report retains the baseline identity, patched-tree identity and observed execution scope. Existing output directories are protected against accidental reuse. These workflow decisions belong around the API, while the API handles the KernelCI operations themselves.
+
+Even a completed attempt leaves one more question. Did it produce evidence comparable with the baseline?
+
+Sources:
+Submission and recovery workflow: https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/docs/workflow.md
+-->
+
+---
+
+<!-- _class: table backup -->
+
+## Backup: Each workflow keeps its review policy
+
+| Application | Evidence it uses | What it gives the reviewer |
+| :--- | :--- | :--- |
+| Release review | Shared `RegressionReport` | Changes between tested revisions |
+| Patchwork application | Maestro job subtrees | Comparison for a submitted patch run |
+| b4 development integration | Linked results or submitted-tree jobs | Outcomes for the selected email revision |
+
+All use `KernelCIClient`. Coverage and follow-up remain workflow decisions.
+
+<div class="sources"><a href="https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/client.py">Release-review adapter</a> <a href="https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/kci_patchwork/comparison.py">Patchwork comparison</a> <a href="https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/src/b4/kernelci.py">b4 result lookup</a></div>
+
+<!--
+The shared client is already useful across these applications. Release review reuses RegressionReport. The Patchwork application compares Maestro job subtrees with its own matching and recovery policy. b4 retrieves outcomes for a linked commit or a submitted tree.
+
+Those results answer related but distinct questions. b4's summary does not establish that a patch introduced a regression, and the Patchwork comparison has its own vocabulary. Reusing the transport does not make their decision rules interchangeable.
+
+This distinction also matters when a conversational client uses the interface. It should receive the structured comparison where one exists, and explain the scope of the evidence it actually retrieved.
+
+Sources:
+Release-review adapter: https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/kci_release_review/client.py
+Patchwork comparison: https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/kci_patchwork/comparison.py
+b4 result lookup: https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/src/b4/kernelci.py
+-->
+
+---
+
+<!-- _class: table backup -->
+
+## Backup: Trace each finding to its evidence
+
+| Question about the CIP build | Evidence to inspect |
+| :--- | :--- |
+| Which revision and environment? | `get_build` and the selected result IDs |
+| What did the service report? | `get_test` for the two suite records |
+| Did `memfd_test` build? | Linked selftest log and artifact manifest |
+| What remains unknown? | Missing lookup responses and absent runtime evidence |
+
+Keep the reported status beside the supported interpretation.
+
+<div class="sources"><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz">CIP selftest log</a> <a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json">Artifact manifest</a> <a href="https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/mcp/tools_dashboard.py">MCP tools</a></div>
+
+<!--
+For this report, we are investigating one historical build. We do not need to invent a baseline comparison to explain its compiler errors.
+
+The build and suite records establish the revision, environment, reported statuses and artifact links. Following the selftest log reveals the failed memfd_test target. The manifest confirms that other files were installed while the binary is absent. The conclusion comes from that combined evidence.
+
+A truncated log excerpt can miss the relevant failure. Check the linked artifact and state any collection limits. The known-issue lookups for these suite records returned no usable payload, so their association status remains unknown.
+
+The resulting report should let a reader follow the same path. It can state the failed compilation, retain the historical PASS observation and identify the next check without claiming successful runtime execution.
+
+Sources:
+MCP tools and response limits: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/docs/mcp.md
+Tool implementations: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/mcp/tools_dashboard.py
+CIP selftest log: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz
+Artifact manifest: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json
 -->
 
 ---
@@ -1387,7 +1402,7 @@ Without a usable native report, the proposal scans build_kselftest.log and build
 
 Usable native reports remain authoritative. A failed or skipped aggregate build still returns the existing suite outcomes before the log fallback runs. Missing or unreadable logs leave the historical installed-file behavior in place.
 
-This narrows the false-PASS problem but does not establish complete success from the absence of a matching log line. It also does not correct the foreign-architecture false-FAIL case. Integration and deployment remain pending, and the historical records keep their recorded values.
+This narrows the false-PASS problem but does not establish complete success from the absence of a matching log line. It also does not change the FAIL recorded for skipped directories. Integration and deployment remain pending, and the historical records keep their recorded values.
 
 Sources:
 Proposed implementation: https://github.com/aliceinwire/kernelci-core/blob/65a7e5b23f78b31e1818f9206dd249478ed7c612/kernelci/kbuild.py

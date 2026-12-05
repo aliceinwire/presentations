@@ -4,7 +4,7 @@
 
 Arisu Tachibana, 7 December 2026.
 
-The deck contains 38 main slides and 7 backup slides. The suggested timings
+The deck contains 30 main slides and 15 backup slides. The suggested timings
 allow approximately 35 minutes for the talk and 5 minutes for questions.
 Speaker notes and source links appear in the Marp comments and
 [SPEAKER_NOTES.md](SPEAKER_NOTES.md).

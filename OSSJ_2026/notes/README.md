@@ -4,7 +4,7 @@
 
 Arisu Tachibana, 7 December 2026.
 
-The deck contains 36 main slides and 6 backup slides. The suggested timings
+The deck contains 30 main slides and 15 backup slides. The suggested timings
 allow approximately 35 minutes for the talk and 5 minutes for questions.
 Speaker notes and source links appear in the Marp comments and
 [SPEAKER_NOTES.md](SPEAKER_NOTES.md).
@@ -37,13 +37,17 @@ done
 The CIP selftest review is available as [Markdown](../examples/CIP_Selftest_Report.md)
 and [HTML](../examples/CIP_Selftest_Report.html). Its evidence was reviewed on
 1 December 2026. The report retains the selected revision, recorded statuses,
-artifact links, interpretation and collection limits.
+artifact links, interpretation and collection limits. A 5 December update links
+the proposed legacy reporting correction while preserving the historical statuses.
 
-Development status in the talk is dated 3 December 2026. Historical examples
+Development status in the talk is dated 5 December 2026. Historical examples
 retain their original dates. The presentation distinguishes released features,
 merged changes and work still in progress.
 
-The kci-dev source snapshot is `cea26ee4e3b9450178271deb82ac13b42be66667`.
-It includes the shared reports and MCP additions from #330 and #332.
-The latest published release remains v0.1.12, and the local setup slide pins
-the source commit to include these later changes.
+The kci-dev source snapshot is `121e45044c50de414b6112bd9ead415e77ba9673`, tagged v0.1.13.
+The local setup uses the published release, including the shared reports,
+MCP additions and dependency compatibility update.
+
+The b4 integration uses development snapshot `707688002335eae90f47b2c808e71dd55fc2963f`.
+The proposed kernelci-core fallback uses `65a7e5b23f78b31e1818f9206dd249478ed7c612`.
+Both are development work, separate from the released kci-dev package.

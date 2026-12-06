@@ -301,7 +301,7 @@ Native report rules: https://docs.kernel.org/dev-tools/kselftest.html#recording-
 
 <!-- _class: workshop reporting-code -->
 
-## kselftest records each suite's status
+## Recording alone cannot guarantee PASS
 
 `tools/testing/selftests/Makefile`\
 CIP `bd8b111` compared with mainline `d14d00a`
@@ -315,13 +315,13 @@ CIP `bd8b111` compared with mainline `d14d00a`
 
 <p class="small-note">Relevant status-handling excerpt. The surrounding loop is omitted.</p>
 
-**Added evidence:** version-1 reports preserve each suite's build and install statuses.
+**Unchanged policy:** one successful target can make the overall build succeed.
 
-**Shared policy:** one successful target can make the overall build succeed.
+**KernelCI must require:** successful build and install records, with no failures.
 
-CIP could backport this support or use the proposed kernelci-core collector.
+**Missing or unusable report:** installed files alone cannot justify PASS.
 
-<div class="sources"><a href="https://gitlab.com/cip-project/cip-kernel/linux-cip/-/blob/bd8b111cdf1d9897bf4d826b7305a9c16bfe5f71/tools/testing/selftests/Makefile">CIP Makefile</a><a href="https://github.com/torvalds/linux/blob/d14d00a5fea1ee2540be6a2238314b7ba1e41f86/tools/testing/selftests/Makefile">Mainline Makefile</a><a href="https://github.com/torvalds/linux/commit/39261b797f40e5ac29d1bb85a676f74cbfd55e9e">Upstream reporting change</a></div>
+<div class="sources"><a href="https://gitlab.com/cip-project/cip-kernel/linux-cip/-/blob/bd8b111cdf1d9897bf4d826b7305a9c16bfe5f71/tools/testing/selftests/Makefile">CIP Makefile</a><a href="https://github.com/torvalds/linux/blob/d14d00a5fea1ee2540be6a2238314b7ba1e41f86/tools/testing/selftests/Makefile">Mainline Makefile</a><a href="https://github.com/torvalds/linux/commit/39261b797f40e5ac29d1bb85a676f74cbfd55e9e">Upstream reporting change</a><a href="https://github.com/kernelci/kernelci-core/blob/a258b3636e1526a27e7d8ed93b6745eb0c38549f/kernelci/kbuild.py">KernelCI report reader</a></div>
 
 <!--
 The excerpt isolates status handling after a recursive suite make. It is a focused comparison, not a complete patch to apply. The old CIP loop uses the recursive make's status to update aggregate success. Mainline saves that status and records it before updating the aggregate. Installation has corresponding reporting, including runlist generation. Mainline declares KSFT_BUILD_REPORT_VERSION as 1 and includes build_report.mk. The sampled CIP Makefile has neither declaration nor recorder.
@@ -329,6 +329,10 @@ The excerpt isolates status handling after a recursive suite make. It is a focus
 Upstream commit 39261b797f40e5ac29d1bb85a676f74cbfd55e9e adds this optional reporting through KSFT_BUILD_REPORT. The helper writes phase, suite and exit status. The sampled mainline KernelCI build enabled it.
 
 Both inspected Makefiles intentionally permit overall success when at least one target succeeds, preserving coverage from other suites. Both also support FORCE_TARGETS=1, which aborts at the first failure. Reporting retains that policy while exposing individual failures to the result producer.
+
+Recording alone cannot guarantee a justified suite PASS. In the kernelci-core revision cited here, a usable report preserves every recorded nonzero status, as the previous vfio example shows. However, the native reader combines build and install statuses without requiring both phases. It can accept a successful install record and an installed script as PASS even when the build record is missing. It also ignores malformed rows. An empty or unusable native report returns to the installed-file fallback. These are limits of the inspected reader, not evidence of another false PASS in the sampled mainline build.
+
+The requirement on this slide is a needed safeguard: require valid build and install records, retain any earlier failure, and check the corresponding installed artifacts before assigning PASS. Missing or unusable evidence must not become success merely because files exist. This includes the native report path. The proposed legacy collector requires both phases, but its native reader still has the completeness gap described here.
 
 The memfd header correction later in the talk fixes compilation. The reporting change preserves evidence, which KernelCI must use correctly when assigning the suite result. Installed scripts alone cannot prove a complete build. kci-dev and MCP expose the records for investigation; they do not manufacture missing statuses.
 
@@ -340,6 +344,8 @@ Mainline Makefile: https://github.com/torvalds/linux/blob/d14d00a5fea1ee2540be6a
 Native recorder: https://github.com/torvalds/linux/blob/d14d00a5fea1ee2540be6a2238314b7ba1e41f86/tools/testing/selftests/build_report.mk
 Upstream change: https://github.com/torvalds/linux/commit/39261b797f40e5ac29d1bb85a676f74cbfd55e9e
 Aggregate policy and report semantics: https://docs.kernel.org/dev-tools/kselftest.html#requiring-all-targets-to-build-successfully
+Native report parsing and suite classification: https://github.com/kernelci/kernelci-core/blob/a258b3636e1526a27e7d8ed93b6745eb0c38549f/kernelci/kbuild.py
+Native and legacy report validation in the proposal: https://github.com/aliceinwire/kernelci-core/blob/35a028a7afd020ac96150f69d00012c4f881665f/kernelci/kbuild.py
 Proposed collector: https://github.com/aliceinwire/kernelci-core/blob/35a028a7afd020ac96150f69d00012c4f881665f/kernelci/kselftest_make.py
 -->
 

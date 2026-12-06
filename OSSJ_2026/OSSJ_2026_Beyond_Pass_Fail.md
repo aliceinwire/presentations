@@ -479,7 +479,7 @@ Report implementation: https://github.com/aliceinwire/kci_release_review/blob/b3
 <p class="release-review-limit">Known-issue lookup was <strong>disabled</strong> in this capture.</p>
 </div>
 
-Same revision pair and watchdog result IDs as the preceding comparison.
+Next: make a CI check flag regression candidates from this comparison.
 
 <div class="sources"><a class="companion-local" href="examples/release-review/report.html">Open the saved HTML report</a><a class="companion-web" href="https://aliceinwire.github.io/presentations/OSSJ_2026/examples/release-review/report.html">Open the saved HTML report</a><a class="companion-local" href="examples/release-review/report-excerpt.json">Saved JSON excerpt</a><a class="companion-web" href="https://aliceinwire.github.io/presentations/OSSJ_2026/examples/release-review/report-excerpt.json">Saved JSON excerpt</a><a href="https://aliceinwire.github.io/kci_release_review/release-kernel-linux-6-6-y-v6-6-158/report.json">Full published JSON</a></div>
 
@@ -494,7 +494,7 @@ Known-issue lookup was disabled in this capture, with zero requests. Its empty k
 
 Open the saved HTML for the report's full presentation and source links. It is a copy of the published output with only the relative report.json link resolved to its original online location. The HTML and selected JSON excerpt are bundled for offline use; the complete JSON link requires a connection. The slide reformats the selected fields for readability. The saved excerpt records source URLs and hashes.
 
-The report gives a human something to inspect. The next slide shows how kci-dev's gate communicates a selected comparison policy to a script, separately from this application's assessment.
+The report gives a maintainer a concrete regression candidate to investigate. Continue with: We have identified a regression candidate. Now we want our CI workflow to flag this kind of change automatically and stop for review. That is where kci-dev results gate comes in. The report and the gate are separate consumers of kci-dev comparison data; the gate queries the Dashboard and does not read this HTML report. The next slide makes the connection explicit by keeping the same baseline and candidate revisions in the command.
 
 Sources:
 Published HTML report: https://aliceinwire.github.io/kci_release_review/release-kernel-linux-6-6-y-v6-6-158/report.html
@@ -505,19 +505,66 @@ Report renderer: https://github.com/aliceinwire/kci_release_review/blob/b328d0a6
 
 ---
 
+<!-- _class: workshop code -->
+
+## Flag the same revisions with kci-dev gate
+
+Use the **same baseline and candidate** as the release-review report.
+
+```bash
+gate_status=0
+kci-dev results gate \
+  --giturl https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git \
+  --branch linux-6.6.y --origin maestro \
+  --base 79643295eba17affbd16ca97f3ef04c90266b28c \
+  --head a91a6aa9253c64936f0bd8273a2a3c11522ec9c3 \
+  --fail-on regression --format json \
+  > gate-report.json || gate_status=$?
+```
+
+Observed: **1 regression candidate** · `incomplete: false` · **exit 1**.
+
+<p class="small-note">Dashboard query, 7 December 2026 (JST). The CI job can use this status to request review.</p>
+
+<div class="sources"><a class="companion-local" href="examples/gate-release-review.sh">Complete shell example</a><a class="companion-web" href="https://aliceinwire.github.io/presentations/OSSJ_2026/examples/gate-release-review.sh">Complete shell example</a><a href="https://kci.dev/gate/">kci-dev gate guide</a></div>
+
+<!--
+The previous slide gives a maintainer the evidence. This command asks kci-dev to compare the same baseline and candidate and apply one explicit policy: flag regression candidates. Read the two hashes back to the report so the audience can follow the same investigation into a CI job.
+
+This is an actual Dashboard query made on 7 December 2026 at 03:51 JST with kci-dev 0.1.13, separately from the report's historical 15 October capture. It returned exit status 1, incomplete false and counts of regression 1, fixed 1, unstable 0, persistent_fail 870, new 2573 and missing 1047. The single regression kept the same watchdog PASS result maestro:6aa951a120239ade903b8b85 and FAIL result maestro:6ac10d6da3f195e1aa2b706c. This query did not run any new tests. Later queries may differ as results or tree history change.
+
+The --fail-on regression policy means those 870 persistent failures do not by themselves trigger this gate. Other categories remain in gate-report.json for review. The chosen category is a workflow policy, not proof of a root cause. A report marked incomplete takes precedence over the selected category and exits two.
+
+The command writes the complete comparison as JSON. Capturing the nonzero status with || gate_status=$? retains it even inside a shell using set -e. The complete linked example explains the outcome and exits with that same status; a CI artifact-upload step should retain gate-report.json even when the step fails. The next slide explains where that check is useful.
+
+The gate queries comparison data through kci-dev's public client. It does not consume the saved HTML or the application's REVIEW_REQUIRED assessment, and does not automatically fetch known issues. Required coverage and job completion remain separate checks. The public Dashboard query does not require a KernelCI token.
+
+Sources:
+Complete shell example: examples/gate-release-review.sh
+Gate guide: https://kci.dev/gate/
+Pinned gate implementation: https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/subcommands/results/__init__.py
+Original report selection and observations: examples/release-review/report-excerpt.json
+-->
+
+---
+
 <!-- _class: diagram -->
 
-## Choose when the workflow stops for review
+## Use kci-dev gate in your CI workflow
 
 ![width:1000](diagrams/gate-decision.svg)
 
-**0:** selected checks clear. **1:** review needed. **2:** incomplete or error.\
-Compare existing results against your policy. Check required coverage separately.
+**Use in:** release checks, downstream updates, scheduled comparisons.\
+Retain the JSON; check required coverage and job completion separately.
 
 <div class="sources"><a href="https://kci.dev/gate/">New gate guide</a> <a href="https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/subcommands/results/__init__.py">Gate implementation</a></div>
 
 <!--
-The release example gives us a concrete policy: draw attention to regression candidates. The gate makes a chosen policy available to a calling script by comparing existing results.
+The previous command turns the same revision comparison into a policy signal. A CI job can return that exit status, retain the JSON as an artifact and stop automatic promotion when review is needed. The gate supplies the status; the surrounding workflow decides what happens next.
+
+Three useful applications are release-candidate checks before maintainer review, downstream kernel updates against the currently used baseline, and scheduled comparisons after expected results arrive. In each case, the chosen policy can flag new regression candidates even when the total number of failures has decreased. The example selects regression only, so existing persistent failures do not by themselves trigger it. This is not an automatic release approval.
+
+Use examples/gate-release-review.sh for the complete shell example, including exit "$gate_status". Configure the CI artifact-upload step to run even when the gate step fails. An exit status of two needs investigation of missing data or command errors rather than being presented as a confirmed regression.
 
 It checks incompleteness first. An incomplete comparison or command error exits two. A complete report containing a selected failure category exits one. Otherwise the command exits zero.
 
@@ -1093,7 +1140,7 @@ memfd_test.c:415:13: error: implicit declaration of function 'fallocate'
 <div class="sources"><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz">Original ARM64 log</a><a class="companion-local" href="examples/workshop/memfd-fix.html">Build evidence and reproduction</a><a class="companion-web" href="https://aliceinwire.github.io/presentations/OSSJ_2026/examples/workshop/memfd-fix.html">Build evidence and reproduction</a></div>
 
 <!--
-CIP demonstration, slides 33-35: approximately 6 minutes. Follow the findings report with the reproduced compiler failure, the upstream header change and a separate replay of the original reporting evidence.
+CIP demonstration, slides 34-36: approximately 6 minutes. Follow the findings report with the reproduced compiler failure, the upstream header change and a separate replay of the original reporting evidence.
 
 The reproduction exports the exact CIP commit bd8b111cdf1d9897bf4d826b7305a9c16bfe5f71, including its selftest Makefile and headers. It builds the memfd_test and fuse_test targets through that Makefile using gcc-14, without adding a warning-suppression flag. Before the fix, make returns 2 and neither target produces a binary. The quoted compiler messages are shortened by removing the suggestion and warning-option suffix; the complete logs are in the companion.
 
@@ -1512,7 +1559,7 @@ Pause here so attendees can scan the QR before questions. Return to this slide d
 
 The page is bundled with the HTML slides for offline presentation. The QR and PDF link point to the GitHub Pages location, which becomes available after the presentation update is merged and the normal Pages deployment completes. Before the conference, confirm that the published page opens and download the HTML bundle as a fallback. The page distinguishes released kci-dev 0.1.13, the b4 development snapshot and the proposed kernelci-core reporting change. It also includes a gate example that retains the JSON and exit status, links to the new gate guide and documentation search, and explains the dashboard changes relevant to selecting evidence.
 
-The main talk includes the CIP compiler and reporting demonstrations, the complete stable-review walkthrough, the small Python integration and this companion link. Allow approximately 60 minutes before questions. The optional audience-selected board demonstration on backup slides 66-67 adds approximately 7 minutes; the other backups support technical questions.
+The main talk includes the CIP compiler and reporting demonstrations, the complete stable-review walkthrough, the small Python integration and this companion link. Allow approximately 62 minutes before questions. The optional audience-selected board demonstration on backup slides 67-68 adds approximately 7 minutes; the other backups support technical questions.
 
 Sources:
 Companion material: https://aliceinwire.github.io/presentations/OSSJ_2026/examples/workshop/
@@ -2187,7 +2234,7 @@ Choose one. Query its results, open the evidence, then build the report.
 <div class="sources"><a class="companion-local" href="examples/workshop/index.html#boards">Board choices and saved reports</a><a class="companion-web" href="https://aliceinwire.github.io/presentations/OSSJ_2026/examples/workshop/#boards">Board choices and saved reports</a></div>
 
 <!--
-Optional audience module, slides 66-67: approximately 7 minutes. Allocate one minute to choose a board, two to inspect its result and log, two to create and open the report, and two to explain what is known and what remains uncertain. Leave time for a question instead of rushing the generated answer.
+Optional audience module, slides 67-68: approximately 7 minutes. Allocate one minute to choose a board, two to inspect its result and log, two to create and open the report, and two to explain what is known and what remains uncertain. Leave time for a question instead of rushing the generated answer.
 
 All three prepared records are from the same origin, stable-rc repository, linux-6.6.y branch and b0c1855e4ea966753189f251d526cdd52d3372f9 commit. Raspberry Pi uses lava-broonie; the other two use lava-collabora. Query list_tests for this exact commit with status fail, the relevant lab and limit 100. Retain id, path, status and environment_misc. Select the chosen board's platform from the returned results and inspect get_test before opening its log. Check matched and paginate if more than the page limit was returned. The saved queries matched seven failures across lava-broonie and 55 across lava-collabora; those are lab totals, not board totals.
 

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KernelCI in ChatGPT: three examples</title>
+<style>
+:root { color-scheme: light; --ink: #301020; --pink: #a60050; --muted: #744458; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff4f9; color: var(--ink); font: 17px/1.55 'DejaVu Sans', sans-serif; }
+main { max-width: 1120px; margin: auto; padding: 56px 36px 70px; }
+header { padding-bottom: 28px; border-bottom: 1px solid #e5b5cc; }
+.eyebrow, .chat-label { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+h1 { font-size: clamp(38px, 5vw, 58px); line-height: 1.1; color: var(--pink); letter-spacing: -.04em; margin: 12px 0 18px; }
+h2 { font-size: 31px; line-height: 1.2; color: var(--pink); margin: 0 0 22px; letter-spacing: -.025em; }
+h3 { font-size: 21px; margin: 25px 0 10px; color: var(--pink); }
+p { margin: 12px 0; }
+a { color: #8e0044; text-underline-offset: 3px; }
+nav { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 24px; }
+nav a { font-size: 15px; font-weight: 700; }
+section { padding-top: 44px; scroll-margin-top: 24px; }
+.chat-request { margin: 0 0 18px 80px; padding: 18px 24px; border-radius: 20px 20px 4px 20px; background: #f8dce9; }
+.chat-request p, .chat-response p { margin: 0; }
+.chat-label { margin-bottom: 8px !important; }
+.chat-response { padding: 28px; background: white; border: 1px solid #edd1de; border-left: 5px solid #bd3275; border-radius: 4px 16px 16px 4px; }
+.chat-context { font-size: 14px; color: #63354b; margin-bottom: 16px !important; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 10px 0 20px; }
+th { text-align: left; color: #8e0044; }
+thead { border-bottom: 2px solid #bd3275; }
+td, th { padding: 13px 12px; vertical-align: top; }
+tbody tr { border-bottom: 1px solid #ead2dd; }
+tbody tr:last-child { border-bottom: none; }
+td:first-child, th:first-child { padding-left: 0; }
+.summary-results td, .summary-results th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: .85em; overflow-wrap: anywhere; }
+.status-pass { color: #23634f; font-size: 13px; font-weight: 700; }
+.chat-takeaway { margin-top: 16px !important; font-weight: 500; }
+.result-path { margin: 0 0 16px !important; }
+pre { padding: 20px; border-radius: 6px; background: #2a1423; color: #fff1f8; font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.details { margin-top: 22px; padding-top: 16px; border-top: 1px solid #ead2dd; font-size: 14px; color: #63354b; }
+.details p { margin: 8px 0; }
+.details ul { padding-left: 21px; }
+.details li { margin: 8px 0; }
+.source-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; margin-top: 18px; }
+.scope { margin-top: 22px !important; padding: 15px 18px; background: #fff4f9; }
+footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid #e5b5cc; color: var(--muted); font-size: 13px; }
+@media (max-width: 680px) { main { padding: 28px 16px 40px; } h2 { font-size: 27px; } .chat-request { margin-left: 24px; padding: 16px; } .chat-response { padding: 18px; } td, th { padding: 10px 6px; } table { font-size: 12px; } .arm64-results td:first-child { width: 65%; } .arm64-results code { font-size: 11px; } .status-pass { font-size: 11px; } pre { font-size: 12px; padding: 14px; } }
+@media print { @page { size: A4; margin: 15mm; } body { background: white; font-size: 10pt; } main { max-width: none; padding: 0; } h1 { font-size: 30pt; } h2 { font-size: 21pt; } nav { display: none; } section { break-before: page; padding-top: 0; } .chat-request, .chat-response { break-inside: avoid; } .chat-response { padding: 18px; } table { font-size: 9pt; } .details { font-size: 9pt; } }
+</style></head>
+<body><main>
+<header>
+<p class="eyebrow">OPEN SOURCE SUMMIT JAPAN 2026 · ARISU TACHIBANA</p>
+<h1>Ask KernelCI.<br>Follow the evidence.</h1>
+<p>Three examples of using the KernelCI plugin in ChatGPT: summarize a checkout, inspect selected builds, and turn a result investigation into a report.</p>
+<p>Reusable requests and edited responses below are based on KernelCI tool results retrieved on <strong>6 December 2026</strong>. Counts are snapshots; links lead to the underlying records and artifacts.</p>
+<nav aria-label="Examples"><a href="#summary">01 · linux-next summary</a><a href="#arm64">02 · ARM64 builds</a><a href="#cip">03 · CIP findings report</a></nav>
+</header>
+<section id="summary" aria-labelledby="summary-title">
+<h2 id="summary-title">01 · Start with a checkout</h2>
+<div class="chat-request"><p class="chat-label">YOU · EXAMPLE REQUEST</p><p>Summarize linux-next <strong>next-20261204</strong>: builds, boots and tests.</p></div>
+<div class="chat-response"><p class="chat-label">CHATGPT WITH KERNELCI</p>
+<p class="chat-context"><strong>next-20261204</strong> · <code>29beb21c21ad</code> · origin: maestro</p>
+<table class="summary-results" aria-label="Reported linux-next results">
+<thead><tr><th scope="col">Results</th><th scope="col">PASS</th><th scope="col">FAIL</th><th scope="col">SKIP</th><th scope="col">Total</th></tr></thead>
+<tbody><tr><th scope="row">Builds</th><td>70</td><td>3</td><td>0</td><td>73</td></tr>
+<tr><th scope="row">Boots</th><td>193</td><td>18</td><td>0</td><td>211</td></tr>
+<tr><th scope="row">Tests</th><td>39,702</td><td>1,716</td><td>5,444</td><td>46,862</td></tr></tbody>
+</table>
+<p class="chat-takeaway">A snapshot of reported results. Identifying regressions needs a comparison.</p>
+<div class="details"><p><strong>Selected revision</strong></p>
+<p><code>29beb21c21ada7207692b2d69fc58dcd15dab6e9</code></p>
+<p>Repository: <a href="https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git">linux-next.git</a> · branch: <code>master</code> · origin: <code>maestro</code></p>
+<p>Checkout started: 4 December 2026, 17:52:15 UTC. Selected from <code>list_trees(days=3, origin="maestro")</code>, then passed to <code>get_summary</code>. Every other returned status count is zero.</p>
+<p>These counts do not identify introducing commits, prove required coverage, or establish that all scheduled jobs have finished.</p></div>
+<div class="source-links"><a href="https://api.kernelci.org/viewer?node_id=6b12fdcf1849c4b872a51219">Checkout record</a></div>
+</div>
+</section>
+<section id="arm64" aria-labelledby="arm64-title">
+<h2 id="arm64-title">02 · Keep the sample boundary visible</h2>
+<div class="chat-request"><p class="chat-label">YOU · EXAMPLE REQUEST</p><p>Show me five ARM64 builds from that same checkout, with links.</p></div>
+<div class="chat-response"><p class="chat-label">CHATGPT WITH KERNELCI</p>
+<p class="chat-context"><strong>5 of 23 matching builds</strong> · next-20261204 · ARM64</p>
+<table class="arm64-results" aria-label="Five returned ARM64 build records">
+<thead><tr><th scope="col">Configuration</th><th scope="col">Compiler</th><th scope="col">Status</th></tr></thead>
+<tbody><tr><td><a href="https://dashboard.kernelci.org/build/maestro:6b13014d1849c4b872a51e0c"><code>defconfig+<wbr>allnoconfig+<wbr>lab-setup</code></a></td><td>gcc-14</td><td><span class="status-pass">PASS</span></td></tr>
+<tr><td><a href="https://dashboard.kernelci.org/build/maestro:6b1301511849c4b872a51ea0"><code>defconfig+<wbr>arm64-chromebook+<wbr>CONFIG_ARM64_16K_PAGES=y</code></a></td><td>gcc-14</td><td><span class="status-pass">PASS</span></td></tr>
+<tr><td><a href="https://dashboard.kernelci.org/build/maestro:6b1301561849c4b872a52888"><code>defconfig+<wbr>arm64-chromebook+<wbr>CONFIG_ARM64_64K_PAGES=y</code></a></td><td>gcc-14</td><td><span class="status-pass">PASS</span></td></tr>
+<tr><td><a href="https://dashboard.kernelci.org/build/maestro:6b1301311849c4b872a51d94"><code>defconfig+<wbr>lab-setup+<wbr>kselftest</code></a></td><td>gcc-15</td><td><span class="status-pass">PASS</span></td></tr>
+<tr><td><a href="https://dashboard.kernelci.org/build/maestro:6b13015e1849c4b872a53c9b"><code>defconfig+<wbr>arm64-chromebook+<wbr>CONFIG_RANDOMIZE_BASE=y</code></a></td><td>gcc-14</td><td><span class="status-pass">PASS</span></td></tr></tbody>
+</table>
+<p class="chat-takeaway">These five report PASS. The full ARM64 set has <strong>22 PASS and 1 FAIL</strong>.</p>
+<div class="details"><p><code>list_builds</code> used the same repository, branch, revision and origin, with <code>arch="arm64"</code>, <code>limit=5</code> and <code>offset=0</code>. No status filter was applied.</p>
+<p><strong>Record IDs and start times (UTC)</strong></p><ul><li><a href="https://dashboard.kernelci.org/build/maestro:6b13014d1849c4b872a51e0c"><code>maestro:6b13014d1849c4b872a51e0c</code></a> · 2026-12-04T18:07:09.613000Z</li>
+<li><a href="https://dashboard.kernelci.org/build/maestro:6b1301511849c4b872a51ea0"><code>maestro:6b1301511849c4b872a51ea0</code></a> · 2026-12-04T18:07:13.533000Z</li>
+<li><a href="https://dashboard.kernelci.org/build/maestro:6b1301561849c4b872a52888"><code>maestro:6b1301561849c4b872a52888</code></a> · 2026-12-04T18:07:18.033000Z</li>
+<li><a href="https://dashboard.kernelci.org/build/maestro:6b1301311849c4b872a51d94"><code>maestro:6b1301311849c4b872a51d94</code></a> · 2026-12-04T18:06:41.794000Z</li>
+<li><a href="https://dashboard.kernelci.org/build/maestro:6b13015e1849c4b872a53c9b"><code>maestro:6b13015e1849c4b872a53c9b</code></a> · 2026-12-04T18:07:26.446000Z</li></ul>
+<p>The five returned records are a page of results. Their PASS labels do not describe all 23 matching builds or establish that associated runtime tests passed.</p></div>
+</div>
+</section>
+<section id="cip" aria-labelledby="cip-title">
+<h2 id="cip-title">03 · Turn the investigation into a report</h2>
+<div class="chat-request"><p class="chat-label">YOU · EXAMPLE REQUEST</p><p>Did <code>build.kselftest.memfd</code> pass? Check the log and artifacts, then write a findings report.</p></div>
+<div class="chat-response"><p class="chat-label">CHATGPT WITH KERNELCI</p>
+<p class="chat-context">Stored status: <strong>PASS</strong> · CIP v5.10.275-cip80 · ARM64 · GCC 14</p>
+<p class="result-path"><code>kbuild-gcc-14-arm64-510-cip-kselftest.<wbr>build.kselftest.memfd</code></p>
+<pre class="evidence-log"><code>memfd_test.c:64:14: error: implicit declaration of function ‘open’
+make[1]: *** [../lib.mk:151: /tmp/kci/kernel_build/kselftest/memfd/memfd_test] Error 1</code></pre>
+<p class="chat-takeaway"><strong>memfd_test failed to compile.</strong> The manifest lists scripts, but no memfd_test binary. This is build evidence; it does not show a successful runtime test.</p>
+<h3>Findings</h3>
+<table aria-label="Memfd build findings"><thead><tr><th scope="col">Observation</th><th scope="col">What it establishes</th></tr></thead><tbody>
+<tr><td>Kernel build: PASS</td><td>The kernel build record is separate from the selftest compilation result.</td></tr>
+<tr><td>memfd build record: PASS</td><td>The stored label disagrees with the compiler errors and failed make target.</td></tr>
+<tr><td>Four memfd files in the manifest</td><td><code>config</code>, <code>fuse_mnt</code>, <code>run_fuse_test.sh</code> and <code>run_hugetlbfs_test.sh</code> are present. <code>memfd_test</code> is absent.</td></tr>
+</tbody></table>
+<h3>Next steps</h3>
+<ol>
+<li>Preserve the suite build failure in reporting even when scripts were installed. The <a href="https://github.com/aliceinwire/kernelci-core/blob/65a7e5b23f78b31e1818f9206dd249478ed7c612/kernelci/kbuild.py">reporting correction</a> is a development proposal; the historical status remains PASS.</li>
+<li>Backport the <a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=1c49e3783f8899555190a49024ac86d3d76633cd">upstream memfd header fix</a> to this old kernel, rebuild the affected selftests, and check the expected binaries before assessing runtime results.</li>
+</ol>
+<p class="scope"><strong>Scope:</strong> one build and its memfd build record. This does not establish runtime success, completed coverage, an introducing commit, or release readiness. Issue association remains unresolved.</p>
+<div class="details"><p><strong>Selected build</strong></p>
+<p>Repository: <a href="https://git.kernel.org/pub/scm/linux/kernel/git/cip/linux-cip.git">linux-cip.git</a> · branch: <code>linux-5.10.y-cip</code><br>Commit: <code>bd8b111cdf1d9897bf4d826b7305a9c16bfe5f71</code><br>Build: <code>maestro:6b097cc9286e1965eccb32af</code><br>Result: <code>maestro:6b0982bc286e1965eccb391a</code></p>
+<p>Build recorded on 27 November 2026. Records and artifacts re-read on 6 December using <code>get_build</code>, <code>get_test</code> and <code>get_log</code>, plus the linked full log and manifest.</p>
+<p><strong>Collection limits:</strong> the direct log fields were null, but <code>get_log</code> resolved the artifact through <code>output_files</code>. It returned the first 1,048,576 bytes of the 3,597,329-byte decompressed log, marked truncated. The memfd errors occur in that returned head. The full artifact and manifest were inspected separately. The first displayed diagnostic omits its trailing suggestion and warning category.</p>
+<p>The <a href="https://aliceinwire.github.io/presentations/OSSJ_2026/examples/CIP_Selftest_Report.html">earlier CIP report</a> also covers the sparc64 installation skip. It retains its 1 December evidence review and 5 December reporting update.</p></div>
+<div class="source-links"><a href="https://api.kernelci.org/viewer?node_id=6b097cc9286e1965eccb32af">Build record</a><a href="https://api.kernelci.org/viewer?node_id=6b0982bc286e1965eccb391a">memfd record</a><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz">Full selftest log</a><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json">Artifact manifest</a></div>
+</div>
+</section>
+<footer>Beyond Pass/Fail · Open Source Summit Japan 2026 · Arisu Tachibana<br>The connected plugin queries existing evidence. These examples do not submit jobs or change recorded statuses.</footer>
+</main></body></html>

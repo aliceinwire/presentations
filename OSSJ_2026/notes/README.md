@@ -4,8 +4,8 @@
 
 Arisu Tachibana, 7 December 2026.
 
-The deck contains 47 main slides and 21 backup slides. The suggested timings
-allow approximately 62 minutes for the talk, including the compiler, reporting and integration demonstrations,
+The deck contains 50 main slides and 21 backup slides. The suggested timings
+allow approximately 66 minutes for the talk, including the compiler, reporting and integration demonstrations,
 and 5 minutes for questions.
 Speaker notes and source links appear in the Marp comments and
 [SPEAKER_NOTES.md](SPEAKER_NOTES.md).
@@ -38,9 +38,22 @@ done
 Slide 2 summarizes the investigative workflow and the CIP story. Slide 3 lists
 the six main topics before the first result is examined on slide 4.
 
+## Suite failures and false PASS results
+
+Slides 8-10 compare CIP `build.kselftest.memfd` with mainline
+`build.kselftest.vfio`. Both contain a failed build step. CIP reports PASS,
+while mainline preserves FAIL. The mainline sample contains 138 PASS, 3 FAIL
+and 7 SKIP records. No false PASS was identified in that sample.
+
+The original vfio report retains exit statuses `2, 0, 0, 0`. The focused
+kselftest Makefile comparison shows how native reporting saves each suite's
+status while retaining the existing partial-success policy. The source links
+pin both kernel revisions and the upstream reporting change. These examples
+describe building selftests and do not establish runtime success.
+
 ## Connect a compatible AI client
 
-Slide 26 introduces the shared remote MCP endpoint, `https://mcp.kernelci.org/mcp`.
+Slide 29 introduces the shared remote MCP endpoint, `https://mcp.kernelci.org/mcp`.
 AI tools that support custom remote MCP servers using Streamable HTTP can connect
 through their MCP settings. The following examples use ChatGPT as one client.
 
@@ -55,9 +68,9 @@ Android sample with insufficient evidence. Full revisions, record IDs and
 artifact links appear in the [tree evidence companion](../examples/Tree_Build_Status.html)
 and [JSON observations](../examples/Tree_Build_Status.json).
 
-Slides 23-29 follow one stable-review revision through b4, kci-dev, an HTML
+Slides 26-32 follow one stable-review revision through b4, kci-dev, an HTML
 report and a small public Python API integration. The CIP investigation resumes
-on slides 32-33 and reaches two independent demonstrations on slides 34-36:
+on slides 35-36 and reaches two independent demonstrations on slides 37-39:
 the native compiler rebuild and a replay of the original reporting evidence.
 
 The deck presents KernelCI plugin requests and results for the stable-review
@@ -79,7 +92,7 @@ review estimate is not a publication date.
 
 ## Report examples
 
-Slide 16 shows a readable excerpt of a real `kci_release_review` report. The
+Slide 19 shows a readable excerpt of a real `kci_release_review` report. The
 [saved HTML](../examples/release-review/report.html) and
 [selected JSON fields](../examples/release-review/report-excerpt.json) preserve
 the 15 October 2026 capture, using kci-dev 0.1.11. It compares the same revision
@@ -88,7 +101,7 @@ lookup was disabled. Required coverage and pending jobs were not assessed.
 The complete JSON is linked at its original online location; the saved excerpt
 explicitly identifies omitted items. The report HTML and excerpt work offline.
 
-Slides 17-18 make the transition from the report to a CI check explicit. The
+Slides 20-21 make the transition from the report to a CI check explicit. The
 `kci-dev results gate` command keeps the same repository, branch, origin and
 two revisions. The 7 December 2026 query found the same watchdog regression
 candidate and returned exit status 1 with `incomplete: false`.
@@ -106,7 +119,7 @@ the proposed legacy reporting correction while preserving the historical statuse
 
 Relevant KernelCI source changes were checked on 6 December 2026. The b4 capture,
 plugin review status, query examples and generic kernelci-core proposal are also
-dated 6 December. Slide 39 covers the dashboard changes merged on 4 December: commit
+dated 6 December. Slide 42 covers the dashboard changes merged on 4 December: commit
 navigation, checkout-window scope and full values on touch. Their upstream merge
 status is separate from deployment to the public dashboard.
 Historical examples retain their original dates. The presentation distinguishes released features,
@@ -136,15 +149,15 @@ from the released kci-dev package.
 
 The main talk includes the stable-review walkthrough, Python integration,
 CIP compiler reproduction, upstream header fix and historical reporting replay.
-Slides 44-45 explain the generic kernelci-core proposal and connect the
+Slides 47-48 explain the generic kernelci-core proposal and connect the
 investigative tools to better result production.
-Slide 46 provides the QR link to the code, reports and setup instructions.
+Slide 49 provides the QR link to the code, reports and setup instructions.
 
-Slides 48-66 retain the technical references, command details and implementation
-notes for questions. Slides 67-68 contain the optional audience-selected board
+Slides 51-69 retain the technical references, command details and implementation
+notes for questions. Slides 70-71 contain the optional audience-selected board
 demonstration, with approximately 7 minutes for the choice, investigation,
 HTML report and explanation. Including it extends the main talk to about
-69 minutes before questions.
+73 minutes before questions.
 
 The [workshop companion](../examples/workshop/index.html) contains setup, code,
 three saved board reports, a memfd build demonstration, the reporting replay

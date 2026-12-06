@@ -188,7 +188,7 @@ Full selftest build log: https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-
 | Mainline `d14d00a5fea1` | **Not found in sample** | 1 build, 148 records |
 | Android `android13-5.10` | **Not assessed** | No suite build records |
 
-<p class="sample-scope">Findings apply to these builds. “Not found” does not certify an entire tree.</p>
+<p class="sample-scope">“Not found” means no false PASS was identified. Failed suites can still be present.<br>These findings apply only to the selected builds.</p>
 
 <div class="sources"><a class="companion-local" href="examples/Tree_Build_Status.html">Tree comparison and evidence</a><a class="companion-web" href="https://aliceinwire.github.io/presentations/OSSJ_2026/examples/Tree_Build_Status.html">Tree comparison and evidence</a> Checked 6 December 2026</div>
 
@@ -201,7 +201,9 @@ Stable uses v5.10.276 at 07cb8213d114e4f92a680fdc0c8466a7f4cb23e7. CIP uses v5.1
 
 The stable-rc row uses the same b0c1855e4ea966753189f251d526cdd52d3372f9 linux-6.6.y commit as the b4 workflow overview later in the main talk. Its ARM64 GCC 14 build maestro:6b12a0241849c4b872a19784 has 97 suite records. hid, mm and net report PASS despite explicit make failures. These suite-build records are separate from the runtime watchdog result selected in the b4 walkthrough.
 
-Linux-next is next-20261204 at 29beb21c21ada7207692b2d69fc58dcd15dab6e9. The three samples are ARM64 GCC 14, ARM GCC 14 and x86_64 Clang 21, totalling 450 records. Mainline is d14d00a5fea1ee2540be6a2238314b7ba1e41f86, ARM64 GCC 14, with 148 records. These samples provide version-1 native build reports. Their suite statuses agree with the recorded build/install exit statuses and installed-file evidence. This limited observation does not exclude a problem in another build, configuration, revision or reporting path.
+Linux-next is next-20261204 at 29beb21c21ada7207692b2d69fc58dcd15dab6e9. The three samples are ARM64 GCC 14, ARM GCC 14 and x86_64 Clang 21, totalling 450 records. Mainline is d14d00a5fea1ee2540be6a2238314b7ba1e41f86, ARM64 GCC 14, with 148 records: 138 PASS, 3 FAIL and 7 SKIP. kexec, prctl and vfio failed and each reports FAIL. These samples provide version-1 native build reports. Their suite statuses agree with the recorded build/install exit statuses and installed-file evidence. This limited observation does not exclude a problem in another build, configuration, revision or reporting path.
+
+Make the distinction explicit: no false PASS means no failed suite was incorrectly labelled PASS in the inspected records. It does not mean every suite built successfully. Next, compare CIP memfd with mainline vfio and show the reporting code that preserves individual failures.
 
 Android common android13-5.10 at 1e78a68a8f974ec6f1723e225894feac15741a07 is not assessed. The inspected ARM64 GCC 14 build maestro:6b0e15a6286e1965eceb7e48 exposes baseline job children but no selftest build child or per-suite build records. Even though its configuration name contains kselftest, that is insufficient evidence to put No in this row.
 
@@ -212,6 +214,135 @@ Tree comparison and evidence: examples/Tree_Build_Status.html
 Machine-readable observations: examples/Tree_Build_Status.json
 Kernel selftest build-report semantics: https://docs.kernel.org/dev-tools/kselftest.html#recording-suite-build-results
 -->
+
+---
+
+
+<!-- _class: table suite-comparison -->
+
+## Mainline failures remained visible
+
+| Suite build | What the evidence shows | Reported result |
+| :--- | :--- | :--- |
+| CIP<br>`build.kselftest.memfd` | Compilation failed.<br>Some scripts remained. | **PASS**<br>Incorrect |
+| Mainline<br>`build.kselftest.vfio` | A build step returned `2`.<br>The report preserved it. | **FAIL**<br>Correct |
+
+Mainline sample: **138 PASS, 3 FAIL, 7 SKIP**
+
+**Three suites failed. All three were reported as FAIL.**
+
+<p class="comparison-scope">Selected ARM64 / GCC 14 builds. These records describe building selftests.</p>
+
+<div class="sources"><a href="https://api.kernelci.org/viewer?node_id=6b0982bc286e1965eccb391a">CIP memfd record</a><a href="https://api.kernelci.org/viewer?node_id=6b14e50a1849c4b872b45c58">Mainline vfio record</a><a class="companion-local" href="examples/Tree_Build_Status.html">Sample evidence</a><a class="companion-web" href="https://aliceinwire.github.io/presentations/OSSJ_2026/examples/Tree_Build_Status.html">Sample evidence</a></div>
+
+<!--
+Both examples contain a failed selftest build step. CIP memfd reports PASS despite compiler errors and missing binaries. Mainline vfio reports FAIL because its native report includes a nonzero build status.
+
+The CIP revision is bd8b111cdf1d9897bf4d826b7305a9c16bfe5f71, build maestro:6b097cc9286e1965eccb32af, suite record maestro:6b0982bc286e1965eccb391a. Mainline is d14d00a5fea1ee2540be6a2238314b7ba1e41f86, build maestro:6b14cfcb1849c4b872b3a60c, suite record maestro:6b14e50a1849c4b872b45c58. Both builds use ARM64 and GCC 14. These illustrate reporting behavior, without being a controlled comparison of the same suite or revision.
+
+Mainline's 148 suite records contain 138 PASS, 3 FAIL and 7 SKIP. kexec, prctl and vfio failed and each reports FAIL. No false PASS was identified in these inspected records. This does not mean every suite passed, and it does not certify other mainline builds. These are selftest build results, without establishing runtime execution or success.
+
+The installed-file fallback in the inspected kernelci-core source fits the CIP evidence, but the exact producer revision deployed inside that historical build container remains unestablished. Keep that attribution qualified.
+
+Sources:
+Recorded suite results and counts: examples/Tree_Build_Status.json
+CIP memfd record: https://api.kernelci.org/viewer?node_id=6b0982bc286e1965eccb391a
+Mainline vfio record: https://api.kernelci.org/viewer?node_id=6b14e50a1849c4b872b45c58
+Mainline report: https://files.kernelci.org/kbuild-gcc-14-arm64-6b14cfcb1849c4b872b3a60c/build_kselftest_report.tsv
+Inspected producer: https://github.com/kernelci/kernelci-core/blob/a258b3636e1526a27e7d8ed93b6745eb0c38549f/kernelci/kbuild.py
+-->
+
+
+---
+
+
+<!-- _class: workshop vfio-evidence -->
+
+## vfio keeps its first build failure
+
+<div class="identity">Mainline <code>d14d00a5fea1</code>, ARM64 / GCC 14<br><code>build.kselftest.vfio</code> / <code>maestro:6b14e50a1849c4b872b45c58</code></div>
+
+<div class="evidence-columns">
+<div>
+<h3>Recorded exit statuses</h3>
+<pre><code>all      vfio    2
+all      vfio    0
+install  vfio    0
+install  vfio    0</code></pre>
+</div>
+<div>
+<h3>Why FAIL is correct</h3>
+<p>The first <code>all</code> step failed with exit <code>2</code>.</p>
+<p>The later steps returned <code>0</code>.</p>
+<p><strong>The earlier failure still counts.</strong></p>
+</div>
+</div>
+
+KernelCI reports **FAIL** because at least one recorded step failed.
+
+<div class="sources"><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b14cfcb1849c4b872b3a60c/build_kselftest_report.tsv">Original build report</a><a href="https://api.kernelci.org/viewer?node_id=6b14e50a1849c4b872b45c58">vfio result</a><a href="https://docs.kernel.org/dev-tools/kselftest.html#recording-suite-build-results">Report semantics</a></div>
+
+<!--
+These are the four vfio records from the original mainline build report, in recorded order. Columns are phase, suite and exit status. Tabs are expanded for readability. The first all step returns 2. The repeated all step and both install records return 0. The suite result remains FAIL.
+
+Installation depends on all, so the build phase can appear again during installation. Runlist generation also contributes install records. Read every record for the suite: a later successful step cannot erase an earlier failure. The report alone does not identify the underlying compiler or environment cause, or establish a runtime kernel regression.
+
+This is what correctly represented failures means in the mainline sample. The report preserves evidence even when later steps succeed. Next, show the top-level kselftest Makefile change that makes these records available.
+
+Sources:
+Original report, vfio rows: https://files.kernelci.org/kbuild-gcc-14-arm64-6b14cfcb1849c4b872b3a60c/build_kselftest_report.tsv
+Mainline vfio result: https://api.kernelci.org/viewer?node_id=6b14e50a1849c4b872b45c58
+Native report rules: https://docs.kernel.org/dev-tools/kselftest.html#recording-suite-build-results
+-->
+
+
+---
+
+
+<!-- _class: workshop reporting-code -->
+
+## kselftest records each suite's status
+
+`tools/testing/selftests/Makefile`\
+CIP `bd8b111` compared with mainline `d14d00a`
+
+```diff
+- [ $$? -eq 0 ] && ret=0;
++ status=$$?;
++ $(call ksft_record_build_status,all,$$TARGET);
++ [ $$status -eq 0 ] && ret=0;
+```
+
+<p class="small-note">Relevant status-handling excerpt. The surrounding loop is omitted.</p>
+
+**Added evidence:** version-1 reports preserve each suite's build and install statuses.
+
+**Shared policy:** one successful target can make the overall build succeed.
+
+CIP could backport this support or use the proposed kernelci-core collector.
+
+<div class="sources"><a href="https://gitlab.com/cip-project/cip-kernel/linux-cip/-/blob/bd8b111cdf1d9897bf4d826b7305a9c16bfe5f71/tools/testing/selftests/Makefile">CIP Makefile</a><a href="https://github.com/torvalds/linux/blob/d14d00a5fea1ee2540be6a2238314b7ba1e41f86/tools/testing/selftests/Makefile">Mainline Makefile</a><a href="https://github.com/torvalds/linux/commit/39261b797f40e5ac29d1bb85a676f74cbfd55e9e">Upstream reporting change</a></div>
+
+<!--
+The excerpt isolates status handling after a recursive suite make. It is a focused comparison, not a complete patch to apply. The old CIP loop uses the recursive make's status to update aggregate success. Mainline saves that status and records it before updating the aggregate. Installation has corresponding reporting, including runlist generation. Mainline declares KSFT_BUILD_REPORT_VERSION as 1 and includes build_report.mk. The sampled CIP Makefile has neither declaration nor recorder.
+
+Upstream commit 39261b797f40e5ac29d1bb85a676f74cbfd55e9e adds this optional reporting through KSFT_BUILD_REPORT. The helper writes phase, suite and exit status. The sampled mainline KernelCI build enabled it.
+
+Both inspected Makefiles intentionally permit overall success when at least one target succeeds, preserving coverage from other suites. Both also support FORCE_TARGETS=1, which aborts at the first failure. Reporting retains that policy while exposing individual failures to the result producer.
+
+The memfd header correction later in the talk fixes compilation. The reporting change preserves evidence, which KernelCI must use correctly when assigning the suite result. Installed scripts alone cannot prove a complete build. kci-dev and MCP expose the records for investigation; they do not manufacture missing statuses.
+
+CIP could backport native reporting, subject to integration on that branch. The separate kernelci-core proposal collects build and install exits when supported native reporting is absent. It selects by capability, not tree name or kernel age. Neither route rewrites historical records or establishes runtime success.
+
+Sources:
+CIP Makefile: https://gitlab.com/cip-project/cip-kernel/linux-cip/-/blob/bd8b111cdf1d9897bf4d826b7305a9c16bfe5f71/tools/testing/selftests/Makefile
+Mainline Makefile: https://github.com/torvalds/linux/blob/d14d00a5fea1ee2540be6a2238314b7ba1e41f86/tools/testing/selftests/Makefile
+Native recorder: https://github.com/torvalds/linux/blob/d14d00a5fea1ee2540be6a2238314b7ba1e41f86/tools/testing/selftests/build_report.mk
+Upstream change: https://github.com/torvalds/linux/commit/39261b797f40e5ac29d1bb85a676f74cbfd55e9e
+Aggregate policy and report semantics: https://docs.kernel.org/dev-tools/kselftest.html#requiring-all-targets-to-build-successfully
+Proposed collector: https://github.com/aliceinwire/kernelci-core/blob/35a028a7afd020ac96150f69d00012c4f881665f/kernelci/kselftest_make.py
+-->
+
 
 ---
 
@@ -1140,7 +1271,7 @@ memfd_test.c:415:13: error: implicit declaration of function 'fallocate'
 <div class="sources"><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz">Original ARM64 log</a><a class="companion-local" href="examples/workshop/memfd-fix.html">Build evidence and reproduction</a><a class="companion-web" href="https://aliceinwire.github.io/presentations/OSSJ_2026/examples/workshop/memfd-fix.html">Build evidence and reproduction</a></div>
 
 <!--
-CIP demonstration, slides 34-36: approximately 6 minutes. Follow the findings report with the reproduced compiler failure, the upstream header change and a separate replay of the original reporting evidence.
+CIP demonstration, slides 37-39: approximately 6 minutes. Follow the findings report with the reproduced compiler failure, the upstream header change and a separate replay of the original reporting evidence.
 
 The reproduction exports the exact CIP commit bd8b111cdf1d9897bf4d826b7305a9c16bfe5f71, including its selftest Makefile and headers. It builds the memfd_test and fuse_test targets through that Makefile using gcc-14, without adding a warning-suppression flag. Before the fix, make returns 2 and neither target produces a binary. The quoted compiler messages are shortened by removing the suggestion and warning-option suffix; the complete logs are in the companion.
 
@@ -1480,7 +1611,7 @@ Cross-tree evidence: examples/Tree_Build_Status.html
 
 ## Record each suite's build and install result
 
-**Native reports** already record build and install statuses.\
+**Native reports** preserve failures, as in mainline `vfio`.\
 **Proposed collector:** supply them when native reporting is unsupported.
 
 | Collected evidence for a suite | Build result |
@@ -1502,7 +1633,7 @@ The proposed solution belongs in kernelci-core, where the build result is produc
 
 This is the 6 December proposal at 35a028a7afd020ac96150f69d00012c4f881665f. The selection is based on reporting capability, not the kernel release number. Before building, it probes KSFT_BUILD_REPORT_VERSION in the selftests Makefile. If that value is the supported version, 1, the kernel already records each suite's all and install exit statuses, so no wrapper is installed. A supported native reporter keeps precedence. Otherwise, a small wrapper records exit statuses around the top-level selftests Makefile's direct recursive suite build and install calls. It records all suites, without a memfd name check or a CIP branch check. Nested makes and feature probes retain their normal behavior. An older branch with the native reporter backported uses the native path; a tree without the supported reporter uses the collector regardless of its age. The mainline and linux-next samples shown earlier have version-1 reports. The CIP case illustrates the gap when that support is absent.
 
-A native report being supported does not guarantee that every suite passed. Its purpose is to preserve individual failures. Report availability, valid records and installed artifacts still need to be assessed. The historical log fallback remains a separate path for artifacts without usable reports; the collector does not recover missing phase statuses from an old log.
+A native report being supported does not guarantee that every suite passed. Its purpose is to preserve individual failures. In the earlier mainline example, vfio retains FAIL because its first all record is nonzero, even though later records are zero. Report availability, valid records and installed artifacts still need to be assessed. The historical log fallback remains a separate path for artifacts without usable reports; the collector does not recover missing phase statuses from an old log.
 
 The legacy collector requires both build and installation records. Any recorded failure means FAIL, even if a script or another binary made it into the archive. All recorded steps succeeding with files means PASS for the suite build. All steps succeeding with a manifest confirming no files means SKIP. An empty, incomplete or malformed collector report, or missing artifact evidence, cannot establish PASS or SKIP. These rows describe per-suite classification after an archive was produced; existing aggregate fail and skip handling remains separate.
 
@@ -1559,7 +1690,7 @@ Pause here so attendees can scan the QR before questions. Return to this slide d
 
 The page is bundled with the HTML slides for offline presentation. The QR and PDF link point to the GitHub Pages location, which becomes available after the presentation update is merged and the normal Pages deployment completes. Before the conference, confirm that the published page opens and download the HTML bundle as a fallback. The page distinguishes released kci-dev 0.1.13, the b4 development snapshot and the proposed kernelci-core reporting change. It also includes a gate example that retains the JSON and exit status, links to the new gate guide and documentation search, and explains the dashboard changes relevant to selecting evidence.
 
-The main talk includes the CIP compiler and reporting demonstrations, the complete stable-review walkthrough, the small Python integration and this companion link. Allow approximately 62 minutes before questions. The optional audience-selected board demonstration on backup slides 67-68 adds approximately 7 minutes; the other backups support technical questions.
+The main talk includes the CIP compiler and reporting demonstrations, the complete stable-review walkthrough, the small Python integration and this companion link. Allow approximately 66 minutes before questions. The optional audience-selected board demonstration on backup slides 70-71 adds approximately 7 minutes; the other backups support technical questions.
 
 Sources:
 Companion material: https://aliceinwire.github.io/presentations/OSSJ_2026/examples/workshop/
@@ -2234,7 +2365,7 @@ Choose one. Query its results, open the evidence, then build the report.
 <div class="sources"><a class="companion-local" href="examples/workshop/index.html#boards">Board choices and saved reports</a><a class="companion-web" href="https://aliceinwire.github.io/presentations/OSSJ_2026/examples/workshop/#boards">Board choices and saved reports</a></div>
 
 <!--
-Optional audience module, slides 67-68: approximately 7 minutes. Allocate one minute to choose a board, two to inspect its result and log, two to create and open the report, and two to explain what is known and what remains uncertain. Leave time for a question instead of rushing the generated answer.
+Optional audience module, slides 70-71: approximately 7 minutes. Allocate one minute to choose a board, two to inspect its result and log, two to create and open the report, and two to explain what is known and what remains uncertain. Leave time for a question instead of rushing the generated answer.
 
 All three prepared records are from the same origin, stable-rc repository, linux-6.6.y branch and b0c1855e4ea966753189f251d526cdd52d3372f9 commit. Raspberry Pi uses lava-broonie; the other two use lava-collabora. Query list_tests for this exact commit with status fail, the relevant lab and limit 100. Retain id, path, status and environment_misc. Select the chosen board's platform from the returned results and inspect get_test before opening its log. Check matched and paginate if more than the page limit was returned. The saved queries matched seven failures across lava-broonie and 55 across lava-collabora; those are lab totals, not board totals.
 

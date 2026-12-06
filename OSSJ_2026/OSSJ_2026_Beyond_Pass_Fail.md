@@ -445,7 +445,7 @@ Recorded `linux-6.6.y` comparison, 5 October 2026
 
 The matched comparison still contains **1 regression candidate**.
 
-<div class="sources"><a href="https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json">Recorded comparison and full hashes</a></div>
+<div class="sources"><a href="https://github.com/aliceinwire/presentations/blob/a8999eae0c9ddc168a485a1e7f9961880189f60b/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json">Recorded comparison and full hashes</a></div>
 
 <!--
 A lower failure count looks encouraging. Before accepting that impression, ask whether the candidate ran the same work and whether any matching test became worse.
@@ -459,7 +459,7 @@ The identity-based comparison retained one regression candidate. It also contain
 The useful next step is to match individual observations. That is how the report finds the regression candidate hidden by the improved total.
 
 Sources:
-Recorded comparison and full hashes: https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json
+Recorded comparison and full hashes: https://github.com/aliceinwire/presentations/blob/a8999eae0c9ddc168a485a1e7f9961880189f60b/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json
 -->
 
 ---
@@ -548,7 +548,7 @@ Classification and precedence: https://github.com/kernelci/kci-dev/blob/121e4504
 
 A candidate for investigation. Required coverage remains unassessed.
 
-<div class="sources"><a href="https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json">Recorded candidate and result IDs</a></div>
+<div class="sources"><a href="https://github.com/aliceinwire/presentations/blob/a8999eae0c9ddc168a485a1e7f9961880189f60b/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json">Recorded candidate and result IDs</a></div>
 
 <!--
 Here is the payoff from matching the evidence. The reviewer has a concrete test to inspect even though the overall failure count improved.
@@ -562,7 +562,7 @@ The report keeps the candidate even though the overall number of failed tests fe
 A useful release report carries this identity and its evidence links into the review, together with the limits of the comparison.
 
 Sources:
-Recorded candidate and result IDs: https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json
+Recorded candidate and result IDs: https://github.com/aliceinwire/presentations/blob/a8999eae0c9ddc168a485a1e7f9961880189f60b/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json
 -->
 
 ---
@@ -766,7 +766,7 @@ CIP series **1178390**, recorded staging recovery on 6 October 2026
 
 The baseline included runtime work absent from the patched run.
 
-<div class="sources"><a href="https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/patchwork-series-1178390-completed.json">Recorded terminal evidence and provenance</a></div>
+<div class="sources"><a href="https://github.com/aliceinwire/presentations/blob/a8999eae0c9ddc168a485a1e7f9961880189f60b/LPC_2026_MC/notes/evidence/patchwork-series-1178390-completed.json">Recorded terminal evidence and provenance</a></div>
 
 <!--
 This October CIP example is a separate recorded patch run. Its successful terminal jobs let us test the assumption that a completed run gives us a complete comparison.
@@ -780,7 +780,7 @@ Those counts do not mean 3,699 required tests failed. They show that the selecte
 The lesson matches the opening build: success applies to particular work. A kernel build PASS cannot stand in for runtime tests that are absent from the patched run.
 
 Sources:
-Recorded terminal evidence and provenance: https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/patchwork-series-1178390-completed.json
+Recorded terminal evidence and provenance: https://github.com/aliceinwire/presentations/blob/a8999eae0c9ddc168a485a1e7f9961880189f60b/LPC_2026_MC/notes/evidence/patchwork-series-1178390-completed.json
 -->
 
 ---
@@ -827,7 +827,7 @@ Dependency: https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71
 
 Compare with a baseline before attributing failures to the series.
 
-<div class="sources"><a href="https://raw.githubusercontent.com/aliceinwire/presentations/82ab0aa07d0422dcfcc1d445b0647f4fbd49fdaa/OSSJ_2026/images/b4-kernelci-results-2026-12-06.png">Full b4 capture, 6 December</a> <a href="https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/src/b4/kernelci.py">Development implementation</a></div>
+<div class="sources"><a href="https://raw.githubusercontent.com/aliceinwire/presentations/a8999eae0c9ddc168a485a1e7f9961880189f60b/OSSJ_2026/images/b4-kernelci-results-2026-12-06.png">Full b4 capture, 6 December</a> <a href="https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/src/b4/kernelci.py">Development implementation</a></div>
 
 <!--
 This capture shows the integration in use while reviewing the 6.6.164-rc1 email series. The reviewer explicitly linked the email revision to commit b0c1855e4ea966753189f251d526cdd52d3372f9 on linux-6.6.y in the linux-stable-rc repository, with origin maestro.
@@ -839,7 +839,7 @@ Point to the scope warning inside the interface. The results cover the entire li
 This is a 6 December capture of the development integration. The slide frames the result block for legibility, and the full original screenshot is linked below. Next, show how the same pinned revision can move from b4 to kci-dev and a shareable report. This is a separate stable-review example; later we return to the CIP investigation in the conversational client.
 
 Sources:
-Full b4 capture, 6 December 2026: https://raw.githubusercontent.com/aliceinwire/presentations/82ab0aa07d0422dcfcc1d445b0647f4fbd49fdaa/OSSJ_2026/images/b4-kernelci-results-2026-12-06.png
+Full b4 capture, 6 December 2026: https://raw.githubusercontent.com/aliceinwire/presentations/a8999eae0c9ddc168a485a1e7f9961880189f60b/OSSJ_2026/images/b4-kernelci-results-2026-12-06.png
 Development implementation: https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/src/b4/kernelci.py
 Recorded result scope: repository https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git, branch linux-6.6.y, commit b0c1855e4ea966753189f251d526cdd52d3372f9, origin maestro
 -->
@@ -1005,7 +1005,7 @@ kci-dev MCP transport: https://github.com/kernelci/kci-dev/blob/121e45044c50de41
 
 Estimated review completion: **19 December 2026**
 
-<div class="sources"><a href="https://raw.githubusercontent.com/aliceinwire/presentations/82ab0aa07d0422dcfcc1d445b0647f4fbd49fdaa/OSSJ_2026/images/kernelci-plugin-review-2026-12-06.png">Plugin submission status, 6 December</a> <a href="https://mcp.kernelci.org/mcp">Hosted MCP endpoint</a></div>
+<div class="sources"><a href="https://raw.githubusercontent.com/aliceinwire/presentations/a8999eae0c9ddc168a485a1e7f9961880189f60b/OSSJ_2026/images/kernelci-plugin-review-2026-12-06.png">Plugin submission status, 6 December</a> <a href="https://mcp.kernelci.org/mcp">Hosted MCP endpoint</a></div>
 
 <!--
 The submission portal shows the KernelCI plugin configured and in review on 6 December. Publication is still marked Not published. The working MCP connection and the directory publication process are separate states.
@@ -1013,7 +1013,7 @@ The submission portal shows the KernelCI plugin configured and in review on 6 De
 The portal estimates review completion on 19 December 2026. That is a review estimate, not an approval or publication commitment. The next examples use responses from an existing connection, collected on 6 December. They do not imply that the plugin is already publicly listed.
 
 Sources:
-Plugin submission status, 6 December 2026: https://raw.githubusercontent.com/aliceinwire/presentations/82ab0aa07d0422dcfcc1d445b0647f4fbd49fdaa/OSSJ_2026/images/kernelci-plugin-review-2026-12-06.png
+Plugin submission status, 6 December 2026: https://raw.githubusercontent.com/aliceinwire/presentations/a8999eae0c9ddc168a485a1e7f9961880189f60b/OSSJ_2026/images/kernelci-plugin-review-2026-12-06.png
 Hosted MCP endpoint: https://mcp.kernelci.org/mcp
 -->
 
@@ -2330,8 +2330,8 @@ Legacy selftest correction: https://github.com/aliceinwire/kernelci-core/blob/65
 
 - [Release-review source](https://github.com/aliceinwire/kci_release_review/blob/b328d0a60e46a1c7062d36b2d062d0fcac7ac442/README.md)
 - [Patchwork integration source](https://github.com/aliceinwire/kci-patchwork/blob/1acedb7ab59a2bf8ab9934c4cf76727552c04b10/README.md)
-- [Recorded stable and CIP comparisons](https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json)
-- [Recorded CIP patchset recovery](https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/patchwork-series-1178390-completed.json)
+- [Recorded stable and CIP comparisons](https://github.com/aliceinwire/presentations/blob/a8999eae0c9ddc168a485a1e7f9961880189f60b/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json)
+- [Recorded CIP patchset recovery](https://github.com/aliceinwire/presentations/blob/a8999eae0c9ddc168a485a1e7f9961880189f60b/LPC_2026_MC/notes/evidence/patchwork-series-1178390-completed.json)
 - [CIP selftest build log](https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz)
 - [CIP selftest artifact manifest](https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json)
 - [LPC 2026 Testing MC report](https://lpc.events/blog/current/index.php/2026/10/20/lpc-2026-kernel-testing-mc/)

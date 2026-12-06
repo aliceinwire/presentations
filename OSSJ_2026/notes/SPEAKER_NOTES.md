@@ -220,7 +220,7 @@ The identity-based comparison retained one regression candidate. It also contain
 The useful next step is to match individual observations. That is how the report finds the regression candidate hidden by the improved total.
 
 Sources:
-Recorded comparison and full hashes: https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json
+Recorded comparison and full hashes: https://github.com/aliceinwire/presentations/blob/a8999eae0c9ddc168a485a1e7f9961880189f60b/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json
 
 ## 15. Compare the same work on both revisions
 
@@ -271,7 +271,7 @@ The report keeps the candidate even though the overall number of failed tests fe
 A useful release report carries this identity and its evidence links into the review, together with the limits of the comparison.
 
 Sources:
-Recorded candidate and result IDs: https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json
+Recorded candidate and result IDs: https://github.com/aliceinwire/presentations/blob/a8999eae0c9ddc168a485a1e7f9961880189f60b/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json
 
 ## 18. Turn comparisons into a release-review report
 
@@ -391,7 +391,7 @@ Those counts do not mean 3,699 required tests failed. They show that the selecte
 The lesson matches the opening build: success applies to particular work. A kernel build PASS cannot stand in for runtime tests that are absent from the patched run.
 
 Sources:
-Recorded terminal evidence and provenance: https://github.com/aliceinwire/presentations/blob/a49dc433f068a7d25b7274bffae1aa0f4ec1a0ba/LPC_2026_MC/notes/evidence/patchwork-series-1178390-completed.json
+Recorded terminal evidence and provenance: https://github.com/aliceinwire/presentations/blob/a8999eae0c9ddc168a485a1e7f9961880189f60b/LPC_2026_MC/notes/evidence/patchwork-series-1178390-completed.json
 
 ## 24. Keep the evidence beside the patch
 
@@ -425,7 +425,7 @@ Point to the scope warning inside the interface. The results cover the entire li
 This is a 6 December capture of the development integration. The slide frames the result block for legibility, and the full original screenshot is linked below. Next, show how the same pinned revision can move from b4 to kci-dev and a shareable report. This is a separate stable-review example; later we return to the CIP investigation in the conversational client.
 
 Sources:
-Full b4 capture, 6 December 2026: https://raw.githubusercontent.com/aliceinwire/presentations/82ab0aa07d0422dcfcc1d445b0647f4fbd49fdaa/OSSJ_2026/images/b4-kernelci-results-2026-12-06.png
+Full b4 capture, 6 December 2026: https://raw.githubusercontent.com/aliceinwire/presentations/a8999eae0c9ddc168a485a1e7f9961880189f60b/OSSJ_2026/images/b4-kernelci-results-2026-12-06.png
 Development implementation: https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/src/b4/kernelci.py
 Recorded result scope: repository https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git, branch linux-6.6.y, commit b0c1855e4ea966753189f251d526cdd52d3372f9, origin maestro
 
@@ -509,7 +509,7 @@ The submission portal shows the KernelCI plugin configured and in review on 6 De
 The portal estimates review completion on 19 December 2026. That is a review estimate, not an approval or publication commitment. The next examples use responses from an existing connection, collected on 6 December. They do not imply that the plugin is already publicly listed.
 
 Sources:
-Plugin submission status, 6 December 2026: https://raw.githubusercontent.com/aliceinwire/presentations/82ab0aa07d0422dcfcc1d445b0647f4fbd49fdaa/OSSJ_2026/images/kernelci-plugin-review-2026-12-06.png
+Plugin submission status, 6 December 2026: https://raw.githubusercontent.com/aliceinwire/presentations/a8999eae0c9ddc168a485a1e7f9961880189f60b/OSSJ_2026/images/kernelci-plugin-review-2026-12-06.png
 Hosted MCP endpoint: https://mcp.kernelci.org/mcp
 
 ## 31. Turn the same result into a report

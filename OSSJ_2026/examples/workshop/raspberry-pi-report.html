@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KernelCI findings: bcm2837-rpi-3-b-plus</title><style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#301020;background:#fff6fb}
+*{box-sizing:border-box}body{max-width:1120px;margin:auto;padding:36px 24px 64px}
+a{color:#920047;text-underline-offset:3px}h1{font-size:clamp(32px,5vw,54px);line-height:1.06;margin:14px 0}
+h2{font-size:26px;color:#920047}p{line-height:1.6}.eyebrow{font-size:13px;letter-spacing:.12em;font-weight:750;text-transform:uppercase;color:#920047}
+.scope,section{background:white;border:1px solid #e8c7d8;border-radius:16px;padding:24px;margin:24px 0}
+.scope{border-left:6px solid #bb286e}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:20px;background:#f8e1ed;border-radius:12px}
+.card b{display:block;font-size:32px;margin:8px 0}.muted{color:#725365;font-size:14px}.fail{color:#a20d47;font-weight:750}
+code,pre{font-family:ui-monospace,monospace}code{overflow-wrap:anywhere}pre{background:#2a1423;color:#fff4fa;padding:20px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:14px}
+dl{display:grid;grid-template-columns:130px 1fr;gap:10px}dt{font-weight:650}dd{margin:0;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:12px;border-bottom:1px solid #ead2df}
+.links{display:flex;gap:18px;flex-wrap:wrap}.callout{border-left:4px solid #bb286e;padding:10px 20px;background:#fff3f9}
+@media(max-width:650px){.cards{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:12px}}
+@media print{body{padding:0}section,.scope{break-inside:avoid}a{color:inherit}}
+</style>
+<p class="eyebrow">Open Source Summit Japan 2026 · KernelCI findings</p>
+<h1>One revision. Inspectable evidence.</h1>
+<p>Collected 2026-12-06 via KernelCI plugin: get_summary, get_test and get_log. This saved report is a snapshot.</p>
+<div class="scope"><dl><dt>Origin</dt><dd><code>maestro</code></dd><dt>Repository</dt><dd><code>https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git</code></dd><dt>Branch</dt><dd><code>linux-6.6.y</code></dd><dt>Commit</dt><dd><code>b0c1855e4ea966753189f251d526cdd52d3372f9</code></dd><dt>Result ID</dt><dd><code>maestro:6b1360291849c4b872aaa58e</code></dd><dt>Build ID</dt><dd><code>maestro:6b12a0241849c4b872a19784</code></dd><dt>Full path</dt><dd><code>kselftest.ptrace.ptrace_vmaccess_global_attach</code></dd><dt>Board</dt><dd><code>bcm2837-rpi-3-b-plus</code></dd><dt>Environment</dt><dd><code>arm64 / gcc-14 / lava-broonie</code></dd></dl><div class="links"><a href="https://dashboard.kernelci.org/test/maestro%3A6b1360291849c4b872aaa58e">Dashboard record</a> <a href="https://files.kernelci.org/kselftest-ptrace-6b12bae11849c4b872a30b92/log.txt.gz">Original log</a> <a href="https://dashboard.kernelci.org/api/tree/b0c1855e4ea966753189f251d526cdd52d3372f9/summary?origin=maestro&amp;git_url=https%3A%2F%2Fgit.kernel.org%2Fpub%2Fscm%2Flinux%2Fkernel%2Fgit%2Fstable%2Flinux-stable-rc.git&amp;git_branch=linux-6.6.y">Commit summary</a></div></div>
+<h2>Commit-wide results</h2><div class="cards"><div class="card">Builds<b>3 FAIL</b>46 PASS</div><div class="card">Boots<b>0 FAIL</b>75 PASS</div><div class="card">Tests<b>342 FAIL</b>4,975 PASS, 251 SKIP</div></div>
+<p class="muted">Counts cover the entire commit across reported environments. They do not attribute failures to the email series. Additional results may arrive.</p>
+<section><p class="eyebrow">Selected result</p><h2 class="fail">FAIL: kselftest.ptrace.ptrace_vmaccess_global_attach</h2>
+<p>See the selected diagnostic lines below.</p><pre># # attach: Test terminated by timeout
+# #          FAIL  global.attach
+# not ok 2 global.attach
+not ok 3 selftests: ptrace: vmaccess # exit=1
+# #          FAIL  global.get_set_sud
+# not ok 1 global.get_set_sud
+not ok 4 selftests: ptrace: get_set_sud # exit=1
+#          FAIL  global.get_set_sud
+not ok 1 global.get_set_sud</pre><p class="muted">Selected lines from the fetched window; this is not the complete log.</p></section>
+<section><h2>What this establishes</h2><p>The selected record reports a failure on this revision and environment. The linked log and record provide the evidence above. A root cause or newly introduced regression is not established by this snapshot.</p>
+<p class="callout">Next: inspect the job and its environment, then compare a matching result on a baseline revision. A setup failure, a timeout and a kernel defect require different follow-up.</p>
+<h2>Collection limits</h2><p>Fetched 60299 of 60299 bytes; tail=True; truncated=False; scan_limited=False; deadline_exceeded=False.</p><p class="muted">SHA-256 of the fetched log window: <code>9aaca5a40dc55ab72860ad5fdcd197f6676aa063b9f472ebb75eb3cb90eaacdc</code></p>
+<p>This report makes no changes to KernelCI and submits no test jobs.</p></section>
+<p><a href="index.html">Companion material and setup</a> · <a href="raspberry-pi-report.json">Saved evidence JSON</a></p>
+</html>

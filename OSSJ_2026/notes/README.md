@@ -4,8 +4,8 @@
 
 Arisu Tachibana, 7 December 2026.
 
-The deck contains 46 main slides and 21 backup slides. The suggested timings
-allow approximately 60 minutes for the talk, including the compiler, reporting and integration demonstrations,
+The deck contains 47 main slides and 21 backup slides. The suggested timings
+allow approximately 62 minutes for the talk, including the compiler, reporting and integration demonstrations,
 and 5 minutes for questions.
 Speaker notes and source links appear in the Marp comments and
 [SPEAKER_NOTES.md](SPEAKER_NOTES.md).
@@ -40,7 +40,7 @@ the six main topics before the first result is examined on slide 4.
 
 ## Connect a compatible AI client
 
-Slide 25 introduces the shared remote MCP endpoint, `https://mcp.kernelci.org/mcp`.
+Slide 26 introduces the shared remote MCP endpoint, `https://mcp.kernelci.org/mcp`.
 AI tools that support custom remote MCP servers using Streamable HTTP can connect
 through their MCP settings. The following examples use ChatGPT as one client.
 
@@ -55,9 +55,9 @@ Android sample with insufficient evidence. Full revisions, record IDs and
 artifact links appear in the [tree evidence companion](../examples/Tree_Build_Status.html)
 and [JSON observations](../examples/Tree_Build_Status.json).
 
-Slides 22-28 follow one stable-review revision through b4, kci-dev, an HTML
+Slides 23-29 follow one stable-review revision through b4, kci-dev, an HTML
 report and a small public Python API integration. The CIP investigation resumes
-on slides 31-32 and reaches two independent demonstrations on slides 33-35:
+on slides 32-33 and reaches two independent demonstrations on slides 34-36:
 the native compiler rebuild and a replay of the original reporting evidence.
 
 The deck presents KernelCI plugin requests and results for the stable-review
@@ -88,6 +88,15 @@ lookup was disabled. Required coverage and pending jobs were not assessed.
 The complete JSON is linked at its original online location; the saved excerpt
 explicitly identifies omitted items. The report HTML and excerpt work offline.
 
+Slides 17-18 make the transition from the report to a CI check explicit. The
+`kci-dev results gate` command keeps the same repository, branch, origin and
+two revisions. The 7 December 2026 query found the same watchdog regression
+candidate and returned exit status 1 with `incomplete: false`.
+The [complete shell example](../examples/gate-release-review.sh) saves the JSON
+and preserves the status for CI. Release checks, downstream updates and scheduled
+comparisons can use that signal to request review. Coverage and job completion
+need separate checks, and later Dashboard queries may return different results.
+
 
 The CIP selftest review is available as [Markdown](../examples/CIP_Selftest_Report.md)
 and [HTML](../examples/CIP_Selftest_Report.html). Its evidence was reviewed on
@@ -97,7 +106,7 @@ the proposed legacy reporting correction while preserving the historical statuse
 
 Relevant KernelCI source changes were checked on 6 December 2026. The b4 capture,
 plugin review status, query examples and generic kernelci-core proposal are also
-dated 6 December. Slide 38 covers the dashboard changes merged on 4 December: commit
+dated 6 December. Slide 39 covers the dashboard changes merged on 4 December: commit
 navigation, checkout-window scope and full values on touch. Their upstream merge
 status is separate from deployment to the public dashboard.
 Historical examples retain their original dates. The presentation distinguishes released features,
@@ -127,15 +136,15 @@ from the released kci-dev package.
 
 The main talk includes the stable-review walkthrough, Python integration,
 CIP compiler reproduction, upstream header fix and historical reporting replay.
-Slides 43-44 explain the generic kernelci-core proposal and connect the
+Slides 44-45 explain the generic kernelci-core proposal and connect the
 investigative tools to better result production.
-Slide 45 provides the QR link to the code, reports and setup instructions.
+Slide 46 provides the QR link to the code, reports and setup instructions.
 
-Slides 47-65 retain the technical references, command details and implementation
-notes for questions. Slides 66-67 contain the optional audience-selected board
+Slides 48-66 retain the technical references, command details and implementation
+notes for questions. Slides 67-68 contain the optional audience-selected board
 demonstration, with approximately 7 minutes for the choice, investigation,
 HTML report and explanation. Including it extends the main talk to about
-67 minutes before questions.
+69 minutes before questions.
 
 The [workshop companion](../examples/workshop/index.html) contains setup, code,
 three saved board reports, a memfd build demonstration, the reporting replay

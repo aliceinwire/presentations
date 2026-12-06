@@ -1,0 +1,143 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OSS Japan 2026: Follow the evidence</title><style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#301020;background:#fff6fb}
+*{box-sizing:border-box}body{max-width:1120px;margin:auto;padding:36px 24px 64px}
+a{color:#920047;text-underline-offset:3px}h1{font-size:clamp(32px,5vw,54px);line-height:1.06;margin:14px 0}
+h2{font-size:26px;color:#920047}p{line-height:1.6}.eyebrow{font-size:13px;letter-spacing:.12em;font-weight:750;text-transform:uppercase;color:#920047}
+.scope,section{background:white;border:1px solid #e8c7d8;border-radius:16px;padding:24px;margin:24px 0}
+.scope{border-left:6px solid #bb286e}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:20px;background:#f8e1ed;border-radius:12px}
+.card b{display:block;font-size:32px;margin:8px 0}.muted{color:#725365;font-size:14px}.fail{color:#a20d47;font-weight:750}
+code,pre{font-family:ui-monospace,monospace}code{overflow-wrap:anywhere}pre{background:#2a1423;color:#fff4fa;padding:20px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:14px}
+dl{display:grid;grid-template-columns:130px 1fr;gap:10px}dt{font-weight:650}dd{margin:0;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:12px;border-bottom:1px solid #ead2df}
+.links{display:flex;gap:18px;flex-wrap:wrap}.callout{border-left:4px solid #bb286e;padding:10px 20px;background:#fff3f9}
+@media(max-width:650px){.cards{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:12px}}
+@media print{body{padding:0}section,.scope{break-inside:avoid}a{color:inherit}}
+
+nav{display:flex;gap:18px;flex-wrap:wrap}.cards a{font-weight:700}.steps{counter-reset:step}.steps section h2:before{counter-increment:step;content:counter(step)". ";color:#bb286e}h3{color:#920047}.output{border-left:5px solid #bb286e}button{padding:10px 15px;background:#920047;color:white;border:0;border-radius:8px;font:inherit;cursor:pointer}</style><p class="eyebrow">Arisu Tachibana · Open Source Summit Japan 2026</p>
+<h1>Follow the evidence.</h1><p>Runnable examples, saved reports and setup for the demonstrations in this talk.</p>
+<nav><a href="#release-review">Release report</a><a href="../Tree_Build_Status.html">Tree build evidence</a><a href="#one-revision">One revision</a><a href="#boards">Choose a board</a><a href="memfd-fix.html">memfd fix</a><a href="#core-solution">Reporting solution</a><a href="#gate-release-review">Gate in CI</a><a href="#dashboard">Dashboard scope</a><a href="#setup">Run it yourself</a></nav>
+<section id="release-review"><h2>Release-review report: one regression candidate</h2>
+<p>Open the <a href="../release-review/report.html">saved published HTML report</a> or inspect its <a href="../release-review/report-excerpt.json">selected JSON fields</a>. This 15 October 2026 capture uses kci-dev 0.1.11 and the same linux-6.6.y revision pair and watchdog result IDs as the earlier comparison in the talk.</p>
+<p>The report preserves the PASS-to-FAIL observation and returns <code>REVIEW_REQUIRED</code>. Known-issue lookup was disabled; required coverage and pending jobs were not assessed, and no release was approved. Its empty issue list is not evidence that no known issue exists.</p>
+<p>The saved HTML includes the displayed change tables. The JSON excerpt contains only the selected fields and candidate; the <a href="https://aliceinwire.github.io/kci_release_review/release-kernel-linux-6-6-y-v6-6-158/report.json">complete published JSON</a> contains 4,492 comparison entries and requires a connection.</p></section>
+<section id="one-revision"><h2>Start from the email review</h2><p><a href="https://lore.kernel.org/all/20261204100702.047403948@linuxfoundation.org/">6.6.164-rc1 review</a> → user-supplied b4 result link → kci-dev → KernelCI plugin → HTML findings.</p>
+<dl><dt>Repository</dt><dd><code>https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git</code></dd><dt>Branch</dt><dd><code>linux-6.6.y</code></dd><dt>Commit</dt><dd><code>b0c1855e4ea966753189f251d526cdd52d3372f9</code></dd><dt>Origin</dt><dd><code>maestro</code></dd><dt>Selected result</dt><dd><code>maestro:6b12a6581849c4b872a1cc88</code></dd><dt>Build</dt><dd><code>maestro:6b129fd91849c4b872a16c22</code></dd></dl>
+<p><a href="same-commit-report.html">Open the maintainer findings report</a></p><p class="callout">b4 links the email revision to a commit supplied by the user. It does not prove that the commit contains exactly the emailed patches. The 345 failures belong to the whole commit, not necessarily to that series.</p></section>
+<section id="boards"><h2>Choose a board</h2><p>All three prepared examples use the commit above. These are saved plugin observations from 6 December 2026. During a live run, report the new collection time and any changed results.</p>
+<div class="cards"><div class="card"><a href="raspberry-pi-report.html">Raspberry Pi 3 B+</a><p><code>bcm2837-rpi-3-b-plus</code></p><p>ptrace attach: test terminated by timeout.</p></div>
+<div class="card"><a href="same-commit-report.html">Tomato Chromebook</a><p><code>mt8195-cherry-tomato-r2</code></p><p>Watchdog: record reports an interactive test timeout. The fetched console log has no matching timeout line.</p></div>
+<div class="card"><a href="sabrelite-report.html">i.MX6 SabreLite</a><p><code>imx6q-sabrelite</code></p><p>squashfs01: TBROK, cannot parse the kernel configuration.</p></div></div>
+<h3>Live request</h3><p>In ChatGPT, select the KernelCI plugin in the conversation and use this request with the chosen board name:</p>
+<pre>For BOARD, inspect results for origin maestro, repository
+https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git,
+branch linux-6.6.y, commit b0c1855e4ea966753189f251d526cdd52d3372f9.
+List failing tests, select a record on that board, and fetch its details and log.
+Keep the full commit, build ID, result ID, test path and environment visible.
+Create a downloadable HTML findings report with linked evidence, observations,
+uncertainties, collection limits and a concrete next investigation step.
+Do not attribute the failure to the email series without baseline evidence.</pre>
+<p>Use <code>list_tests</code> with <code>status="fail"</code>, <code>lab="lava-broonie"</code> for Pi 3 or <code>lab="lava-collabora"</code> for the other two, and <code>limit=100</code>. Select the board from returned platform fields. Check <code>matched</code> and paginate if necessary. Then use <code>get_test</code> and <code>get_log</code> on the selected ID.</p>
+<p>Seven matching failures were returned for lava-broonie and 55 for lava-collabora in this capture. Those are lab-wide filtered totals, not per-board totals. A seven-day hardware summary is a different scope and should not be mixed with this commit snapshot.</p>
+<p>The tools provide the evidence. ChatGPT formats the downloadable HTML. The saved reports are also reproducible with the Python renderer below.</p>
+<p class="muted">If service access or the presentation connection fails, open one of the saved reports and explicitly identify it as the 6 December capture. The plugin was configured and in review, not publicly published, in the supplied portal capture.</p></section>
+<section><h2>Two fixes, two kinds of evidence</h2><p><a href="memfd-fix.html">Inspect the compiler reproduction and the reporting replay</a>.</p><p>The upstream header change builds the two binaries with native GCC 14. The separate reporting proposal turns the unchanged historical memfd evidence into FAIL in a local replay. The historical dashboard record stays unchanged.</p></section>
+<section id="core-solution"><h2>From investigation to a generic reporting solution</h2>
+<p>The <a href="https://github.com/aliceinwire/kernelci-core/commit/35a028a7afd020ac96150f69d00012c4f881665f">6 December kernelci-core proposal</a> collects each suite's build and installation exit status when the kernel lacks supported native reporting. The choice depends on <code>KSFT_BUILD_REPORT_VERSION</code>, not the kernel release number. A supported native reporter already records both phases and keeps precedence, including when it has been backported to an older branch. The collector is generic across suites and trees.</p>
+<table><thead><tr><th>Collected suite evidence</th><th>Build result</th></tr></thead><tbody>
+<tr><td>Any build or install step failed, even with partial artifacts</td><td>FAIL</td></tr>
+<tr><td>Both phases succeeded and files were installed</td><td>PASS</td></tr>
+<tr><td>Both phases succeeded and the manifest confirms empty output</td><td>SKIP</td></tr>
+<tr><td>Required status or artifact evidence is missing</td><td>FAIL</td></tr>
+</tbody></table>
+<p>A suite such as <code>sparc64</code> on ARM64 can be SKIP when its build and install steps succeed without producing files. The same missing-directory message can also follow a failure, so that message alone is insufficient.</p>
+<p class="callout">The collector needs a new build. The historical eight-suite replay below remains pinned to the earlier log fallback and does not reconstruct missing exit statuses or change dashboard records. The new proposal awaits integration and deployment; a build PASS does not establish runtime success.</p>
+<p>Investigations through kci-dev, the Python API and MCP make the discrepancy visible. Correcting the result producer lets future clients receive the improved classification once it is integrated.</p></section>
+<section id="gate-release-review"><h2>From the report to a CI check</h2>
+<p>Use the same linux-6.6.y baseline and candidate shown in the release-review report. This selects the <code>regression</code> category as the reason to request review.</p>
+<pre>gate_status=0
+kci-dev results gate \
+  --giturl https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git \
+  --branch linux-6.6.y --origin maestro \
+  --base 79643295eba17affbd16ca97f3ef04c90266b28c \
+  --head a91a6aa9253c64936f0bd8273a2a3c11522ec9c3 \
+  --fail-on regression --format json \
+  &gt; gate-report.json || gate_status=$?</pre>
+<p>The Dashboard query on 7 December 2026 (JST), using kci-dev 0.1.13, returned <strong>one regression candidate</strong>, <code>incomplete: false</code> and <strong>exit status 1</strong>. It kept the same watchdog PASS and FAIL result IDs as the report. This is a later query of existing results; it does not rerun the tests.</p>
+<p>Use this check before maintainer review of a release candidate, before a downstream kernel update, or in scheduled branch comparisons. A CI job can return the gate's status and retain its JSON for investigation. Existing persistent failures remain in the comparison, but do not by themselves trigger the selected regression-only policy.</p>
+<p><a href="../gate-release-review.sh">Download the complete shell example</a>. It handles the exit status and returns it to the caller. Configure the CI artifact-upload step to run even if the check fails. Coverage and job completion require separate checks; later results or tree history can change the outcome.</p></section>
+<section id="gate"><h2>Keep gate evidence in your CI workflow</h2>
+<p>The <a href="https://kci.dev/gate/">gate guide</a> added on 6 December documents the existing v0.1.13 command. Set the repository, branch and both full revision hashes in the calling workflow:</p>
+<pre>gate_status=0
+kci-dev results gate \
+  --giturl "$KERNEL_REPO" --branch "$KERNEL_BRANCH" \
+  --base "$BASE_COMMIT" --head "$HEAD_COMMIT" \
+  --fail-on regression,missing \
+  --format json &gt; gate-report.json || gate_status=$?
+# Archive gate-report.json in your CI before exiting.
+exit "$gate_status"</pre>
+<p>Replace the archive comment with your CI's artifact retention step. The assignment captures failures even under <code>set -e</code>. Retain stderr too: a command failure can leave an empty report file. Exit 0 means a complete report with no selected category; 1 means a selected category is present; 2 means an incomplete report or command failure.</p>
+<p class="callout">An exit of 0 does not establish required coverage or job completion. The gate reads existing results; it neither submits jobs nor polls. Empty successful responses can return 0. Inspect recent-history provenance when selecting an older candidate.</p>
+<p>An explicit <code>--fail-on</code> replaces the default <code>regression</code>. The <code>missing</code> category is separate from collection incompleteness. Known issues are not automatically exempted. With no revision pair, the newest two Dashboard checkouts are used; they need not be adjacent Git commits.</p>
+<p>The <a href="https://kci.dev/">refreshed documentation</a> includes grouped navigation, mobile controls and <a href="https://kci.dev/search/">search</a>. Public Dashboard reads need no token. Maestro submissions use separate configured access. The runnable examples on this page remain pinned to v0.1.13; current documentation source is <a href="https://github.com/kernelci/kci-dev/tree/51af64a3c52487d4860176bc0bb44c66bb85560a">51af64a3c524</a>.</p></section>
+<section id="dashboard"><h2>Keep the selected checkout in view</h2>
+<p>Three dashboard changes merged upstream on 4 December support the same investigation. This records merged source changes, not confirmation of a public deployment.</p>
+<ul><li><a href="https://github.com/kernelci/dashboard/pull/2250">The navigation graph follows the selected commit</a>, including older commits outside the visible window.</li>
+<li><a href="https://github.com/kernelci/dashboard/pull/2259">Hardware details includes the checkouts in the selected time window</a> for unpinned trees. Selecting a commit constrains that tree to the selected revision. The named commit's status and the window totals have different scopes.</li>
+<li><a href="https://github.com/kernelci/dashboard/pull/2266">Touch details reveals full values</a>, including test paths, commit hashes and repository URLs. Fine-pointer users keep hover tooltips.</li></ul>
+<p>Pin the revision for a commit-specific answer. Preserve the full <code>build.kselftest</code> path when interpreting a suite result. These display changes help a reviewer see the evidence; the proposed kernelci-core collector addresses how the build result is produced.</p></section>
+<div class="steps" id="setup"><section><h2>Install the public Python API</h2><p>Use Python 3.12 or later. In a local working directory:</p>
+<pre>python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install kci-dev==0.1.13</pre>
+<p>Download <a href="summary.py" download>summary.py</a> and <a href="review_commit.py" download>review_commit.py</a> into the same directory.</p>
+<pre>python summary.py
+python review_commit.py --output same-commit-report.html</pre>
+<p>The API example reads public results; no KernelCI token is required. Live log retrieval needs public DNS and HTTPS access to the artifact host. A failed fetch should be investigated, not silently treated as an empty or passing result.</p>
+<h3>Actual summary output, 6 December 2026</h3><pre class="output">linux-6.6.y @ b0c1855e4ea966753189f251d526cdd52d3372f9
+builds {&#x27;PASS&#x27;: 46, &#x27;FAIL&#x27;: 3}
+boots {&#x27;PASS&#x27;: 75}
+tests {&#x27;PASS&#x27;: 4975, &#x27;FAIL&#x27;: 342, &#x27;SKIP&#x27;: 251}
+</pre>
+<p>For an offline render, download a report's saved JSON and run:</p><pre>python review_commit.py --from-json same-commit-report.json \
+  --output offline-report.html</pre><p>Copy this index alongside the report to retain its companion navigation link.</p></section>
+<section><h2>Follow the same result with kci-dev and b4</h2><pre>REPO=https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+COMMIT=b0c1855e4ea966753189f251d526cdd52d3372f9
+kci-dev results summary --origin maestro --giturl "$REPO" \
+  --branch linux-6.6.y --commit "$COMMIT" --json
+kci-dev results test --id maestro:6b12a6581849c4b872a1cc88 --json</pre>
+<p>The b4 integration is a development snapshot, <code>707688002335eae90f47b2c808e71dd55fc2963f</code>. Install it in a separate environment:</p>
+<pre>git clone --branch development https://github.com/aliceinwire/b4.git b4-kernelci
+git -C b4-kernelci checkout 707688002335eae90f47b2c808e71dd55fc2963f
+python3 -m venv b4-venv
+. b4-venv/bin/activate
+python -m pip install './b4-kernelci[tui,kernelci]'</pre>
+<p>In your existing local Linux repository, enroll it and track the exact email revision before adding the result link:</p>
+<pre>b4 review enroll .
+b4 review track \
+  https://lore.kernel.org/all/20261204100702.047403948@linuxfoundation.org/
+b4 review kernelci-link \
+  https://lore.kernel.org/all/20261204100702.047403948@linuxfoundation.org/ \
+  --git-url "$REPO" --branch linux-6.6.y --commit "$COMMIT" \
+  --origin maestro --dashboard-api https://dashboard.kernelci.org/api
+b4 review tui</pre>
+<p>Press <code>c</code> on the tracked revision and open the KernelCI details. This command saves a local association; it submits no jobs. The b4 capture shows aggregate counts, not a selected test ID. Select the result ID with kci-dev, then keep that ID in the plugin and report.</p>
+<p><a href="https://github.com/aliceinwire/b4/blob/707688002335eae90f47b2c808e71dd55fc2963f/docs/maintainer/review.rst">b4 review enrollment and result-link documentation</a></p></section>
+<section><h2>Reproduce the memfd header fix</h2><p>Install GCC 14, GNU make, Git and the native libc development headers. Download <a href="reproduce_memfd.py" download>reproduce_memfd.py</a>. Fetch the exact CIP source:</p>
+<pre>git init cip-source
+git -C cip-source remote add origin \
+  https://git.kernel.org/pub/scm/linux/kernel/git/cip/linux-cip.git
+git -C cip-source fetch --depth=1 origin \
+  bd8b111cdf1d9897bf4d826b7305a9c16bfe5f71
+python reproduce_memfd.py --source cip-source --cc gcc-14</pre>
+<p>The script creates a new <code>memfd-rebuild/</code> directory, exports the pinned source, applies the two header substitutions and records separate before/after build logs. It refuses to overwrite an existing output directory. It does not execute either binary.</p></section>
+<section><h2>Replay the reporting correction</h2><p>Use a separate virtual environment for kernelci-core. Download <a href="replay_reporting.py" download>replay_reporting.py</a>.</p>
+<pre>git init core-source
+git -C core-source remote add origin https://github.com/aliceinwire/kernelci-core.git
+git -C core-source fetch --depth=2 origin \
+  65a7e5b23f78b31e1818f9206dd249478ed7c612
+git -C core-source checkout --detach FETCH_HEAD
+python3 -m venv core-venv
+. core-venv/bin/activate
+python -m pip install ./core-source
+python replay_reporting.py --core core-source</pre>
+<p>The script downloads the original target list, manifest and compressed build log, records their hashes, and executes the real reporting method from the proposal and its parent. It does not submit results. Supply <code>--artifacts DIRECTORY</code> to reuse downloaded inputs.</p></section></div>
+<p>Arisu Tachibana · <a href="mailto:arisu.tachibana@miraclelinux.com">arisu.tachibana@miraclelinux.com</a> · <a href="https://github.com/aliceinwire/presentations/tree/main/OSSJ_2026/examples/workshop">Source files</a></p></html>

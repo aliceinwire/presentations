@@ -1,0 +1,139 @@
+{
+  "source_html": "https://aliceinwire.github.io/kci_release_review/release-kernel-linux-6-6-y-v6-6-158/report.html",
+  "source_json": "https://aliceinwire.github.io/kci_release_review/release-kernel-linux-6-6-y-v6-6-158/report.json",
+  "retrieved_on": "2026-12-06",
+  "source_sha256": {
+    "html": "2a4f32ff012d0aac5d455a7afef455817df0650adfacfdafa0d54b3da39bf627",
+    "json": "0ed2ffc377af4f5974d504094906607ed64819f5a48b272f090e7e7cfeb0a991"
+  },
+  "scope": "Selected fields and the one regression candidate from the 15 October 2026 published report. Other comparison items and supplemental evidence are omitted. This is not a complete report.json.",
+  "report": {
+    "finished_at": "2026-10-15T08:31:24.297359+00:00",
+    "application_version": "0.1.0",
+    "kci_dev_version": "0.1.11",
+    "selection": {
+      "giturl": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git",
+      "branch": "linux-6.6.y",
+      "origin": "maestro",
+      "base": "79643295eba17affbd16ca97f3ef04c90266b28c",
+      "head": "a91a6aa9253c64936f0bd8273a2a3c11522ec9c3"
+    },
+    "assessment": {
+      "status": "REVIEW_REQUIRED",
+      "exit_code": 1,
+      "release_approved": false,
+      "required_coverage": "not_assessed"
+    },
+    "observations": {
+      "base": {
+        "builds": {
+          "fetched": true,
+          "total": 55,
+          "statuses": {
+            "PASS": 54,
+            "FAIL": 1
+          }
+        },
+        "boots": {
+          "fetched": true,
+          "total": 49,
+          "statuses": {
+            "PASS": 49
+          }
+        },
+        "tests": {
+          "fetched": true,
+          "total": 5873,
+          "statuses": {
+            "PASS": 4727,
+            "FAIL": 1093,
+            "SKIP": 53
+          }
+        }
+      },
+      "head": {
+        "builds": {
+          "fetched": true,
+          "total": 50,
+          "statuses": {
+            "PASS": 50
+          }
+        },
+        "boots": {
+          "fetched": true,
+          "total": 73,
+          "statuses": {
+            "PASS": 73
+          }
+        },
+        "tests": {
+          "fetched": true,
+          "total": 7380,
+          "statuses": {
+            "PASS": 5789,
+            "FAIL": 951,
+            "SKIP": 640
+          }
+        }
+      }
+    },
+    "history_lookup": {
+      "state": "fetched",
+      "history_size": 10,
+      "max_age_in_hours": 720,
+      "min_age_in_hours": 0,
+      "requested_head": "a91a6aa9253c64936f0bd8273a2a3c11522ec9c3",
+      "commit_hash": "a91a6aa9253c64936f0bd8273a2a3c11522ec9c3",
+      "checkout_start_time": "2026-10-03T11:23:57.264000Z",
+      "origin": "maestro",
+      "git_url": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git",
+      "git_branch": "linux-6.6.y"
+    },
+    "notes": [
+      "Required test coverage, pending jobs, and release policy have not been assessed.",
+      "Classifications come from kci-dev; tree history is requested within the last 720 hours and is used only when its checkout matches the selected head.",
+      "Counts describe observed executions, including duplicates; they are not a coverage percentage.",
+      "Known-issue lookup was disabled; empty issue lists do not mean no known issue exists.",
+      "Supplemental details/logs were limited: 951 failing result IDs were not expanded."
+    ],
+    "comparison": {
+      "base": "79643295eba17affbd16ca97f3ef04c90266b28c",
+      "head": "a91a6aa9253c64936f0bd8273a2a3c11522ec9c3",
+      "counts": {
+        "regression": 1,
+        "fixed": 1,
+        "unstable": 0,
+        "persistent_fail": 870,
+        "new": 2573,
+        "missing": 1047
+      },
+      "incomplete": false,
+      "items": [
+        {
+          "category": "regression",
+          "identity": {
+            "kind": "test",
+            "origin": "maestro",
+            "platform": "mt8195-cherry-tomato-r2",
+            "architecture": "arm64",
+            "compiler": "gcc-14",
+            "config": "defconfig+lab-setup+arm64-chromebook+CONFIG_MODULE_COMPRESS=n+CONFIG_MODULE_COMPRESS_NONE=y",
+            "path": "kernelci_watchdog_reset.wdt-reset.wdt-get-timeout"
+          },
+          "occurrence": 0,
+          "base_status": "PASS",
+          "head_status": "FAIL",
+          "base_id": "maestro:6aa951a120239ade903b8b85",
+          "head_id": "maestro:6ac10d6da3f195e1aa2b706c",
+          "known_issues": []
+        }
+      ]
+    },
+    "issues": {
+      "enabled": false,
+      "request_limit": 0,
+      "requests_made": 0,
+      "states": {}
+    }
+  }
+}

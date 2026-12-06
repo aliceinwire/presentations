@@ -1,0 +1,4 @@
+linux-6.6.y @ b0c1855e4ea966753189f251d526cdd52d3372f9
+builds {'PASS': 46, 'FAIL': 3}
+boots {'PASS': 75}
+tests {'PASS': 4975, 'FAIL': 342, 'SKIP': 251}

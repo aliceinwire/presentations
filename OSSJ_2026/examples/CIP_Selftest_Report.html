@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CIP selftest build review</title><style>
+@page { size: A4; margin: 12mm 14mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #301020; font-family: 'DejaVu Sans', sans-serif; font-size: 9.6pt; line-height: 1.35; }
+h1 { color: #a60050; font-size: 24pt; line-height: 1.1; margin: 0 0 5mm; padding-bottom: 4mm; border-bottom: 2px solid #bd3275; }
+h2 { color: #8e0044; font-size: 12pt; margin: 3.5mm 0 2mm; break-after: avoid; }
+p { margin: 2mm 0; }
+a { color: #8e0044; text-decoration: underline; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: .88em; overflow-wrap: anywhere; }
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 3mm; font-size: 9pt; }
+th { color: #8e0044; border-bottom: 1px solid #bd3275; text-align: left; }
+td, th { padding: 2mm 2mm; vertical-align: top; }
+td { border-bottom: 1px solid #e6cad6; }
+td:first-child, th:first-child { padding-left: 0; }
+td:last-child, th:last-child { padding-right: 0; }
+tr, li { break-inside: avoid; }
+ol { padding-left: 5mm; margin: 1mm 0 2mm; }
+li { margin: 1mm 0; }
+@media screen { body { max-width: 182mm; margin: 12mm auto; padding: 0 5mm; } }
+</style></head><body><h1>CIP selftest build review</h1>
+<p>Evidence reviewed on <strong>1 December 2026</strong>. Build recorded on <strong>27 November 2026</strong>. Reporting proposal updated on <strong>5 December 2026</strong>.</p>
+<h2>Assessment</h2>
+<p>The kernel build passed, while some selftest programs failed to compile. The selected suite statuses do not reliably describe the build evidence. These records do not establish a runtime kernel regression.</p>
+<h2>Selected build</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Field</th>
+<th style="text-align:left">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Kernel</td>
+<td style="text-align:left"><code>v5.10.275-cip80</code>, <code>linux-5.10.y-cip</code></td>
+</tr>
+<tr>
+<td style="text-align:left">Environment</td>
+<td style="text-align:left">ARM64, GCC 14, CIP merged configuration</td>
+</tr>
+<tr>
+<td style="text-align:left">Revision</td>
+<td style="text-align:left"><code>bd8b111cdf1d9897bf4d826b7305a9c16bfe5f71</code></td>
+</tr>
+<tr>
+<td style="text-align:left">Build ID</td>
+<td style="text-align:left"><code>maestro:6b097cc9286e1965eccb32af</code></td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="https://kernelci-api.westus3.cloudapp.azure.com/viewer?node_id=6b097cc9286e1965eccb32af">build record</a> reports PASS and links a kernel image. Both selected suite paths contain <code>build.kselftest</code>, identifying compilation records.</p>
+<h2>Findings</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Published observation</th>
+<th style="text-align:left">Supporting evidence</th>
+<th style="text-align:left">Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><a href="https://api.kernelci.org/viewer?node_id=6b0982bc286e1965eccb3930"><code>sparc64</code>: FAIL</a></td>
+<td style="text-align:left">The <a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz">selftest log</a>, line 46,052, says <code>Skipping non-existent dir: sparc64</code>.</td>
+<td style="text-align:left">The installer skipped an absent directory. This message does not establish a failed runtime test.</td>
+</tr>
+<tr>
+<td style="text-align:left"><a href="https://api.kernelci.org/viewer?node_id=6b0982bc286e1965eccb391a"><code>memfd</code>: PASS</a></td>
+<td style="text-align:left">The same log records compiler errors and a failed <code>memfd_test</code> target at lines 192-215. Installation cannot find the binary at line 45,964.</td>
+<td style="text-align:left">Some selftest compilation failed despite the suite's PASS label.</td>
+</tr>
+<tr>
+<td style="text-align:left">Other <code>memfd</code> files are present</td>
+<td style="text-align:left">The <a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json">artifact manifest</a> contains <code>config</code>, <code>fuse_mnt</code>, <code>run_fuse_test.sh</code> and <code>run_hugetlbfs_test.sh</code>, but no <code>memfd_test</code>.</td>
+<td style="text-align:left">Some installed files do not establish that the entire suite built successfully.</td>
+</tr>
+</tbody>
+</table>
+<h2>Proposed reporting correction</h2>
+<p>The <a href="https://github.com/aliceinwire/kernelci-core/blob/65a7e5b23f78b31e1818f9206dd249478ed7c612/kernelci/kbuild.py">kernelci-core proposal</a> preserves explicit suite build failures when older kernels do not supply a usable native build report. It attributes failed absolute make targets to the most specific selftest suite and keeps the failure visible even when scripts or other files were installed.</p>
+<p>For the selected <code>memfd</code> evidence, this rule yields <strong>FAIL</strong>. Usable native build reports retain precedence. The proposal is on a development fork and is not in upstream main as of 5 December. The historical record above remains PASS.</p>
+<p>The correction addresses result reporting. The compiler errors still require investigation and a rebuild. Foreign-architecture skip handling remains separate, and failures without attributable log targets can still escape the fallback.</p>
+<h2>Follow-up checks</h2>
+<ol>
+<li>Integrate the proposed failure-preserving fallback and address justified skip reasons separately.</li>
+<li>Investigate the <code>memfd</code> compiler errors, rebuild the affected selftests, and check that the expected binaries are present before assessing runtime results.</li>
+</ol>
+<h2>Scope and limitations</h2>
+<p>This review covers one kernel build and two suite records. It does not assess required coverage or compare revisions. It cannot identify an introducing commit or approve a release.</p>
+<p>Known-issue lookups returned no usable payload for either selected suite. Their issue-association status remains <strong>unknown</strong>.</p>
+<h2>Evidence collection</h2>
+<p>KernelCI MCP supplied the build and suite records through <code>get_build</code> and <code>get_test</code>. The linked log and artifact manifest supplied the compilation and installation evidence. Record IDs retain the <code>maestro:</code> origin. Line numbers refer to the decompressed log retrieved on 1 December 2026.</p>
+</body></html>

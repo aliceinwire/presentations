@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selftest build evidence across kernel trees</title><style>
+:root{font-family:system-ui,sans-serif;color:#301020;background:#fff6fb}*{box-sizing:border-box}
+body{max-width:1200px;margin:auto;padding:36px 24px 64px}h1{font-size:clamp(30px,5vw,48px);line-height:1.15;color:#920047}h2{color:#920047}
+p,li,dd{line-height:1.6}a{color:#920047;text-underline-offset:3px}table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{padding:16px 12px;text-align:left;border-bottom:1px solid #dfbfd0;vertical-align:top}th code{font-weight:400;font-size:13px}
+.table-scroll{overflow-x:auto}.scope{padding:20px;border-left:5px solid #bd3275;background:#fff}section{margin:36px 0}
+article{padding:22px;background:white;border:1px solid #e9cddd;margin:18px 0}dl{display:grid;grid-template-columns:130px 1fr;gap:9px}dt{font-weight:700}dd{margin:0;overflow-wrap:anywhere}
+code,pre{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#2a1423;color:#fff2f8;padding:18px;font-size:13px;line-height:1.5}
+.present{font-weight:700;color:#a20d47}.neutral{font-weight:700;color:#59445b}.eyebrow{font-size:14px;color:#725365}.evidence{font-size:14px}
+@media(max-width:650px){dl{display:block}dd{margin:4px 0 12px}table{min-width:800px}}@media print{article{break-inside:avoid}}
+</style></head><body><p class="eyebrow">Arisu Tachibana / Open Source Summit Japan 2026</p>
+<h1>Selftest build evidence across kernel trees</h1><p>Selected KernelCI observations inspected on 6 December 2026.</p>
+<p class="scope"><strong>Question:</strong> does an individual selftest suite report PASS despite a failed build target? Findings apply to the listed builds. “Not found in sample” does not certify an entire tree. A kernel build, an archive and a runtime test have different meanings.</p>
+<div class="table-scroll"><table><thead><tr><th>Tree and revision</th><th>False suite-build PASS</th><th>Sample</th><th>Evidence</th></tr></thead><tbody><tr><th>Upstream stable<br><code>v5.10.276</code></th><td class="present">Present</td><td>1 build(s), 67 suite records</td><td>8 suites marked PASS contain explicit make failures</td></tr><tr><th>CIP<br><code>v5.10.275-cip80</code></th><td class="present">Present</td><td>1 build(s), 67 suite records</td><td>8 suites marked PASS contain explicit make failures</td></tr><tr><th>Stable-rc<br><code>linux-6.6.y / b0c1855e4ea9</code></th><td class="present">Present</td><td>1 build(s), 97 suite records</td><td>hid, mm and net contain explicit make failures despite PASS</td></tr><tr><th>Linux-next<br><code>next-20261204</code></th><td class="neutral">Not found in sample</td><td>3 build(s), 450 suite records</td><td>450 suite records agree with native build reports and installed files</td></tr><tr><th>Mainline<br><code>d14d00a5fea1</code></th><td class="neutral">Not found in sample</td><td>1 build(s), 148 suite records</td><td>148 suite records agree with native build reports and installed files</td></tr><tr><th>Android common<br><code>android13-5.10</code></th><td class="neutral">Not assessed</td><td>1 build(s), 0 suite records</td><td>No selftest build records exposed by the sampled build</td></tr></tbody></table></div>
+<p>Modern selftests can record each build and install exit status using <code>KSFT_BUILD_REPORT</code>. A later successful install does not erase an earlier failure. See the <a href="https://docs.kernel.org/dev-tools/kselftest.html#recording-suite-build-results">kernel selftest documentation</a>.</p>
+<p><a href="Tree_Build_Status.json">Download the observations and full result IDs</a> / <a href="workshop/index.html">Open the review workflow examples</a></p>
+<section><h2>Upstream stable: Present</h2><article><dl><dt>Repository</dt><dd><a href="https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git">https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git</a></dd><dt>Branch</dt><dd><code>linux-5.10.y</code></dd><dt>Commit</dt><dd><code>07cb8213d114e4f92a680fdc0c8466a7f4cb23e7</code></dd><dt>Build</dt><dd><a href="https://dashboard.kernelci.org/build/maestro%3A6b0e6e7b286e1965ecee1c91">maestro:6b0e6e7b286e1965ecee1c91</a></dd><dt>Environment</dt><dd>arm64 / gcc-14</dd></dl><p><strong>Stored PASS with a failed build target:</strong></p><ul><li><a href="https://dashboard.kernelci.org/test/maestro%3A6b0e726d286e1965ecee2dc7">build.kselftest.android</a></li><li><a href="https://dashboard.kernelci.org/test/maestro%3A6b0e726d286e1965ecee2dc8">build.kselftest.arm64</a></li><li><a href="https://dashboard.kernelci.org/test/maestro%3A6b0e726d286e1965ecee2dc9">build.kselftest.bpf</a></li><li><a href="https://dashboard.kernelci.org/test/maestro%3A6b0e726d286e1965ecee2dce">build.kselftest.core</a></li><li><a href="https://dashboard.kernelci.org/test/maestro%3A6b0e726d286e1965ecee2dd1">build.kselftest.drivers.dma-buf</a></li><li><a href="https://dashboard.kernelci.org/test/maestro%3A6b0e726d286e1965ecee2de6">build.kselftest.memfd</a></li><li><a href="https://dashboard.kernelci.org/test/maestro%3A6b0e726d286e1965ecee2df7">build.kselftest.rseq</a></li><li><a href="https://dashboard.kernelci.org/test/maestro%3A6b0e726d286e1965ecee2e07">build.kselftest.vm</a></li></ul><p><strong>memfd files in the manifest:</strong></p><pre>./memfd/config
+./memfd/fuse_mnt
+./memfd/run_fuse_test.sh
+./memfd/run_hugetlbfs_test.sh</pre><details><summary>Build failure excerpts</summary><pre>make[2]: *** [&lt;builtin&gt;: ionapp_export] Error 1
+make[2]: *** [&lt;builtin&gt;: ionapp_import] Error 1
+make[2]: *** [&lt;builtin&gt;: ionmap_test] Error 1
+make[2]: *** [../../lib.mk:151: /tmp/kci/kernel_build/kselftest/android/ion/ionapp_export] Error 1
+make[2]: *** [../../lib.mk:151: /tmp/kci/kernel_build/kselftest/android/ion/ionapp_import] Error 1
+make[2]: *** [../../lib.mk:151: /tmp/kci/kernel_build/kselftest/android/ion/ionmap_test] Error 1
+make[2]: *** [../../lib.mk:151: /tmp/kci/kernel_build/kselftest/arm64/fp/sve-ptrace] Error 1
+make[2]: *** [Makefile:66: /tmp/kci/kernel_build/kselftest/bpf/tools/build/resolve_btfids//resolve_btfids] Error 1
+make[1]: *** [Makefile:213: /tmp/kci/kernel_build/kselftest/bpf/tools/build/resolve_btfids/resolve_btfids] Error 2
+make[2]: *** [Makefile:139: /tmp/kci/kernel_build/kselftest/bpf/tools/build/bpftool/vmlinux.h] Error 126
+make[1]: *** [Makefile:178: /tmp/kci/kernel_build/kselftest/bpf/tools/sbin/bpftool] Error 2
+make[1]: *** [../lib.mk:151: /tmp/kci/kernel_build/kselftest/core/close_range_test] Error 1
+make[1]: *** [../../lib.mk:151: /tmp/kci/kernel_build/kselftest/drivers/dma-buf/udmabuf] Error 1
+make[1]: *** No targets.  Stop.
+make[1]: *** [../lib.mk:151: /tmp/kci/kernel_build/kselftest/memfd/fuse_test] Error 1
+make[1]: *** [../lib.mk:151: /tmp/kci/kernel_build/kselftest/memfd/memfd_test] Error 1
+make[1]: *** [Makefile:36: /tmp/kci/kernel_build/kselftest/rseq/param_test_benchmark] Error 1
+make[1]: *** [Makefile:32: /tmp/kci/kernel_build/kselftest/rseq/param_test] Error 1
+make[1]: *** [Makefile:40: /tmp/kci/kernel_build/kselftest/rseq/param_test_compare_twice] Error 1
+make[1]: *** [Makefile:111: /tmp/kci/kernel_build/kselftest/vm/protection_keys_64] Error 1
+make[1]: *** No targets.  Stop.
+make[1]: *** No rule to make target &#x27;install&#x27;.</pre></details><ul class="evidence"><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b0e6e7b286e1965ecee1c91/build_kselftest_stderr.log.gz">build_kselftest_stderr_log</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b0e6e7b286e1965ecee1c91/build_kselftest.log.gz">build_kselftest_log</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b0e6e7b286e1965ecee1c91/kselftest_targets.txt">kselftest_targets_txt</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b0e6e7b286e1965ecee1c91/kselftest_metadata.json">kselftest_metadata_json</a></li></ul></article></section><section><h2>CIP: Present</h2><article><dl><dt>Repository</dt><dd><a href="https://git.kernel.org/pub/scm/linux/kernel/git/cip/linux-cip.git">https://git.kernel.org/pub/scm/linux/kernel/git/cip/linux-cip.git</a></dd><dt>Branch</dt><dd><code>linux-5.10.y-cip</code></dd><dt>Commit</dt><dd><code>bd8b111cdf1d9897bf4d826b7305a9c16bfe5f71</code></dd><dt>Build</dt><dd><a href="https://dashboard.kernelci.org/build/maestro%3A6b097cc9286e1965eccb32af">maestro:6b097cc9286e1965eccb32af</a></dd><dt>Environment</dt><dd>arm64 / gcc-14</dd></dl><p>The original artifacts and reporting replay document eight suite PASS records with attributable make failures. The historical statuses remain unchanged.</p><p><strong>Stored PASS with a failed build target:</strong></p><ul><li><a href="https://dashboard.kernelci.org/test/maestro%3A6b0982bc286e1965eccb38fb">build.kselftest.android</a></li><li><a href="https://dashboard.kernelci.org/test/maestro%3A6b0982bc286e1965eccb38fc">build.kselftest.arm64</a></li><li><a href="https://dashboard.kernelci.org/test/maestro%3A6b0982bc286e1965eccb38fd">build.kselftest.bpf</a></li><li><a href="https://dashboard.kernelci.org/test/maestro%3A6b0982bc286e1965eccb3902">build.kselftest.core</a></li><li><a href="https://dashboard.kernelci.org/test/maestro%3A6b0982bc286e1965eccb3905">build.kselftest.drivers.dma-buf</a></li><li><a href="https://dashboard.kernelci.org/test/maestro%3A6b0982bc286e1965eccb391a">build.kselftest.memfd</a></li><li><a href="https://dashboard.kernelci.org/test/maestro%3A6b0982bc286e1965eccb392b">build.kselftest.rseq</a></li><li><a href="https://dashboard.kernelci.org/test/maestro%3A6b0982bc286e1965eccb393b">build.kselftest.vm</a></li></ul><ul class="evidence"><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_targets.txt">kselftest_targets.txt</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json">kselftest_metadata.json</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz">build_kselftest.log.gz</a></li></ul></article></section><section><h2>Stable-rc: Present</h2><article><dl><dt>Repository</dt><dd><a href="https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git">https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git</a></dd><dt>Branch</dt><dd><code>linux-6.6.y</code></dd><dt>Commit</dt><dd><code>b0c1855e4ea966753189f251d526cdd52d3372f9</code></dd><dt>Build</dt><dd><a href="https://dashboard.kernelci.org/build/maestro%3A6b12a0241849c4b872a19784">maestro:6b12a0241849c4b872a19784</a></dd><dt>Environment</dt><dd>arm64 / gcc-14</dd></dl><p><strong>Stored PASS with a failed build target:</strong></p><ul><li><a href="https://dashboard.kernelci.org/test/maestro%3A6b12b4771849c4b872a2a97d">build.kselftest.hid</a></li><li><a href="https://dashboard.kernelci.org/test/maestro%3A6b12b4771849c4b872a2a9bd">build.kselftest.mm</a></li><li><a href="https://dashboard.kernelci.org/test/maestro%3A6b12b4771849c4b872a2a992">build.kselftest.net</a></li></ul><p><strong>memfd files in the manifest:</strong></p><pre>./memfd/config
+./memfd/fuse_mnt
+./memfd/fuse_test
+./memfd/memfd_test
+./memfd/run_fuse_test.sh
+./memfd/run_hugetlbfs_test.sh</pre><details><summary>Build failure excerpts</summary><pre>make[2]: *** [Makefile:250: /tmp/kci/kernel_build/kselftest/hid/tools/build/host/bpftool/link.o] Error 1
+make[2]: *** [Makefile:208: /tmp/kci/kernel_build/kselftest/hid/tools/build/host/bpftool/vmlinux.h] Error 195
+make[2]: *** Deleting file &#x27;/tmp/kci/kernel_build/kselftest/hid/tools/build/host/bpftool/vmlinux.h&#x27;
+make[1]: *** [Makefile:126: /tmp/kci/kernel_build/kselftest/hid/host-tools/sbin/bpftool] Error 2
+make[1]: *** No targets.  Stop.
+make[1]: *** [../lib.mk:174: /tmp/kci/kernel_build/kselftest/net/tls] Error 1
+make[1]: *** No targets.  Stop.
+make[1]: *** [../lib.mk:174: /tmp/kci/kernel_build/kselftest/mm/ksm_tests] Error 1
+make[1]: *** No targets.  Stop.
+make[1]: *** No targets.  Stop.
+make[1]: *** No rule to make target &#x27;install&#x27;.
+make[1]: *** No rule to make target &#x27;install&#x27;.</pre></details><ul class="evidence"><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b12a0241849c4b872a19784/build_kselftest_stderr.log.gz">build_kselftest_stderr_log</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b12a0241849c4b872a19784/build_kselftest_report.tsv">build_kselftest_report_tsv</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b12a0241849c4b872a19784/build_kselftest.log.gz">build_kselftest_log</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b12a0241849c4b872a19784/kselftest_report_version.txt">kselftest_report_version_txt</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b12a0241849c4b872a19784/kselftest_targets.txt">kselftest_targets_txt</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b12a0241849c4b872a19784/kselftest_metadata.json">kselftest_metadata_json</a></li></ul></article></section><section><h2>Linux-next: Not found in sample</h2><article><dl><dt>Repository</dt><dd><a href="https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git">https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git</a></dd><dt>Branch</dt><dd><code>master</code></dd><dt>Commit</dt><dd><code>29beb21c21ada7207692b2d69fc58dcd15dab6e9</code></dd><dt>Build</dt><dd><a href="https://dashboard.kernelci.org/build/maestro%3A6b13012d1849c4b872a51d91">maestro:6b13012d1849c4b872a51d91</a></dd><dt>Environment</dt><dd>arm64 / gcc-14</dd></dl><p><strong>memfd files in the manifest:</strong></p><pre>./memfd/config
+./memfd/fuse_mnt
+./memfd/fuse_test
+./memfd/memfd_test
+./memfd/run_fuse_test.sh
+./memfd/run_hugetlbfs_test.sh</pre><ul class="evidence"><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b13012d1849c4b872a51d91/build_kselftest_stderr.log.gz">build_kselftest_stderr_log</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b13012d1849c4b872a51d91/build_kselftest.log.gz">build_kselftest_log</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b13012d1849c4b872a51d91/build_kselftest_report.tsv">build_kselftest_report_tsv</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b13012d1849c4b872a51d91/kselftest_targets.txt">kselftest_targets_txt</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b13012d1849c4b872a51d91/kselftest_report_version.txt">kselftest_report_version_txt</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b13012d1849c4b872a51d91/kselftest_metadata.json">kselftest_metadata_json</a></li></ul></article><article><dl><dt>Repository</dt><dd><a href="https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git">https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git</a></dd><dt>Branch</dt><dd><code>master</code></dd><dt>Commit</dt><dd><code>29beb21c21ada7207692b2d69fc58dcd15dab6e9</code></dd><dt>Build</dt><dd><a href="https://dashboard.kernelci.org/build/maestro%3A6b1301251849c4b872a51b26">maestro:6b1301251849c4b872a51b26</a></dd><dt>Environment</dt><dd>arm / gcc-14</dd></dl><p><strong>Failures retained by the native build report:</strong> exec, hid, timens. These suite records report FAIL.</p><p><strong>memfd files in the manifest:</strong></p><pre>./memfd/config
+./memfd/fuse_mnt
+./memfd/fuse_test
+./memfd/memfd_test
+./memfd/run_fuse_test.sh
+./memfd/run_hugetlbfs_test.sh</pre><details><summary>Build failure excerpts</summary><pre>make[1]: *** [Makefile:99: /tmp/kci/kernel_build/kselftest/exec/load_address.static.0x1000] Error 1
+make[1]: *** [Makefile:99: /tmp/kci/kernel_build/kselftest/exec/load_address.static.0x1000000] Error 1
+make[1]: *** [Makefile:99: /tmp/kci/kernel_build/kselftest/exec/load_address.static.0x200000] Error 1
+make[2]: *** [Makefile:273: /tmp/kci/kernel_build/kselftest/hid/tools/build/host/bpftool/vmlinux.h] Error 195
+make[2]: *** Deleting file &#x27;/tmp/kci/kernel_build/kselftest/hid/tools/build/host/bpftool/vmlinux.h&#x27;
+make[1]: *** [Makefile:117: /tmp/kci/kernel_build/kselftest/hid/host-tools/sbin/bpftool] Error 2
+make[1]: *** [../lib.mk:230: /tmp/kci/kernel_build/kselftest/timens/futex] Error 1
+make[1]: *** [../lib.mk:230: /tmp/kci/kernel_build/kselftest/timens/timerfd] Error 1
+make[1]: *** [../lib.mk:230: /tmp/kci/kernel_build/kselftest/timens/timer] Error 1
+make[1]: *** [../lib.mk:230: /tmp/kci/kernel_build/kselftest/timens/exec] Error 1
+make[1]: *** [../lib.mk:230: /tmp/kci/kernel_build/kselftest/timens/clock_nanosleep] Error 1
+make[1]: *** [../lib.mk:230: /tmp/kci/kernel_build/kselftest/timens/timens] Error 1
+make[1]: *** [../lib.mk:230: /tmp/kci/kernel_build/kselftest/timens/vfork_exec] Error 1
+make[1]: *** [../lib.mk:230: /tmp/kci/kernel_build/kselftest/timens/procfs] Error 1
+make[1]: *** [../lib.mk:230: /tmp/kci/kernel_build/kselftest/timens/gettime_perf] Error 1</pre></details><ul class="evidence"><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm-kselftest-6b1301251849c4b872a51b26/build_kselftest_stderr.log.gz">build_kselftest_stderr_log</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm-kselftest-6b1301251849c4b872a51b26/build_kselftest.log.gz">build_kselftest_log</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm-kselftest-6b1301251849c4b872a51b26/build_kselftest_report.tsv">build_kselftest_report_tsv</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm-kselftest-6b1301251849c4b872a51b26/kselftest_report_version.txt">kselftest_report_version_txt</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm-kselftest-6b1301251849c4b872a51b26/kselftest_targets.txt">kselftest_targets_txt</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm-kselftest-6b1301251849c4b872a51b26/kselftest_metadata.json">kselftest_metadata_json</a></li></ul></article><article><dl><dt>Repository</dt><dd><a href="https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git">https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git</a></dd><dt>Branch</dt><dd><code>master</code></dd><dt>Commit</dt><dd><code>29beb21c21ada7207692b2d69fc58dcd15dab6e9</code></dd><dt>Build</dt><dd><a href="https://dashboard.kernelci.org/build/maestro%3A6b1300f91849c4b872a51ae9">maestro:6b1300f91849c4b872a51ae9</a></dd><dt>Environment</dt><dd>x86_64 / clang-21</dd></dl><p><strong>Failures retained by the native build report:</strong> livepatch, powercap, mm. These suite records report FAIL.</p><p><strong>memfd files in the manifest:</strong></p><pre>./memfd/config
+./memfd/fuse_mnt
+./memfd/fuse_test
+./memfd/memfd_test
+./memfd/run_fuse_test.sh
+./memfd/run_hugetlbfs_test.sh</pre><details><summary>Build failure excerpts</summary><pre>make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_callbacks_mod.ko] Error 1
+make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_cmdline_kp.ko] Error 1
+make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_mod_patch.ko] Error 1
+make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_state3.ko] Error 1
+make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_callbacks_busy.ko] Error 1
+make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_meminfo_lp.ko] Error 1
+make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_state.ko] Error 1
+make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_syscall_getpid.ko] Error 1
+make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_meminfo_lp2.ko] Error 1
+make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_callbacks_demo.ko] Error 1
+make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_cmdline_lp.ko] Error 1
+make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_mod_target.ko] Error 1
+make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_state2.ko] Error 1
+make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_callbacks_demo2.ko] Error 1
+make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_shadow_vars.ko] Error 1
+make[5]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:33: chunk-1] Error 2
+make[4]: *** [/tmp/kci/linux/Makefile:2162: modules] Error 2
+make[3]: *** [/tmp/kci/linux/Makefile:248: __sub-make] Error 2
+make[2]: *** [Makefile:38: modules] Error 2
+make[1]: *** [../lib.mk:147: gen_mods_dir] Error 2
+make[5]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: powercap_hierarchy.ko] Error 1
+make[4]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:33: chunk-1] Error 2
+make[3]: *** [/tmp/kci/linux/Makefile:2162: modules] Error 2
+make[2]: *** [/tmp/kci/linux/Makefile:248: __sub-make] Error 2
+make[1]: *** [Makefile:35: modules] Error 2
+make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: page_frag_test.ko] Error 1
+make[5]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:33: chunk-1] Error 2
+make[4]: *** [/tmp/kci/linux/Makefile:2162: modules] Error 2
+make[3]: *** [/tmp/kci/linux/Makefile:248: __sub-make] Error 2
+make[2]: *** [Makefile:15: all] Error 2
+make[1]: *** [../lib.mk:147: gen_mods_dir] Error 2</pre></details><ul class="evidence"><li><a href="https://files.kernelci.org/kbuild-clang-21-x86-kselftest-6b1300f91849c4b872a51ae9/build_kselftest_stderr.log.gz">build_kselftest_stderr_log</a></li><li><a href="https://files.kernelci.org/kbuild-clang-21-x86-kselftest-6b1300f91849c4b872a51ae9/build_kselftest.log.gz">build_kselftest_log</a></li><li><a href="https://files.kernelci.org/kbuild-clang-21-x86-kselftest-6b1300f91849c4b872a51ae9/build_kselftest_report.tsv">build_kselftest_report_tsv</a></li><li><a href="https://files.kernelci.org/kbuild-clang-21-x86-kselftest-6b1300f91849c4b872a51ae9/kselftest_report_version.txt">kselftest_report_version_txt</a></li><li><a href="https://files.kernelci.org/kbuild-clang-21-x86-kselftest-6b1300f91849c4b872a51ae9/kselftest_targets.txt">kselftest_targets_txt</a></li><li><a href="https://files.kernelci.org/kbuild-clang-21-x86-kselftest-6b1300f91849c4b872a51ae9/kselftest_metadata.json">kselftest_metadata_json</a></li></ul></article></section><section><h2>Mainline: Not found in sample</h2><article><dl><dt>Repository</dt><dd><a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git">https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git</a></dd><dt>Branch</dt><dd><code>master</code></dd><dt>Commit</dt><dd><code>d14d00a5fea1ee2540be6a2238314b7ba1e41f86</code></dd><dt>Build</dt><dd><a href="https://dashboard.kernelci.org/build/maestro%3A6b14cfcb1849c4b872b3a60c">maestro:6b14cfcb1849c4b872b3a60c</a></dd><dt>Environment</dt><dd>arm64 / gcc-14</dd></dl><p><strong>Failures retained by the native build report:</strong> kexec, prctl, vfio. These suite records report FAIL.</p><p><strong>memfd files in the manifest:</strong></p><pre>./memfd/config
+./memfd/fuse_mnt
+./memfd/fuse_test
+./memfd/memfd_test
+./memfd/run_fuse_test.sh
+./memfd/run_hugetlbfs_test.sh</pre><details><summary>Build failure excerpts</summary><pre>make[1]: *** No targets.  Stop.
+make[1]: *** No targets.  Stop.
+make[1]: *** [Makefile:33: /tmp/kci/kernel_build/kselftest/vfio/vfio_dma_mapping_mmio_test] Error 1
+make[1]: *** [Makefile:33: /tmp/kci/kernel_build/kselftest/vfio/vfio_dma_mapping_test] Error 1
+make[1]: *** [Makefile:33: /tmp/kci/kernel_build/kselftest/vfio/vfio_pci_sriov_uapi_test] Error 1
+make[1]: *** [Makefile:33: /tmp/kci/kernel_build/kselftest/vfio/vfio_pci_device_init_perf_test] Error 1
+make[1]: *** [Makefile:33: /tmp/kci/kernel_build/kselftest/vfio/vfio_iommufd_setup_test] Error 1
+make[1]: *** [Makefile:33: /tmp/kci/kernel_build/kselftest/vfio/vfio_pci_device_test] Error 1
+make[1]: *** [Makefile:33: /tmp/kci/kernel_build/kselftest/vfio/vfio_pci_driver_test] Error 1
+make[1]: *** No targets.  Stop.
+make[1]: *** No targets.  Stop.
+make[1]: *** No rule to make target &#x27;install&#x27;.
+make[1]: *** No rule to make target &#x27;install&#x27;.</pre></details><ul class="evidence"><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b14cfcb1849c4b872b3a60c/build_kselftest_stderr.log.gz">build_kselftest_stderr_log</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b14cfcb1849c4b872b3a60c/build_kselftest.log.gz">build_kselftest_log</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b14cfcb1849c4b872b3a60c/build_kselftest_report.tsv">build_kselftest_report_tsv</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b14cfcb1849c4b872b3a60c/kselftest_targets.txt">kselftest_targets_txt</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b14cfcb1849c4b872b3a60c/kselftest_report_version.txt">kselftest_report_version_txt</a></li><li><a href="https://files.kernelci.org/kbuild-gcc-14-arm64-6b14cfcb1849c4b872b3a60c/kselftest_metadata.json">kselftest_metadata_json</a></li></ul></article></section><section><h2>Android common: Not assessed</h2><article><dl><dt>Repository</dt><dd><a href="https://android.googlesource.com/kernel/common">https://android.googlesource.com/kernel/common</a></dd><dt>Branch</dt><dd><code>android13-5.10</code></dd><dt>Commit</dt><dd><code>1e78a68a8f974ec6f1723e225894feac15741a07</code></dd><dt>Build</dt><dd><a href="https://dashboard.kernelci.org/build/maestro%3A6b0e15a6286e1965eceb7e48">maestro:6b0e15a6286e1965eceb7e48</a></dd><dt>Environment</dt><dd>arm64 / gcc-14</dd></dl><p>This sampled build exposes no selftest build child or per-suite build records. Its kernel-build PASS cannot answer whether selftest builds are falsely labelled PASS.</p><ul class="evidence"></ul></article></section><p>Historical statuses remain unchanged. This report records observed evidence and does not identify an introducing kernel change or establish runtime success.</p>
+<p><a href="mailto:arisu.tachibana@miraclelinux.com">arisu.tachibana@miraclelinux.com</a></p></body></html>

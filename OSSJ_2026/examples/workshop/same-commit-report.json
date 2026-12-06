@@ -1,0 +1,832 @@
+{
+  "collected_at": "2026-12-06",
+  "collection_method": "KernelCI plugin: get_summary, get_test and get_log",
+  "selection": {
+    "origin": "maestro",
+    "repository": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git",
+    "branch": "linux-6.6.y",
+    "commit": "b0c1855e4ea966753189f251d526cdd52d3372f9"
+  },
+  "summary": {
+    "common": {
+      "hardware": [
+        "ti,am335x-bone-black",
+        "x86-siemens-mcom",
+        "terasic,de0-atlas",
+        "google,kingoftown",
+        "mediatek,mt8365-evk",
+        "tq,imx8mp-tqma8mpql-mba8mpxl",
+        "renesas,h3ulcb",
+        "iwave,g23s",
+        "riot,imx6s-riotboard",
+        "acer-cbv514-1h-34uz-brya",
+        "renesas,smarc-evk",
+        "x86-openblocks-iot-vx2",
+        "acer-cp514-3wh-r0qs-guybrush",
+        "fvp-aemva",
+        "qemu-arm64",
+        "si-linux,cat875",
+        "iwave,g22d",
+        "google,wormdingler-sku1024",
+        "kontron,kbox-a-230-ls",
+        "radxa,rock-5b",
+        "aws-ec2-x86_64",
+        "google,juniper-sku16",
+        "kubernetes",
+        "qcom,sm8350-hdk",
+        "radxa,rock3a",
+        "acer-chromebox-cxi5-brask",
+        "asus-CX3402CVA-brya",
+        "fsl,imx53-qsrb",
+        "qemu-x86_64",
+        "innocomm,wb15-evk",
+        "google,tomato-rev2",
+        "dell-latitude-3445-7520c-skyrim",
+        "raspberrypi,4-model-b",
+        "aaeon-UPN-EHLX4RE-A10-0864",
+        "phytec,imx27-pca100-rdk",
+        "x86-simatic-ipc227e",
+        "starfive,visionfive-2-v1.3b",
+        "iwave,g20d",
+        "radxa,rockpi4b",
+        "hoperun,hihope-rzg2-ex",
+        "aws-ec2-arm64",
+        "lxa,stm32mp157c-tac-gen1",
+        "raspberrypi,3-model-b-plus",
+        "iwave,g21d",
+        "fsl,imx6q-sabrelite",
+        "xlnx,zynqmp-zcu102-rev1.0",
+        "khadas,vim3"
+      ],
+      "tree_url": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git",
+      "git_commit_tags": []
+    },
+    "summary": {
+      "builds": {
+        "status": {
+          "PASS": 46,
+          "ERROR": 0,
+          "FAIL": 3,
+          "SKIP": 0,
+          "MISS": 0,
+          "DONE": 0,
+          "NULL": 0
+        },
+        "architectures": {
+          "i386": {
+            "PASS": 4,
+            "ERROR": 0,
+            "FAIL": 1,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0,
+            "compilers": [
+              "clang-21",
+              "gcc-14"
+            ]
+          },
+          "s390": {
+            "PASS": 0,
+            "ERROR": 0,
+            "FAIL": 2,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0,
+            "compilers": [
+              "gcc-14",
+              "gcc-15"
+            ]
+          },
+          "x86_64": {
+            "PASS": 10,
+            "ERROR": 0,
+            "FAIL": 0,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0,
+            "compilers": [
+              "clang-21",
+              "gcc-14",
+              "gcc-15"
+            ]
+          },
+          "riscv": {
+            "PASS": 3,
+            "ERROR": 0,
+            "FAIL": 0,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0,
+            "compilers": [
+              "gcc-14",
+              "gcc-15"
+            ]
+          },
+          "powerpc": {
+            "PASS": 2,
+            "ERROR": 0,
+            "FAIL": 0,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0,
+            "compilers": [
+              "gcc-14",
+              "gcc-15"
+            ]
+          },
+          "mips": {
+            "PASS": 1,
+            "ERROR": 0,
+            "FAIL": 0,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0,
+            "compilers": [
+              "gcc-14"
+            ]
+          },
+          "loongarch": {
+            "PASS": 2,
+            "ERROR": 0,
+            "FAIL": 0,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0,
+            "compilers": [
+              "gcc-14",
+              "gcc-15"
+            ]
+          },
+          "arm64": {
+            "PASS": 13,
+            "ERROR": 0,
+            "FAIL": 0,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0,
+            "compilers": [
+              "clang-21",
+              "gcc-14",
+              "gcc-15"
+            ]
+          },
+          "arm": {
+            "PASS": 10,
+            "ERROR": 0,
+            "FAIL": 0,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0,
+            "compilers": [
+              "clang-21",
+              "gcc-14",
+              "gcc-15"
+            ]
+          },
+          "arc": {
+            "PASS": 1,
+            "ERROR": 0,
+            "FAIL": 0,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0,
+            "compilers": [
+              "gcc-14"
+            ]
+          }
+        },
+        "labs": {
+          "maestro": {
+            "PASS": 46,
+            "ERROR": 0,
+            "FAIL": 3,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0
+          }
+        },
+        "issues": [
+          {
+            "id": "maestro:b41ef2d63eb41045cf02fd8039a4bbd582611f85",
+            "version": 1,
+            "comment": " incompatible function pointer types initializing 'void (*)(struct cpufreq_policy *)' with an expression of type 'int (struct cpufreq_policy *)' [-Wincompatible-function-pointer-types] in drivers/cpufreq/cpufreq-nforce2.o (drivers/cpufreq/cpufreq-nforce2.c) [logspec:kbuild,kbuild.compiler.error]",
+            "report_url": null,
+            "incidents_info": {
+              "PASS": 0,
+              "ERROR": 0,
+              "FAIL": 1,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "id": "maestro:14e07815b82c433082190673060e64b30a6b10ca",
+            "version": 1,
+            "comment": "implicit declaration of function \u2018kzalloc_obj\u2019; did you mean \u2018kzalloc_node\u2019? [-Wimplicit-function-declaration] in arch/s390/kernel/cert_store.o (arch/s390/kernel/cert_store.c) [logspec:kbuild,kbuild.compiler.error]",
+            "report_url": null,
+            "incidents_info": {
+              "PASS": 0,
+              "ERROR": 0,
+              "FAIL": 2,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          }
+        ]
+      },
+      "boots": {
+        "status": {
+          "PASS": 75,
+          "ERROR": 0,
+          "FAIL": 0,
+          "SKIP": 0,
+          "MISS": 0,
+          "DONE": 0,
+          "NULL": 0
+        },
+        "architectures": [
+          {
+            "arch": "arm64",
+            "compiler": "gcc-14",
+            "status": {
+              "PASS": 25,
+              "ERROR": 0,
+              "FAIL": 0,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "arm64",
+            "compiler": "gcc-15",
+            "status": {
+              "PASS": 19,
+              "ERROR": 0,
+              "FAIL": 0,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "x86_64",
+            "compiler": "gcc-14",
+            "status": {
+              "PASS": 16,
+              "ERROR": 0,
+              "FAIL": 0,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "riscv",
+            "compiler": "gcc-14",
+            "status": {
+              "PASS": 1,
+              "ERROR": 0,
+              "FAIL": 0,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "arm",
+            "compiler": "gcc-14",
+            "status": {
+              "PASS": 8,
+              "ERROR": 0,
+              "FAIL": 0,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "x86_64",
+            "compiler": "gcc-15",
+            "status": {
+              "PASS": 1,
+              "ERROR": 0,
+              "FAIL": 0,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "arm",
+            "compiler": "gcc-15",
+            "status": {
+              "PASS": 5,
+              "ERROR": 0,
+              "FAIL": 0,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          }
+        ],
+        "issues": [],
+        "failed_platforms": [],
+        "labs": {
+          "lava-collabora": {
+            "PASS": 30,
+            "ERROR": 0,
+            "FAIL": 0,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0
+          },
+          "lava-renesas": {
+            "PASS": 21,
+            "ERROR": 0,
+            "FAIL": 0,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0
+          },
+          "pull-labs-demo": {
+            "PASS": 2,
+            "ERROR": 0,
+            "FAIL": 0,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0
+          },
+          "lava-broonie": {
+            "PASS": 1,
+            "ERROR": 0,
+            "FAIL": 0,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0
+          },
+          "lava-cip": {
+            "PASS": 10,
+            "ERROR": 0,
+            "FAIL": 0,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0
+          },
+          "lava-pengutronix": {
+            "PASS": 7,
+            "ERROR": 0,
+            "FAIL": 0,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0
+          },
+          "pull-labs-aws-ec2": {
+            "PASS": 2,
+            "ERROR": 0,
+            "FAIL": 0,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0
+          },
+          "lava-kontron": {
+            "PASS": 1,
+            "ERROR": 0,
+            "FAIL": 0,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0
+          },
+          "lava-foundriesio": {
+            "PASS": 1,
+            "ERROR": 0,
+            "FAIL": 0,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0
+          }
+        }
+      },
+      "tests": {
+        "status": {
+          "PASS": 4975,
+          "ERROR": 0,
+          "FAIL": 342,
+          "SKIP": 251,
+          "MISS": 0,
+          "DONE": 0,
+          "NULL": 0
+        },
+        "architectures": [
+          {
+            "arch": "x86_64",
+            "compiler": "Unknown",
+            "status": {
+              "PASS": 666,
+              "ERROR": 0,
+              "FAIL": 9,
+              "SKIP": 18,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "arm64",
+            "compiler": "gcc-14",
+            "status": {
+              "PASS": 1011,
+              "ERROR": 0,
+              "FAIL": 60,
+              "SKIP": 164,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "arm",
+            "compiler": "gcc-14",
+            "status": {
+              "PASS": 711,
+              "ERROR": 0,
+              "FAIL": 53,
+              "SKIP": 69,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "x86_64",
+            "compiler": "gcc-14",
+            "status": {
+              "PASS": 714,
+              "ERROR": 0,
+              "FAIL": 47,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "x86_64",
+            "compiler": "gcc-15",
+            "status": {
+              "PASS": 185,
+              "ERROR": 0,
+              "FAIL": 10,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "riscv",
+            "compiler": "gcc-15",
+            "status": {
+              "PASS": 91,
+              "ERROR": 0,
+              "FAIL": 7,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "powerpc",
+            "compiler": "gcc-14",
+            "status": {
+              "PASS": 90,
+              "ERROR": 0,
+              "FAIL": 7,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "arm64",
+            "compiler": "gcc-15",
+            "status": {
+              "PASS": 271,
+              "ERROR": 0,
+              "FAIL": 22,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "riscv",
+            "compiler": "gcc-14",
+            "status": {
+              "PASS": 180,
+              "ERROR": 0,
+              "FAIL": 14,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "powerpc",
+            "compiler": "gcc-15",
+            "status": {
+              "PASS": 90,
+              "ERROR": 0,
+              "FAIL": 7,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "arm",
+            "compiler": "gcc-15",
+            "status": {
+              "PASS": 178,
+              "ERROR": 0,
+              "FAIL": 16,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "arm64",
+            "compiler": "clang-21",
+            "status": {
+              "PASS": 177,
+              "ERROR": 0,
+              "FAIL": 18,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "x86_64",
+            "compiler": "clang-21",
+            "status": {
+              "PASS": 265,
+              "ERROR": 0,
+              "FAIL": 27,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "loongarch",
+            "compiler": "gcc-15",
+            "status": {
+              "PASS": 86,
+              "ERROR": 0,
+              "FAIL": 11,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "arm",
+            "compiler": "clang-21",
+            "status": {
+              "PASS": 172,
+              "ERROR": 0,
+              "FAIL": 22,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "loongarch",
+            "compiler": "gcc-14",
+            "status": {
+              "PASS": 86,
+              "ERROR": 0,
+              "FAIL": 11,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "Unknown",
+            "compiler": "Unknown",
+            "status": {
+              "PASS": 1,
+              "ERROR": 0,
+              "FAIL": 1,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          },
+          {
+            "arch": "mips",
+            "compiler": "gcc-14",
+            "status": {
+              "PASS": 1,
+              "ERROR": 0,
+              "FAIL": 0,
+              "SKIP": 0,
+              "MISS": 0,
+              "DONE": 0,
+              "NULL": 0
+            }
+          }
+        ],
+        "issues": [],
+        "failed_platforms": [
+          "sc7180-trogdor-kingoftown",
+          "mt8195-cherry-tomato-r2",
+          "mt8183-kukui-jacuzzi-juniper-sku16",
+          "acer-chromebox-cxi5-brask",
+          "bcm2837-rpi-3-b-plus",
+          "imx6q-sabrelite",
+          "asus-CX3402CVA-brya",
+          "aws-ec2-arm64",
+          "sc7180-trogdor-wormdingler-rev1-boe",
+          "acer-cbv514-1h-34uz-brya",
+          "dell-latitude-3445-7520c-skyrim",
+          "acer-cp514-3wh-r0qs-guybrush",
+          "kubernetes"
+        ],
+        "labs": {
+          "maestro": {
+            "PASS": 3798,
+            "ERROR": 0,
+            "FAIL": 279,
+            "SKIP": 18,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0
+          },
+          "lava-broonie": {
+            "PASS": 222,
+            "ERROR": 0,
+            "FAIL": 7,
+            "SKIP": 164,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0
+          },
+          "lava-collabora": {
+            "PASS": 953,
+            "ERROR": 0,
+            "FAIL": 55,
+            "SKIP": 69,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0
+          },
+          "pull-labs-aws-ec2": {
+            "PASS": 1,
+            "ERROR": 0,
+            "FAIL": 1,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0
+          },
+          "pull-labs-demo": {
+            "PASS": 1,
+            "ERROR": 0,
+            "FAIL": 0,
+            "SKIP": 0,
+            "MISS": 0,
+            "DONE": 0,
+            "NULL": 0
+          }
+        }
+      }
+    }
+  },
+  "test": {
+    "field_timestamp": "2026-12-04T11:45:23.599453Z",
+    "id": "maestro:6b12a6581849c4b872a1cc88",
+    "build_id": "maestro:6b129fd91849c4b872a16c22",
+    "status": "FAIL",
+    "path": "kernelci_watchdog_reset.wdt-reset.wdt-get-timeout",
+    "log_excerpt": "",
+    "log_url": "https://files.kernelci.org/watchdog-reset-arm64-mediatek-6b12a4921849c4b872a1b783/log.txt.gz",
+    "misc": {
+      "lab": "lava-collabora",
+      "arch": "arm64",
+      "runtime": "lava-collabora",
+      "compiler": "gcc-14",
+      "error_msg": "lava-test-interactive timed out after 300 seconds",
+      "error_code": "Test",
+      "kernel_type": "image",
+      "maestro_viewer": "https://api.kernelci.org/viewer?node_id=6b12a6581849c4b872a1cc88"
+    },
+    "environment_misc": {
+      "job_id": "23644226",
+      "job_url": "https://lava.collabora.dev/scheduler/job/23644226",
+      "platform": "mt8195-cherry-tomato-r2"
+    },
+    "start_time": "2026-12-04T11:39:04.516000Z",
+    "environment_compatible": [
+      "google,tomato-rev2",
+      "google,tomato",
+      "mediatek,mt8195"
+    ],
+    "output_files": [
+      {
+        "url": "https://files.kernelci.org/watchdog-reset-arm64-mediatek-6b12a4921849c4b872a1b783/lava-logs.yaml",
+        "name": "lava_logs"
+      },
+      {
+        "url": "https://files.kernelci.org/watchdog-reset-arm64-mediatek-6b12a4921849c4b872a1b783/lava_callback.json.gz",
+        "name": "callback_data"
+      },
+      {
+        "url": "https://files.kernelci.org/logexcerpt/27b02258dae789e48b6afbc6debac06883776ed3b7c858242c4bd6858af709e7/logexcerpt.txt.gz",
+        "name": "log_excerpt"
+      }
+    ],
+    "input_files": null,
+    "compiler": "gcc-14",
+    "architecture": "arm64",
+    "config_name": "defconfig+lab-setup+arm64-chromebook+CONFIG_MODULE_COMPRESS=n+CONFIG_MODULE_COMPRESS_NONE=y",
+    "git_commit_hash": "b0c1855e4ea966753189f251d526cdd52d3372f9",
+    "git_repository_branch": "linux-6.6.y",
+    "git_repository_url": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git",
+    "git_commit_tags": [],
+    "tree_name": "stable-rc",
+    "origin": "maestro",
+    "test_origin": "maestro"
+  },
+  "log": {
+    "test_id": "maestro:6b12a6581849c4b872a1cc88",
+    "log_url": "https://files.kernelci.org/watchdog-reset-arm64-mediatek-6b12a4921849c4b872a1b783/log.txt.gz",
+    "total_bytes": 250705,
+    "returned_bytes": 250705,
+    "truncated": false,
+    "scan_limited": false,
+    "deadline_exceeded": false,
+    "tail": true,
+    "source": "dashboard",
+    "window_sha256": "719c0cce25a622e765952907c08369cfd39219d5fe7f048c86743d2a0363aac6",
+    "selected_lines": [],
+    "excerpt_note": "Selected lines from the fetched window; this is not the complete log."
+  },
+  "tool_arguments": {
+    "get_test": {
+      "test_id": "maestro:6b12a6581849c4b872a1cc88"
+    },
+    "get_log": {
+      "test_id": "maestro:6b12a6581849c4b872a1cc88",
+      "max_bytes": 300000,
+      "tail": true
+    }
+  }
+}

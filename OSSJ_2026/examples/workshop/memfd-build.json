@@ -1,0 +1,25 @@
+{
+  "source_commit": "bd8b111cdf1d9897bf4d826b7305a9c16bfe5f71",
+  "upstream_fix": "1c49e3783f8899555190a49024ac86d3d76633cd",
+  "compiler": "gcc-14 (Debian 14.2.0-19) 14.2.0",
+  "compiler_target": "x86_64-linux-gnu",
+  "scope": "Compilation and binary creation only; no test execution or full kernel rebuild.",
+  "fix": "Michael Ellerman: selftests/memfd: Fix implicit declaration warnings",
+  "backport": "The two include substitutions are applied directly because CIP has extra surrounding header context.",
+  "before": {
+    "make_exit": 2,
+    "binaries": {
+      "memfd_test": false,
+      "fuse_test": false
+    },
+    "log_sha256": "24bd4155340659a339f9b76db8cdfb2fd0b0834acf7264ea6c55c9c51e28904a"
+  },
+  "after": {
+    "make_exit": 0,
+    "binaries": {
+      "memfd_test": true,
+      "fuse_test": true
+    },
+    "log_sha256": "654816f9ed02250ff52567cfdd5214745a12d71326e7ccfa547e0e20d01cfb27"
+  }
+}

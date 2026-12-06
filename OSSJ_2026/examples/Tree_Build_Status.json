@@ -1,0 +1,4844 @@
+{
+  "collected_on": "2026-12-06",
+  "question": "Does a selftest suite have PASS despite an explicit build failure?",
+  "scope": "Selected builds only. Not found in sample is not a guarantee about an entire tree, branch or historical result set. These are build observations, not runtime test outcomes.",
+  "definitions": {
+    "present": "A stored suite PASS conflicts with an attributable failed build target in the original log.",
+    "not_found_in_sample": "No such mismatch was found in the listed suite records, native build reports and artifacts.",
+    "not_assessed": "The sampled build has insufficient suite-build evidence for this check."
+  },
+  "groups": [
+    {
+      "label": "Upstream stable",
+      "revision": "v5.10.276",
+      "finding": "Present",
+      "detail": "8 suites marked PASS contain explicit make failures",
+      "samples": [
+        {
+          "tree": "stable",
+          "branch": "linux-5.10.y",
+          "revision": "v5.10.276",
+          "commit": "07cb8213d114e4f92a680fdc0c8466a7f4cb23e7",
+          "repository": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git",
+          "origin": "maestro",
+          "build_id": "maestro:6b0e6e7b286e1965ecee1c91",
+          "build_status": "PASS",
+          "suite_job_id": "maestro:6b0e726d286e1965ecee2dc6",
+          "architecture": "arm64",
+          "compiler": "gcc-14",
+          "config": "defconfig+lab-setup+kselftest",
+          "build_time": "2026-12-01T06:51:39.200000Z",
+          "suite_count": 67,
+          "reported_counts": {
+            "pass": 62,
+            "fail": 5
+          },
+          "finding": "present",
+          "false_pass_count": 8,
+          "false_pass_records": [
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dc7",
+              "path": "build.kselftest.android",
+              "reported": "PASS"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dc8",
+              "path": "build.kselftest.arm64",
+              "reported": "PASS"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dc9",
+              "path": "build.kselftest.bpf",
+              "reported": "PASS"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dce",
+              "path": "build.kselftest.core",
+              "reported": "PASS"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dd1",
+              "path": "build.kselftest.drivers.dma-buf",
+              "reported": "PASS"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2de6",
+              "path": "build.kselftest.memfd",
+              "reported": "PASS"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2df7",
+              "path": "build.kselftest.rseq",
+              "reported": "PASS"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2e07",
+              "path": "build.kselftest.vm",
+              "reported": "PASS"
+            }
+          ],
+          "build_report_version": null,
+          "native_report_failures": {},
+          "memfd_files": [
+            "./memfd/config",
+            "./memfd/fuse_mnt",
+            "./memfd/run_fuse_test.sh",
+            "./memfd/run_hugetlbfs_test.sh"
+          ],
+          "memfd_build_statuses": null,
+          "evidence": {
+            "build_kselftest_stderr_log": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b0e6e7b286e1965ecee1c91/build_kselftest_stderr.log.gz",
+            "build_kselftest_log": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b0e6e7b286e1965ecee1c91/build_kselftest.log.gz",
+            "kselftest_targets_txt": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b0e6e7b286e1965ecee1c91/kselftest_targets.txt",
+            "kselftest_metadata_json": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b0e6e7b286e1965ecee1c91/kselftest_metadata.json"
+          },
+          "make_failure_excerpts": [
+            "make[2]: *** [<builtin>: ionapp_export] Error 1",
+            "make[2]: *** [<builtin>: ionapp_import] Error 1",
+            "make[2]: *** [<builtin>: ionmap_test] Error 1",
+            "make[2]: *** [../../lib.mk:151: /tmp/kci/kernel_build/kselftest/android/ion/ionapp_export] Error 1",
+            "make[2]: *** [../../lib.mk:151: /tmp/kci/kernel_build/kselftest/android/ion/ionapp_import] Error 1",
+            "make[2]: *** [../../lib.mk:151: /tmp/kci/kernel_build/kselftest/android/ion/ionmap_test] Error 1",
+            "make[2]: *** [../../lib.mk:151: /tmp/kci/kernel_build/kselftest/arm64/fp/sve-ptrace] Error 1",
+            "make[2]: *** [Makefile:66: /tmp/kci/kernel_build/kselftest/bpf/tools/build/resolve_btfids//resolve_btfids] Error 1",
+            "make[1]: *** [Makefile:213: /tmp/kci/kernel_build/kselftest/bpf/tools/build/resolve_btfids/resolve_btfids] Error 2",
+            "make[2]: *** [Makefile:139: /tmp/kci/kernel_build/kselftest/bpf/tools/build/bpftool/vmlinux.h] Error 126",
+            "make[1]: *** [Makefile:178: /tmp/kci/kernel_build/kselftest/bpf/tools/sbin/bpftool] Error 2",
+            "make[1]: *** [../lib.mk:151: /tmp/kci/kernel_build/kselftest/core/close_range_test] Error 1",
+            "make[1]: *** [../../lib.mk:151: /tmp/kci/kernel_build/kselftest/drivers/dma-buf/udmabuf] Error 1",
+            "make[1]: *** No targets.  Stop.",
+            "make[1]: *** [../lib.mk:151: /tmp/kci/kernel_build/kselftest/memfd/fuse_test] Error 1",
+            "make[1]: *** [../lib.mk:151: /tmp/kci/kernel_build/kselftest/memfd/memfd_test] Error 1",
+            "make[1]: *** [Makefile:36: /tmp/kci/kernel_build/kselftest/rseq/param_test_benchmark] Error 1",
+            "make[1]: *** [Makefile:32: /tmp/kci/kernel_build/kselftest/rseq/param_test] Error 1",
+            "make[1]: *** [Makefile:40: /tmp/kci/kernel_build/kselftest/rseq/param_test_compare_twice] Error 1",
+            "make[1]: *** [Makefile:111: /tmp/kci/kernel_build/kselftest/vm/protection_keys_64] Error 1",
+            "make[1]: *** No targets.  Stop.",
+            "make[1]: *** No rule to make target 'install'."
+          ],
+          "evidence_sha256": {
+            "build_kselftest.log": "ebface01e7ddc0064b20ee40e9dad5dfc9bfc9c662c942219e4066a71fa21951",
+            "build_kselftest_stderr.log": "67e8181f1d929e4ae432dea8644a6902bebdbd55200219866f3835b75eecad63",
+            "kselftest_metadata.json": "c90c8d34936538f4f3a3c669c9feb620f6c846bd4eccfdf0e54f2de4cdeb8f2e",
+            "kselftest_targets.txt": "84ca957fae13e76263b964a9997cec41c95566ff6f86c570835338a6596bc225"
+          },
+          "suite_records": [
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dc7",
+              "path": "build.kselftest.android",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dc8",
+              "path": "build.kselftest.arm64",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dc9",
+              "path": "build.kselftest.bpf",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dca",
+              "path": "build.kselftest.breakpoints",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dcb",
+              "path": "build.kselftest.capabilities",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dcc",
+              "path": "build.kselftest.cgroup",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dcd",
+              "path": "build.kselftest.clone3",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dce",
+              "path": "build.kselftest.core",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dcf",
+              "path": "build.kselftest.cpufreq",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dd0",
+              "path": "build.kselftest.cpu-hotplug",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dd1",
+              "path": "build.kselftest.drivers.dma-buf",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dd2",
+              "path": "build.kselftest.efivarfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dd3",
+              "path": "build.kselftest.exec",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dd4",
+              "path": "build.kselftest.filesystems",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dd5",
+              "path": "build.kselftest.filesystems.binderfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dd6",
+              "path": "build.kselftest.filesystems.epoll",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dd7",
+              "path": "build.kselftest.firmware",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dd8",
+              "path": "build.kselftest.fpu",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dd9",
+              "path": "build.kselftest.ftrace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dda",
+              "path": "build.kselftest.futex",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2ddb",
+              "path": "build.kselftest.gpio",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2ddc",
+              "path": "build.kselftest.intel_pstate",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2ddd",
+              "path": "build.kselftest.ipc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dde",
+              "path": "build.kselftest.ir",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2ddf",
+              "path": "build.kselftest.kcmp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2de0",
+              "path": "build.kselftest.kexec",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2de1",
+              "path": "build.kselftest.kvm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2de2",
+              "path": "build.kselftest.lib",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2de3",
+              "path": "build.kselftest.livepatch",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2de4",
+              "path": "build.kselftest.lkdtm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2de5",
+              "path": "build.kselftest.membarrier",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2de6",
+              "path": "build.kselftest.memfd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2de7",
+              "path": "build.kselftest.memory-hotplug",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2de8",
+              "path": "build.kselftest.mincore",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2de9",
+              "path": "build.kselftest.mount",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dea",
+              "path": "build.kselftest.mqueue",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2deb",
+              "path": "build.kselftest.net",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dec",
+              "path": "build.kselftest.net.forwarding",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2ded",
+              "path": "build.kselftest.net.mptcp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dee",
+              "path": "build.kselftest.netfilter",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2def",
+              "path": "build.kselftest.nsfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2df0",
+              "path": "build.kselftest.pidfd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2df1",
+              "path": "build.kselftest.pid_namespace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2df2",
+              "path": "build.kselftest.powerpc",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2df3",
+              "path": "build.kselftest.proc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2df4",
+              "path": "build.kselftest.pstore",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2df5",
+              "path": "build.kselftest.ptrace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2df6",
+              "path": "build.kselftest.openat2",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2df7",
+              "path": "build.kselftest.rseq",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2df8",
+              "path": "build.kselftest.rtc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2df9",
+              "path": "build.kselftest.seccomp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dfa",
+              "path": "build.kselftest.sigaltstack",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dfb",
+              "path": "build.kselftest.size",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dfc",
+              "path": "build.kselftest.sparc64",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dfd",
+              "path": "build.kselftest.splice",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dfe",
+              "path": "build.kselftest.static_keys",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2dff",
+              "path": "build.kselftest.sync",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2e00",
+              "path": "build.kselftest.sysctl",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2e01",
+              "path": "build.kselftest.tc-testing",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2e02",
+              "path": "build.kselftest.timens",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2e03",
+              "path": "build.kselftest.timers",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2e04",
+              "path": "build.kselftest.tmpfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2e05",
+              "path": "build.kselftest.tpm2",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2e06",
+              "path": "build.kselftest.user",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2e07",
+              "path": "build.kselftest.vm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2e08",
+              "path": "build.kselftest.x86",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b0e726d286e1965ecee2e09",
+              "path": "build.kselftest.zram",
+              "result": "pass"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "CIP",
+      "revision": "v5.10.275-cip80",
+      "finding": "Present",
+      "detail": "8 suites marked PASS contain explicit make failures",
+      "samples": [
+        {
+          "tree": "cip",
+          "branch": "linux-5.10.y-cip",
+          "revision": "v5.10.275-cip80",
+          "commit": "bd8b111cdf1d9897bf4d826b7305a9c16bfe5f71",
+          "repository": "https://git.kernel.org/pub/scm/linux/kernel/git/cip/linux-cip.git",
+          "origin": "maestro",
+          "build_id": "maestro:6b097cc9286e1965eccb32af",
+          "build_status": "PASS",
+          "suite_job_id": "maestro:6b0982bc286e1965eccb38fa",
+          "architecture": "arm64",
+          "compiler": "gcc-14",
+          "build_time": "2026-11-27",
+          "suite_count": 67,
+          "reported_counts": {
+            "pass": 62,
+            "fail": 5
+          },
+          "finding": "present",
+          "false_pass_count": 8,
+          "false_pass_records": [
+            {
+              "id": "maestro:6b0982bc286e1965eccb38fb",
+              "path": "build.kselftest.android",
+              "reported": "PASS"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb38fc",
+              "path": "build.kselftest.arm64",
+              "reported": "PASS"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb38fd",
+              "path": "build.kselftest.bpf",
+              "reported": "PASS"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3902",
+              "path": "build.kselftest.core",
+              "reported": "PASS"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3905",
+              "path": "build.kselftest.drivers.dma-buf",
+              "reported": "PASS"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb391a",
+              "path": "build.kselftest.memfd",
+              "reported": "PASS"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb392b",
+              "path": "build.kselftest.rseq",
+              "reported": "PASS"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb393b",
+              "path": "build.kselftest.vm",
+              "reported": "PASS"
+            }
+          ],
+          "build_report_version": null,
+          "evidence": {
+            "kselftest_targets.txt": "https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_targets.txt",
+            "kselftest_metadata.json": "https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/kselftest_metadata.json",
+            "build_kselftest.log.gz": "https://files.kernelci.org/kbuild-gcc-14-arm64-510-cip-6b097cc9286e1965eccb32af/build_kselftest.log.gz"
+          },
+          "evidence_sha256": {
+            "kselftest_targets.txt": "84ca957fae13e76263b964a9997cec41c95566ff6f86c570835338a6596bc225",
+            "kselftest_metadata.json": "999faf0df47b7695377c1ae2574172693743e5816b560edc335465af40d3df60",
+            "build_kselftest.log.gz": "7467669507436dd70521186a355c6053d46d1d3f70602cac564d82ed9a4433d3"
+          },
+          "suite_records": [
+            {
+              "id": "maestro:6b0982bc286e1965eccb38fb",
+              "path": "build.kselftest.android",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb38fc",
+              "path": "build.kselftest.arm64",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb38fd",
+              "path": "build.kselftest.bpf",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb38fe",
+              "path": "build.kselftest.breakpoints",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb38ff",
+              "path": "build.kselftest.capabilities",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3900",
+              "path": "build.kselftest.cgroup",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3901",
+              "path": "build.kselftest.clone3",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3902",
+              "path": "build.kselftest.core",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3903",
+              "path": "build.kselftest.cpufreq",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3904",
+              "path": "build.kselftest.cpu-hotplug",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3905",
+              "path": "build.kselftest.drivers.dma-buf",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3906",
+              "path": "build.kselftest.efivarfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3907",
+              "path": "build.kselftest.exec",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3908",
+              "path": "build.kselftest.filesystems",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3909",
+              "path": "build.kselftest.filesystems.binderfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb390a",
+              "path": "build.kselftest.filesystems.epoll",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb390b",
+              "path": "build.kselftest.firmware",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb390c",
+              "path": "build.kselftest.fpu",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb390d",
+              "path": "build.kselftest.ftrace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb390e",
+              "path": "build.kselftest.futex",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb390f",
+              "path": "build.kselftest.gpio",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3910",
+              "path": "build.kselftest.intel_pstate",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3911",
+              "path": "build.kselftest.ipc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3912",
+              "path": "build.kselftest.ir",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3913",
+              "path": "build.kselftest.kcmp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3914",
+              "path": "build.kselftest.kexec",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3915",
+              "path": "build.kselftest.kvm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3916",
+              "path": "build.kselftest.lib",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3917",
+              "path": "build.kselftest.livepatch",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3918",
+              "path": "build.kselftest.lkdtm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3919",
+              "path": "build.kselftest.membarrier",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb391a",
+              "path": "build.kselftest.memfd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb391b",
+              "path": "build.kselftest.memory-hotplug",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb391c",
+              "path": "build.kselftest.mincore",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb391d",
+              "path": "build.kselftest.mount",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb391e",
+              "path": "build.kselftest.mqueue",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb391f",
+              "path": "build.kselftest.net",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3920",
+              "path": "build.kselftest.net.forwarding",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3921",
+              "path": "build.kselftest.net.mptcp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3922",
+              "path": "build.kselftest.netfilter",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3923",
+              "path": "build.kselftest.nsfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3924",
+              "path": "build.kselftest.pidfd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3925",
+              "path": "build.kselftest.pid_namespace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3926",
+              "path": "build.kselftest.powerpc",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3927",
+              "path": "build.kselftest.proc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3928",
+              "path": "build.kselftest.pstore",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3929",
+              "path": "build.kselftest.ptrace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb392a",
+              "path": "build.kselftest.openat2",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb392b",
+              "path": "build.kselftest.rseq",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb392c",
+              "path": "build.kselftest.rtc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb392d",
+              "path": "build.kselftest.seccomp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb392e",
+              "path": "build.kselftest.sigaltstack",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb392f",
+              "path": "build.kselftest.size",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3930",
+              "path": "build.kselftest.sparc64",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3931",
+              "path": "build.kselftest.splice",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3932",
+              "path": "build.kselftest.static_keys",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3933",
+              "path": "build.kselftest.sync",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3934",
+              "path": "build.kselftest.sysctl",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3935",
+              "path": "build.kselftest.tc-testing",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3936",
+              "path": "build.kselftest.timens",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3937",
+              "path": "build.kselftest.timers",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3938",
+              "path": "build.kselftest.tmpfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb3939",
+              "path": "build.kselftest.tpm2",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb393a",
+              "path": "build.kselftest.user",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb393b",
+              "path": "build.kselftest.vm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb393c",
+              "path": "build.kselftest.x86",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b0982bc286e1965eccb393d",
+              "path": "build.kselftest.zram",
+              "result": "pass"
+            }
+          ],
+          "note": "The original artifacts and reporting replay document eight suite PASS records with attributable make failures. The historical statuses remain unchanged."
+        }
+      ]
+    },
+    {
+      "label": "Stable-rc",
+      "revision": "linux-6.6.y / b0c1855e4ea9",
+      "finding": "Present",
+      "detail": "hid, mm and net contain explicit make failures despite PASS",
+      "samples": [
+        {
+          "tree": "stable-rc",
+          "branch": "linux-6.6.y",
+          "revision": "v6.6.163-1168-gb0c1855e4ea96",
+          "commit": "b0c1855e4ea966753189f251d526cdd52d3372f9",
+          "repository": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git",
+          "origin": "maestro",
+          "build_id": "maestro:6b12a0241849c4b872a19784",
+          "build_status": "PASS",
+          "suite_job_id": "maestro:6b12b4771849c4b872a2a95e",
+          "architecture": "arm64",
+          "compiler": "gcc-14",
+          "config": "defconfig+lab-setup+kselftest",
+          "build_time": "2026-12-04T11:12:36.629000Z",
+          "suite_count": 97,
+          "reported_counts": {
+            "pass": 90,
+            "fail": 7
+          },
+          "finding": "present",
+          "false_pass_count": 3,
+          "false_pass_records": [
+            {
+              "id": "maestro:6b12b4771849c4b872a2a97d",
+              "path": "build.kselftest.hid",
+              "reported": "PASS"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9bd",
+              "path": "build.kselftest.mm",
+              "reported": "PASS"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a992",
+              "path": "build.kselftest.net",
+              "reported": "PASS"
+            }
+          ],
+          "build_report_version": "",
+          "native_report_failures": {},
+          "memfd_files": [
+            "./memfd/config",
+            "./memfd/fuse_mnt",
+            "./memfd/fuse_test",
+            "./memfd/memfd_test",
+            "./memfd/run_fuse_test.sh",
+            "./memfd/run_hugetlbfs_test.sh"
+          ],
+          "memfd_build_statuses": null,
+          "evidence": {
+            "build_kselftest_stderr_log": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b12a0241849c4b872a19784/build_kselftest_stderr.log.gz",
+            "build_kselftest_report_tsv": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b12a0241849c4b872a19784/build_kselftest_report.tsv",
+            "build_kselftest_log": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b12a0241849c4b872a19784/build_kselftest.log.gz",
+            "kselftest_report_version_txt": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b12a0241849c4b872a19784/kselftest_report_version.txt",
+            "kselftest_targets_txt": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b12a0241849c4b872a19784/kselftest_targets.txt",
+            "kselftest_metadata_json": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b12a0241849c4b872a19784/kselftest_metadata.json"
+          },
+          "make_failure_excerpts": [
+            "make[2]: *** [Makefile:250: /tmp/kci/kernel_build/kselftest/hid/tools/build/host/bpftool/link.o] Error 1",
+            "make[2]: *** [Makefile:208: /tmp/kci/kernel_build/kselftest/hid/tools/build/host/bpftool/vmlinux.h] Error 195",
+            "make[2]: *** Deleting file '/tmp/kci/kernel_build/kselftest/hid/tools/build/host/bpftool/vmlinux.h'",
+            "make[1]: *** [Makefile:126: /tmp/kci/kernel_build/kselftest/hid/host-tools/sbin/bpftool] Error 2",
+            "make[1]: *** No targets.  Stop.",
+            "make[1]: *** [../lib.mk:174: /tmp/kci/kernel_build/kselftest/net/tls] Error 1",
+            "make[1]: *** No targets.  Stop.",
+            "make[1]: *** [../lib.mk:174: /tmp/kci/kernel_build/kselftest/mm/ksm_tests] Error 1",
+            "make[1]: *** No targets.  Stop.",
+            "make[1]: *** No targets.  Stop.",
+            "make[1]: *** No rule to make target 'install'.",
+            "make[1]: *** No rule to make target 'install'."
+          ],
+          "evidence_sha256": {
+            "build_kselftest.log": "a957bffab22b02a410bb6e9577c1abc28f445e2742f351e7266180e9b79c74f5",
+            "build_kselftest_report.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "build_kselftest_stderr.log": "b32cf934eeb8d74710aa0d602100d53298f1ab07b20d89ebc4f452ceb05ed529",
+            "kselftest_metadata.json": "d02529cd0261997e7edb9120e42f53a877105627d2a0c8a9c1e361bac12953e0",
+            "kselftest_report_version.txt": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+            "kselftest_targets.txt": "ef1b8844b7edb83ccfa4466e556190c4c2e0a71c7180153f90f16ca273551925"
+          },
+          "suite_records": [
+            {
+              "id": "maestro:6b12b4771849c4b872a2a95f",
+              "path": "build.kselftest.alsa",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a960",
+              "path": "build.kselftest.amd-pstate",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a961",
+              "path": "build.kselftest.arm64",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a962",
+              "path": "build.kselftest.breakpoints",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a963",
+              "path": "build.kselftest.cachestat",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a964",
+              "path": "build.kselftest.capabilities",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a965",
+              "path": "build.kselftest.cgroup",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a966",
+              "path": "build.kselftest.clone3",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a967",
+              "path": "build.kselftest.connector",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a968",
+              "path": "build.kselftest.core",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a969",
+              "path": "build.kselftest.cpufreq",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a96a",
+              "path": "build.kselftest.cpu-hotplug",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a96b",
+              "path": "build.kselftest.damon",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a96c",
+              "path": "build.kselftest.dmabuf-heaps",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a96d",
+              "path": "build.kselftest.drivers.dma-buf",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a96e",
+              "path": "build.kselftest.drivers.s390x.uvdevice",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a96f",
+              "path": "build.kselftest.drivers.net.bonding",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a970",
+              "path": "build.kselftest.drivers.net.team",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a971",
+              "path": "build.kselftest.efivarfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a972",
+              "path": "build.kselftest.exec",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a973",
+              "path": "build.kselftest.fchmodat2",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a974",
+              "path": "build.kselftest.filesystems",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a975",
+              "path": "build.kselftest.filesystems.binderfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a976",
+              "path": "build.kselftest.filesystems.epoll",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a977",
+              "path": "build.kselftest.filesystems.fat",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a978",
+              "path": "build.kselftest.firmware",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a979",
+              "path": "build.kselftest.fpu",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a97a",
+              "path": "build.kselftest.ftrace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a97b",
+              "path": "build.kselftest.futex",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a97c",
+              "path": "build.kselftest.gpio",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a97d",
+              "path": "build.kselftest.hid",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a97e",
+              "path": "build.kselftest.intel_pstate",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a97f",
+              "path": "build.kselftest.iommu",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a980",
+              "path": "build.kselftest.ipc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a981",
+              "path": "build.kselftest.ir",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a982",
+              "path": "build.kselftest.kcmp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a983",
+              "path": "build.kselftest.kexec",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a984",
+              "path": "build.kselftest.kvm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a985",
+              "path": "build.kselftest.landlock",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a986",
+              "path": "build.kselftest.lib",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a987",
+              "path": "build.kselftest.livepatch",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a988",
+              "path": "build.kselftest.lkdtm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a989",
+              "path": "build.kselftest.membarrier",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a98a",
+              "path": "build.kselftest.memfd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a98b",
+              "path": "build.kselftest.memory-hotplug",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a98c",
+              "path": "build.kselftest.mincore",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a98d",
+              "path": "build.kselftest.mount",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a98e",
+              "path": "build.kselftest.mount_setattr",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a98f",
+              "path": "build.kselftest.move_mount_set_group",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a990",
+              "path": "build.kselftest.mqueue",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a991",
+              "path": "build.kselftest.nci",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a992",
+              "path": "build.kselftest.net",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a993",
+              "path": "build.kselftest.net.af_unix",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a994",
+              "path": "build.kselftest.net.forwarding",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a995",
+              "path": "build.kselftest.net.hsr",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a996",
+              "path": "build.kselftest.net.mptcp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a997",
+              "path": "build.kselftest.net.openvswitch",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a998",
+              "path": "build.kselftest.netfilter",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a999",
+              "path": "build.kselftest.nsfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a99a",
+              "path": "build.kselftest.perf_events",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a99b",
+              "path": "build.kselftest.pidfd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a99c",
+              "path": "build.kselftest.pid_namespace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a99d",
+              "path": "build.kselftest.powerpc",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a99e",
+              "path": "build.kselftest.prctl",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a99f",
+              "path": "build.kselftest.proc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9a0",
+              "path": "build.kselftest.pstore",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9a1",
+              "path": "build.kselftest.ptrace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9a2",
+              "path": "build.kselftest.openat2",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9a3",
+              "path": "build.kselftest.resctrl",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9a4",
+              "path": "build.kselftest.riscv",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9a5",
+              "path": "build.kselftest.rlimits",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9a6",
+              "path": "build.kselftest.rseq",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9a7",
+              "path": "build.kselftest.rtc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9a8",
+              "path": "build.kselftest.seccomp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9a9",
+              "path": "build.kselftest.sgx",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9aa",
+              "path": "build.kselftest.sigaltstack",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9ab",
+              "path": "build.kselftest.size",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9ac",
+              "path": "build.kselftest.sparc64",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9ad",
+              "path": "build.kselftest.splice",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9ae",
+              "path": "build.kselftest.static_keys",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9af",
+              "path": "build.kselftest.sync",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9b0",
+              "path": "build.kselftest.syscall_user_dispatch",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9b1",
+              "path": "build.kselftest.sysctl",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9b2",
+              "path": "build.kselftest.tc-testing",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9b3",
+              "path": "build.kselftest.tdx",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9b4",
+              "path": "build.kselftest.timens",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9b5",
+              "path": "build.kselftest.timers",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9b6",
+              "path": "build.kselftest.tmpfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9b7",
+              "path": "build.kselftest.tpm2",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9b8",
+              "path": "build.kselftest.tty",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9b9",
+              "path": "build.kselftest.uevent",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9ba",
+              "path": "build.kselftest.user",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9bb",
+              "path": "build.kselftest.user_events",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9bc",
+              "path": "build.kselftest.vDSO",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9bd",
+              "path": "build.kselftest.mm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9be",
+              "path": "build.kselftest.x86",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b12b4771849c4b872a2a9bf",
+              "path": "build.kselftest.zram",
+              "result": "pass"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Linux-next",
+      "revision": "next-20261204",
+      "finding": "Not found in sample",
+      "detail": "450 suite records agree with native build reports and installed files",
+      "samples": [
+        {
+          "tree": "next",
+          "branch": "master",
+          "revision": "next-20261204",
+          "commit": "29beb21c21ada7207692b2d69fc58dcd15dab6e9",
+          "repository": "https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git",
+          "origin": "maestro",
+          "build_id": "maestro:6b13012d1849c4b872a51d91",
+          "build_status": "PASS",
+          "suite_job_id": "maestro:6b1317ee1849c4b872a6ce74",
+          "architecture": "arm64",
+          "compiler": "gcc-14",
+          "config": "defconfig+lab-setup+kselftest",
+          "build_time": "2026-12-04T18:06:37.425000Z",
+          "suite_count": 150,
+          "reported_counts": {
+            "pass": 142,
+            "skip": 8
+          },
+          "finding": "not_found_in_sample",
+          "false_pass_count": 0,
+          "false_pass_records": [],
+          "build_report_version": "1",
+          "native_report_failures": {},
+          "memfd_files": [
+            "./memfd/config",
+            "./memfd/fuse_mnt",
+            "./memfd/fuse_test",
+            "./memfd/memfd_test",
+            "./memfd/run_fuse_test.sh",
+            "./memfd/run_hugetlbfs_test.sh"
+          ],
+          "memfd_build_statuses": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "evidence": {
+            "build_kselftest_stderr_log": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b13012d1849c4b872a51d91/build_kselftest_stderr.log.gz",
+            "build_kselftest_log": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b13012d1849c4b872a51d91/build_kselftest.log.gz",
+            "build_kselftest_report_tsv": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b13012d1849c4b872a51d91/build_kselftest_report.tsv",
+            "kselftest_targets_txt": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b13012d1849c4b872a51d91/kselftest_targets.txt",
+            "kselftest_report_version_txt": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b13012d1849c4b872a51d91/kselftest_report_version.txt",
+            "kselftest_metadata_json": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b13012d1849c4b872a51d91/kselftest_metadata.json"
+          },
+          "make_failure_excerpts": [],
+          "evidence_sha256": {
+            "build_kselftest.log": "abc105afb490b6e88e73be64f398c13ee999eae5c708d26225ae5ba714c20d6f",
+            "build_kselftest_report.tsv": "bdda18a247f5cf4b5df821f500edcc252f7efa6d056dbc01af433aec924564ac",
+            "build_kselftest_stderr.log": "25fb4370dd9570c3cdd677ac1b9f0e1f95db41b37cd3d20c37ce780cbc382570",
+            "kselftest_metadata.json": "e78b365a05dd8ac0a012691ce4c9933467edb0efd1e49d45b75512523dbf4885",
+            "kselftest_report_version.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+            "kselftest_targets.txt": "ad9e1734a7f587a55409f0bb9be6c6f01365238f3522ff130a0186055d192a10"
+          },
+          "suite_records": [
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce75",
+              "path": "build.kselftest.acct",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce76",
+              "path": "build.kselftest.alloc_tag",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce77",
+              "path": "build.kselftest.alsa",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce78",
+              "path": "build.kselftest.amd-pstate",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce79",
+              "path": "build.kselftest.arm64",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce7a",
+              "path": "build.kselftest.breakpoints",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce7b",
+              "path": "build.kselftest.cachestat",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce7c",
+              "path": "build.kselftest.capabilities",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce7d",
+              "path": "build.kselftest.cgroup",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce7e",
+              "path": "build.kselftest.clone3",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce7f",
+              "path": "build.kselftest.connector",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce80",
+              "path": "build.kselftest.core",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce81",
+              "path": "build.kselftest.cpufreq",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce82",
+              "path": "build.kselftest.cpu-hotplug",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce83",
+              "path": "build.kselftest.damon",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce84",
+              "path": "build.kselftest.dax",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce85",
+              "path": "build.kselftest.devices.error_logs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce86",
+              "path": "build.kselftest.devices.probe",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce87",
+              "path": "build.kselftest.dmabuf-heaps",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce88",
+              "path": "build.kselftest.drivers.dma-buf",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce89",
+              "path": "build.kselftest.drivers.ntsync",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce8a",
+              "path": "build.kselftest.drivers.s390x.uvdevice",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce8b",
+              "path": "build.kselftest.drivers.net",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce8c",
+              "path": "build.kselftest.drivers.net.bonding",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce8d",
+              "path": "build.kselftest.drivers.net.netconsole",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce8e",
+              "path": "build.kselftest.drivers.net.team",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce8f",
+              "path": "build.kselftest.drivers.net.virtio_net",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce91",
+              "path": "build.kselftest.drivers.platform.x86.intel.ifs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce92",
+              "path": "build.kselftest.dt",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce93",
+              "path": "build.kselftest.efivarfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce94",
+              "path": "build.kselftest.exec",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce95",
+              "path": "build.kselftest.fchmodat2",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce96",
+              "path": "build.kselftest.filesystems",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce97",
+              "path": "build.kselftest.filesystems.binderfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce98",
+              "path": "build.kselftest.filesystems.configfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce99",
+              "path": "build.kselftest.filesystems.epoll",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce9a",
+              "path": "build.kselftest.filesystems.eventfd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce9b",
+              "path": "build.kselftest.filesystems.failfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce9c",
+              "path": "build.kselftest.filesystems.fat",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce9d",
+              "path": "build.kselftest.filesystems.file_stressor",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce9e",
+              "path": "build.kselftest.filesystems.freeze",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ce9f",
+              "path": "build.kselftest.filesystems.openat2",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cea0",
+              "path": "build.kselftest.filesystems.open_tree_ns",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cea1",
+              "path": "build.kselftest.filesystems.overlayfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cea2",
+              "path": "build.kselftest.filesystems.statmount",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cea3",
+              "path": "build.kselftest.filesystems.mount-notify",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cea4",
+              "path": "build.kselftest.filesystems.mount_cycle",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cea5",
+              "path": "build.kselftest.filesystems.nsfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cea6",
+              "path": "build.kselftest.filesystems.fuse",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cea7",
+              "path": "build.kselftest.filesystems.move_mount",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cea8",
+              "path": "build.kselftest.filesystems.empty_mntns",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cea9",
+              "path": "build.kselftest.filesystems.fsmount_ns",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceaa",
+              "path": "build.kselftest.filesystems.fscontext_ns",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceab",
+              "path": "build.kselftest.filesystems.xattr",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceac",
+              "path": "build.kselftest.filesystems.mntns_unbindable",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cead",
+              "path": "build.kselftest.filesystems.umount_propagation",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceae",
+              "path": "build.kselftest.firmware",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceaf",
+              "path": "build.kselftest.fpu",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceb0",
+              "path": "build.kselftest.ftrace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceb1",
+              "path": "build.kselftest.futex",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceb2",
+              "path": "build.kselftest.gpio",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceb3",
+              "path": "build.kselftest.hid",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceb4",
+              "path": "build.kselftest.intel_pstate",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceb5",
+              "path": "build.kselftest.iommu",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceb6",
+              "path": "build.kselftest.ipc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceb7",
+              "path": "build.kselftest.ir",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceb8",
+              "path": "build.kselftest.kcmp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceb9",
+              "path": "build.kselftest.kexec",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceba",
+              "path": "build.kselftest.kselftest_harness",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cebb",
+              "path": "build.kselftest.kvm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cebc",
+              "path": "build.kselftest.landlock",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cebd",
+              "path": "build.kselftest.lib",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cebe",
+              "path": "build.kselftest.livepatch",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cebf",
+              "path": "build.kselftest.liveupdate",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cec0",
+              "path": "build.kselftest.lkdtm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cec1",
+              "path": "build.kselftest.lsm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cec2",
+              "path": "build.kselftest.membarrier",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cec3",
+              "path": "build.kselftest.memfd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cec4",
+              "path": "build.kselftest.memory-hotplug",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cec5",
+              "path": "build.kselftest.mincore",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cec6",
+              "path": "build.kselftest.mount",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cec7",
+              "path": "build.kselftest.mount_setattr",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cec8",
+              "path": "build.kselftest.move_mount_set_group",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cec9",
+              "path": "build.kselftest.mqueue",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceca",
+              "path": "build.kselftest.mseal_system_mappings",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cecb",
+              "path": "build.kselftest.namespaces",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cecc",
+              "path": "build.kselftest.nci",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cecd",
+              "path": "build.kselftest.net",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cece",
+              "path": "build.kselftest.net.af_unix",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cecf",
+              "path": "build.kselftest.net.can",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ced0",
+              "path": "build.kselftest.net.forwarding",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ced1",
+              "path": "build.kselftest.net.hsr",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ced2",
+              "path": "build.kselftest.net.mptcp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ced3",
+              "path": "build.kselftest.net.netfilter",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ced4",
+              "path": "build.kselftest.net.openvswitch",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ced5",
+              "path": "build.kselftest.net.ovpn",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ced6",
+              "path": "build.kselftest.net.packetdrill",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ced7",
+              "path": "build.kselftest.net.ppp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ced8",
+              "path": "build.kselftest.net.rds",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ced9",
+              "path": "build.kselftest.net.tcp_ao",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceda",
+              "path": "build.kselftest.nfsd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cedb",
+              "path": "build.kselftest.nolibc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cedc",
+              "path": "build.kselftest.pci_endpoint",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cedd",
+              "path": "build.kselftest.pcie_bwctrl",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cede",
+              "path": "build.kselftest.perf_events",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cedf",
+              "path": "build.kselftest.pidfd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cee0",
+              "path": "build.kselftest.pid_namespace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cee1",
+              "path": "build.kselftest.pipe",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cee2",
+              "path": "build.kselftest.power_supply",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cee3",
+              "path": "build.kselftest.powercap",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cee4",
+              "path": "build.kselftest.powerpc",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cee5",
+              "path": "build.kselftest.prctl",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cee6",
+              "path": "build.kselftest.proc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cee7",
+              "path": "build.kselftest.pstore",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cee8",
+              "path": "build.kselftest.ptrace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cee9",
+              "path": "build.kselftest.rdma",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceea",
+              "path": "build.kselftest.resctrl",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceeb",
+              "path": "build.kselftest.riscv",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceec",
+              "path": "build.kselftest.rlimits",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceed",
+              "path": "build.kselftest.rseq",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceee",
+              "path": "build.kselftest.rtc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceef",
+              "path": "build.kselftest.rust",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cef0",
+              "path": "build.kselftest.seccomp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cef1",
+              "path": "build.kselftest.sgx",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cef2",
+              "path": "build.kselftest.signal",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cef3",
+              "path": "build.kselftest.size",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cef4",
+              "path": "build.kselftest.sparc64",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cef5",
+              "path": "build.kselftest.splice",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cef6",
+              "path": "build.kselftest.static_keys",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cef7",
+              "path": "build.kselftest.sync",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cef8",
+              "path": "build.kselftest.syscall_user_dispatch",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cef9",
+              "path": "build.kselftest.sysctl",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cefa",
+              "path": "build.kselftest.tc-testing",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cefb",
+              "path": "build.kselftest.tdx",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cefc",
+              "path": "build.kselftest.thermal.intel.power_floor",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cefd",
+              "path": "build.kselftest.thermal.intel.workload_hint",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cefe",
+              "path": "build.kselftest.timens",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6ceff",
+              "path": "build.kselftest.timers",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cf00",
+              "path": "build.kselftest.tmpfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cf01",
+              "path": "build.kselftest.tpm2",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cf02",
+              "path": "build.kselftest.tty",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cf03",
+              "path": "build.kselftest.ublk",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cf04",
+              "path": "build.kselftest.uevent",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cf05",
+              "path": "build.kselftest.user_events",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cf06",
+              "path": "build.kselftest.vDSO",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cf07",
+              "path": "build.kselftest.mm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cf08",
+              "path": "build.kselftest.vfio",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cf09",
+              "path": "build.kselftest.x86",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cf0a",
+              "path": "build.kselftest.x86.bugs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1317ee1849c4b872a6cf0b",
+              "path": "build.kselftest.zram",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "tree": "next",
+          "branch": "master",
+          "revision": "next-20261204",
+          "commit": "29beb21c21ada7207692b2d69fc58dcd15dab6e9",
+          "repository": "https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git",
+          "origin": "maestro",
+          "build_id": "maestro:6b1301251849c4b872a51b26",
+          "build_status": "PASS",
+          "suite_job_id": "maestro:6b1306671849c4b872a5acab",
+          "architecture": "arm",
+          "compiler": "gcc-14",
+          "config": "multi_v7_defconfig+kselftest",
+          "build_time": "2026-12-04T18:06:29.015000Z",
+          "suite_count": 150,
+          "reported_counts": {
+            "pass": 137,
+            "skip": 10,
+            "fail": 3
+          },
+          "finding": "not_found_in_sample",
+          "false_pass_count": 0,
+          "false_pass_records": [],
+          "build_report_version": "1",
+          "native_report_failures": {
+            "exec": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "hid": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "timens": [
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          "memfd_files": [
+            "./memfd/config",
+            "./memfd/fuse_mnt",
+            "./memfd/fuse_test",
+            "./memfd/memfd_test",
+            "./memfd/run_fuse_test.sh",
+            "./memfd/run_hugetlbfs_test.sh"
+          ],
+          "memfd_build_statuses": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "evidence": {
+            "build_kselftest_stderr_log": "https://files.kernelci.org/kbuild-gcc-14-arm-kselftest-6b1301251849c4b872a51b26/build_kselftest_stderr.log.gz",
+            "build_kselftest_log": "https://files.kernelci.org/kbuild-gcc-14-arm-kselftest-6b1301251849c4b872a51b26/build_kselftest.log.gz",
+            "build_kselftest_report_tsv": "https://files.kernelci.org/kbuild-gcc-14-arm-kselftest-6b1301251849c4b872a51b26/build_kselftest_report.tsv",
+            "kselftest_report_version_txt": "https://files.kernelci.org/kbuild-gcc-14-arm-kselftest-6b1301251849c4b872a51b26/kselftest_report_version.txt",
+            "kselftest_targets_txt": "https://files.kernelci.org/kbuild-gcc-14-arm-kselftest-6b1301251849c4b872a51b26/kselftest_targets.txt",
+            "kselftest_metadata_json": "https://files.kernelci.org/kbuild-gcc-14-arm-kselftest-6b1301251849c4b872a51b26/kselftest_metadata.json"
+          },
+          "make_failure_excerpts": [
+            "make[1]: *** [Makefile:99: /tmp/kci/kernel_build/kselftest/exec/load_address.static.0x1000] Error 1",
+            "make[1]: *** [Makefile:99: /tmp/kci/kernel_build/kselftest/exec/load_address.static.0x1000000] Error 1",
+            "make[1]: *** [Makefile:99: /tmp/kci/kernel_build/kselftest/exec/load_address.static.0x200000] Error 1",
+            "make[2]: *** [Makefile:273: /tmp/kci/kernel_build/kselftest/hid/tools/build/host/bpftool/vmlinux.h] Error 195",
+            "make[2]: *** Deleting file '/tmp/kci/kernel_build/kselftest/hid/tools/build/host/bpftool/vmlinux.h'",
+            "make[1]: *** [Makefile:117: /tmp/kci/kernel_build/kselftest/hid/host-tools/sbin/bpftool] Error 2",
+            "make[1]: *** [../lib.mk:230: /tmp/kci/kernel_build/kselftest/timens/futex] Error 1",
+            "make[1]: *** [../lib.mk:230: /tmp/kci/kernel_build/kselftest/timens/timerfd] Error 1",
+            "make[1]: *** [../lib.mk:230: /tmp/kci/kernel_build/kselftest/timens/timer] Error 1",
+            "make[1]: *** [../lib.mk:230: /tmp/kci/kernel_build/kselftest/timens/exec] Error 1",
+            "make[1]: *** [../lib.mk:230: /tmp/kci/kernel_build/kselftest/timens/clock_nanosleep] Error 1",
+            "make[1]: *** [../lib.mk:230: /tmp/kci/kernel_build/kselftest/timens/timens] Error 1",
+            "make[1]: *** [../lib.mk:230: /tmp/kci/kernel_build/kselftest/timens/vfork_exec] Error 1",
+            "make[1]: *** [../lib.mk:230: /tmp/kci/kernel_build/kselftest/timens/procfs] Error 1",
+            "make[1]: *** [../lib.mk:230: /tmp/kci/kernel_build/kselftest/timens/gettime_perf] Error 1"
+          ],
+          "evidence_sha256": {
+            "build_kselftest.log": "56f84fb6c7d2676f8e71c3d84ce2583408cc29e7c99c1215477ece8adc51641d",
+            "build_kselftest_report.tsv": "f06f8127e825cc93a919d75d5cb46c3a9a6a335c5f929d04ffaa4188901803b9",
+            "build_kselftest_stderr.log": "3666f64ad6616490bd4c805e28afbb2e9fad07fb449b337b984f30f66ba9f03e",
+            "kselftest_metadata.json": "55360671a9d1e1e94adc65807208885e3e6c22a6b2750155c069e41d54074192",
+            "kselftest_report_version.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+            "kselftest_targets.txt": "ad9e1734a7f587a55409f0bb9be6c6f01365238f3522ff130a0186055d192a10"
+          },
+          "suite_records": [
+            {
+              "id": "maestro:6b1306671849c4b872a5acac",
+              "path": "build.kselftest.acct",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acad",
+              "path": "build.kselftest.alloc_tag",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acae",
+              "path": "build.kselftest.alsa",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acaf",
+              "path": "build.kselftest.amd-pstate",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acb0",
+              "path": "build.kselftest.arm64",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acb1",
+              "path": "build.kselftest.breakpoints",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acb2",
+              "path": "build.kselftest.cachestat",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acb3",
+              "path": "build.kselftest.capabilities",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acb4",
+              "path": "build.kselftest.cgroup",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acb5",
+              "path": "build.kselftest.clone3",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acb6",
+              "path": "build.kselftest.connector",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acb7",
+              "path": "build.kselftest.core",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acb8",
+              "path": "build.kselftest.cpufreq",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acb9",
+              "path": "build.kselftest.cpu-hotplug",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acba",
+              "path": "build.kselftest.damon",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acbb",
+              "path": "build.kselftest.dax",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acbc",
+              "path": "build.kselftest.devices.error_logs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acbd",
+              "path": "build.kselftest.devices.probe",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acbe",
+              "path": "build.kselftest.dmabuf-heaps",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acbf",
+              "path": "build.kselftest.drivers.dma-buf",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acc0",
+              "path": "build.kselftest.drivers.ntsync",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acc1",
+              "path": "build.kselftest.drivers.s390x.uvdevice",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acc2",
+              "path": "build.kselftest.drivers.net",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acc3",
+              "path": "build.kselftest.drivers.net.bonding",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acc4",
+              "path": "build.kselftest.drivers.net.netconsole",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acc5",
+              "path": "build.kselftest.drivers.net.team",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acc6",
+              "path": "build.kselftest.drivers.net.virtio_net",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acc7",
+              "path": "build.kselftest.drivers.platform.x86.intel.ifs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acc8",
+              "path": "build.kselftest.dt",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acc9",
+              "path": "build.kselftest.efivarfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acca",
+              "path": "build.kselftest.exec",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5accb",
+              "path": "build.kselftest.fchmodat2",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5accc",
+              "path": "build.kselftest.filesystems",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5accd",
+              "path": "build.kselftest.filesystems.binderfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acce",
+              "path": "build.kselftest.filesystems.configfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5accf",
+              "path": "build.kselftest.filesystems.epoll",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acd0",
+              "path": "build.kselftest.filesystems.eventfd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acd1",
+              "path": "build.kselftest.filesystems.failfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acd2",
+              "path": "build.kselftest.filesystems.fat",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acd3",
+              "path": "build.kselftest.filesystems.file_stressor",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acd4",
+              "path": "build.kselftest.filesystems.freeze",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acd5",
+              "path": "build.kselftest.filesystems.openat2",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acd6",
+              "path": "build.kselftest.filesystems.open_tree_ns",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acd7",
+              "path": "build.kselftest.filesystems.overlayfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acd8",
+              "path": "build.kselftest.filesystems.statmount",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acd9",
+              "path": "build.kselftest.filesystems.mount-notify",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acda",
+              "path": "build.kselftest.filesystems.mount_cycle",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acdb",
+              "path": "build.kselftest.filesystems.nsfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acdc",
+              "path": "build.kselftest.filesystems.fuse",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acdd",
+              "path": "build.kselftest.filesystems.move_mount",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acde",
+              "path": "build.kselftest.filesystems.empty_mntns",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acdf",
+              "path": "build.kselftest.filesystems.fsmount_ns",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5ace0",
+              "path": "build.kselftest.filesystems.fscontext_ns",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5ace1",
+              "path": "build.kselftest.filesystems.xattr",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5ace2",
+              "path": "build.kselftest.filesystems.mntns_unbindable",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5ace3",
+              "path": "build.kselftest.filesystems.umount_propagation",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5ace4",
+              "path": "build.kselftest.firmware",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5ace5",
+              "path": "build.kselftest.fpu",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5ace6",
+              "path": "build.kselftest.ftrace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5ace7",
+              "path": "build.kselftest.futex",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5ace8",
+              "path": "build.kselftest.gpio",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5ace9",
+              "path": "build.kselftest.hid",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acea",
+              "path": "build.kselftest.intel_pstate",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5aceb",
+              "path": "build.kselftest.iommu",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acec",
+              "path": "build.kselftest.ipc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5aced",
+              "path": "build.kselftest.ir",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acee",
+              "path": "build.kselftest.kcmp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acef",
+              "path": "build.kselftest.kexec",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acf0",
+              "path": "build.kselftest.kselftest_harness",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acf1",
+              "path": "build.kselftest.kvm",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acf2",
+              "path": "build.kselftest.landlock",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acf3",
+              "path": "build.kselftest.lib",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acf4",
+              "path": "build.kselftest.livepatch",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acf5",
+              "path": "build.kselftest.liveupdate",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acf6",
+              "path": "build.kselftest.lkdtm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acf7",
+              "path": "build.kselftest.lsm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acf8",
+              "path": "build.kselftest.membarrier",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acf9",
+              "path": "build.kselftest.memfd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acfa",
+              "path": "build.kselftest.memory-hotplug",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acfb",
+              "path": "build.kselftest.mincore",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acfc",
+              "path": "build.kselftest.mount",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acfd",
+              "path": "build.kselftest.mount_setattr",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acfe",
+              "path": "build.kselftest.move_mount_set_group",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5acff",
+              "path": "build.kselftest.mqueue",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5ad00",
+              "path": "build.kselftest.mseal_system_mappings",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306671849c4b872a5ad01",
+              "path": "build.kselftest.namespaces",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad02",
+              "path": "build.kselftest.nci",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad03",
+              "path": "build.kselftest.net",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad04",
+              "path": "build.kselftest.net.af_unix",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad05",
+              "path": "build.kselftest.net.can",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad06",
+              "path": "build.kselftest.net.forwarding",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad07",
+              "path": "build.kselftest.net.hsr",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad08",
+              "path": "build.kselftest.net.mptcp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad09",
+              "path": "build.kselftest.net.netfilter",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad0a",
+              "path": "build.kselftest.net.openvswitch",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad0b",
+              "path": "build.kselftest.net.ovpn",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad0c",
+              "path": "build.kselftest.net.packetdrill",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad0d",
+              "path": "build.kselftest.net.ppp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad0e",
+              "path": "build.kselftest.net.rds",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad0f",
+              "path": "build.kselftest.net.tcp_ao",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad10",
+              "path": "build.kselftest.nfsd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad11",
+              "path": "build.kselftest.nolibc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad12",
+              "path": "build.kselftest.pci_endpoint",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad13",
+              "path": "build.kselftest.pcie_bwctrl",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad14",
+              "path": "build.kselftest.perf_events",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad15",
+              "path": "build.kselftest.pidfd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad16",
+              "path": "build.kselftest.pid_namespace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad17",
+              "path": "build.kselftest.pipe",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad18",
+              "path": "build.kselftest.power_supply",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad19",
+              "path": "build.kselftest.powercap",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad1a",
+              "path": "build.kselftest.powerpc",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad1b",
+              "path": "build.kselftest.prctl",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad1c",
+              "path": "build.kselftest.proc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad1d",
+              "path": "build.kselftest.pstore",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad1e",
+              "path": "build.kselftest.ptrace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad1f",
+              "path": "build.kselftest.rdma",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad20",
+              "path": "build.kselftest.resctrl",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad21",
+              "path": "build.kselftest.riscv",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad22",
+              "path": "build.kselftest.rlimits",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad23",
+              "path": "build.kselftest.rseq",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad24",
+              "path": "build.kselftest.rtc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad25",
+              "path": "build.kselftest.rust",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad26",
+              "path": "build.kselftest.seccomp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad27",
+              "path": "build.kselftest.sgx",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad28",
+              "path": "build.kselftest.signal",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad29",
+              "path": "build.kselftest.size",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad2a",
+              "path": "build.kselftest.sparc64",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad2b",
+              "path": "build.kselftest.splice",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad2c",
+              "path": "build.kselftest.static_keys",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad2d",
+              "path": "build.kselftest.sync",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad2e",
+              "path": "build.kselftest.syscall_user_dispatch",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad2f",
+              "path": "build.kselftest.sysctl",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad30",
+              "path": "build.kselftest.tc-testing",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad31",
+              "path": "build.kselftest.tdx",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad32",
+              "path": "build.kselftest.thermal.intel.power_floor",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad33",
+              "path": "build.kselftest.thermal.intel.workload_hint",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad34",
+              "path": "build.kselftest.timens",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad35",
+              "path": "build.kselftest.timers",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad36",
+              "path": "build.kselftest.tmpfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad37",
+              "path": "build.kselftest.tpm2",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad38",
+              "path": "build.kselftest.tty",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad39",
+              "path": "build.kselftest.ublk",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad3a",
+              "path": "build.kselftest.uevent",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad3b",
+              "path": "build.kselftest.user_events",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad3c",
+              "path": "build.kselftest.vDSO",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad3d",
+              "path": "build.kselftest.mm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad3e",
+              "path": "build.kselftest.vfio",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad3f",
+              "path": "build.kselftest.x86",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad40",
+              "path": "build.kselftest.x86.bugs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1306681849c4b872a5ad41",
+              "path": "build.kselftest.zram",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "tree": "next",
+          "branch": "master",
+          "revision": "next-20261204",
+          "commit": "29beb21c21ada7207692b2d69fc58dcd15dab6e9",
+          "repository": "https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git",
+          "origin": "maestro",
+          "build_id": "maestro:6b1300f91849c4b872a51ae9",
+          "build_status": "PASS",
+          "suite_job_id": "maestro:6b1333761849c4b872a8a101",
+          "architecture": "x86_64",
+          "compiler": "clang-21",
+          "config": "x86_64_defconfig+kselftest+x86-board",
+          "build_time": "2026-12-04T18:05:45.367000Z",
+          "suite_count": 150,
+          "reported_counts": {
+            "pass": 143,
+            "skip": 4,
+            "fail": 3
+          },
+          "finding": "not_found_in_sample",
+          "false_pass_count": 0,
+          "false_pass_records": [],
+          "build_report_version": "1",
+          "native_report_failures": {
+            "livepatch": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "powercap": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "mm": [
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          "memfd_files": [
+            "./memfd/config",
+            "./memfd/fuse_mnt",
+            "./memfd/fuse_test",
+            "./memfd/memfd_test",
+            "./memfd/run_fuse_test.sh",
+            "./memfd/run_hugetlbfs_test.sh"
+          ],
+          "memfd_build_statuses": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "evidence": {
+            "build_kselftest_stderr_log": "https://files.kernelci.org/kbuild-clang-21-x86-kselftest-6b1300f91849c4b872a51ae9/build_kselftest_stderr.log.gz",
+            "build_kselftest_log": "https://files.kernelci.org/kbuild-clang-21-x86-kselftest-6b1300f91849c4b872a51ae9/build_kselftest.log.gz",
+            "build_kselftest_report_tsv": "https://files.kernelci.org/kbuild-clang-21-x86-kselftest-6b1300f91849c4b872a51ae9/build_kselftest_report.tsv",
+            "kselftest_report_version_txt": "https://files.kernelci.org/kbuild-clang-21-x86-kselftest-6b1300f91849c4b872a51ae9/kselftest_report_version.txt",
+            "kselftest_targets_txt": "https://files.kernelci.org/kbuild-clang-21-x86-kselftest-6b1300f91849c4b872a51ae9/kselftest_targets.txt",
+            "kselftest_metadata_json": "https://files.kernelci.org/kbuild-clang-21-x86-kselftest-6b1300f91849c4b872a51ae9/kselftest_metadata.json"
+          },
+          "make_failure_excerpts": [
+            "make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_callbacks_mod.ko] Error 1",
+            "make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_cmdline_kp.ko] Error 1",
+            "make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_mod_patch.ko] Error 1",
+            "make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_state3.ko] Error 1",
+            "make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_callbacks_busy.ko] Error 1",
+            "make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_meminfo_lp.ko] Error 1",
+            "make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_state.ko] Error 1",
+            "make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_syscall_getpid.ko] Error 1",
+            "make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_meminfo_lp2.ko] Error 1",
+            "make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_callbacks_demo.ko] Error 1",
+            "make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_cmdline_lp.ko] Error 1",
+            "make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_mod_target.ko] Error 1",
+            "make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_state2.ko] Error 1",
+            "make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_callbacks_demo2.ko] Error 1",
+            "make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: test_klp_shadow_vars.ko] Error 1",
+            "make[5]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:33: chunk-1] Error 2",
+            "make[4]: *** [/tmp/kci/linux/Makefile:2162: modules] Error 2",
+            "make[3]: *** [/tmp/kci/linux/Makefile:248: __sub-make] Error 2",
+            "make[2]: *** [Makefile:38: modules] Error 2",
+            "make[1]: *** [../lib.mk:147: gen_mods_dir] Error 2",
+            "make[5]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: powercap_hierarchy.ko] Error 1",
+            "make[4]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:33: chunk-1] Error 2",
+            "make[3]: *** [/tmp/kci/linux/Makefile:2162: modules] Error 2",
+            "make[2]: *** [/tmp/kci/linux/Makefile:248: __sub-make] Error 2",
+            "make[1]: *** [Makefile:35: modules] Error 2",
+            "make[6]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:121: page_frag_test.ko] Error 1",
+            "make[5]: *** [/tmp/kci/linux/scripts/Makefile.modfinal:33: chunk-1] Error 2",
+            "make[4]: *** [/tmp/kci/linux/Makefile:2162: modules] Error 2",
+            "make[3]: *** [/tmp/kci/linux/Makefile:248: __sub-make] Error 2",
+            "make[2]: *** [Makefile:15: all] Error 2",
+            "make[1]: *** [../lib.mk:147: gen_mods_dir] Error 2"
+          ],
+          "evidence_sha256": {
+            "build_kselftest.log": "51e96a3b8be8b64241d348833aaed6d9d23e22442fa1f610af285f67cb8e351a",
+            "build_kselftest_report.tsv": "729188930cc4ec0d635854057dc68ef1516488bced65c5438243d4d98ac1d12c",
+            "build_kselftest_stderr.log": "3eee46d10f6c89c6c531189612b473dfdfd0def7d68f9192fed5b4cfd70cdd91",
+            "kselftest_metadata.json": "f19e97be4fbf25025eb7fb8794ab1191488674a6930544cfd8e0133fa98ec085",
+            "kselftest_report_version.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+            "kselftest_targets.txt": "ad9e1734a7f587a55409f0bb9be6c6f01365238f3522ff130a0186055d192a10"
+          },
+          "suite_records": [
+            {
+              "id": "maestro:6b1333761849c4b872a8a102",
+              "path": "build.kselftest.acct",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a103",
+              "path": "build.kselftest.alloc_tag",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a104",
+              "path": "build.kselftest.alsa",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a105",
+              "path": "build.kselftest.amd-pstate",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a106",
+              "path": "build.kselftest.arm64",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a107",
+              "path": "build.kselftest.breakpoints",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a108",
+              "path": "build.kselftest.cachestat",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a109",
+              "path": "build.kselftest.capabilities",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a10a",
+              "path": "build.kselftest.cgroup",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a10b",
+              "path": "build.kselftest.clone3",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a10c",
+              "path": "build.kselftest.connector",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a10d",
+              "path": "build.kselftest.core",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a10e",
+              "path": "build.kselftest.cpufreq",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a10f",
+              "path": "build.kselftest.cpu-hotplug",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a110",
+              "path": "build.kselftest.damon",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a111",
+              "path": "build.kselftest.dax",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a112",
+              "path": "build.kselftest.devices.error_logs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a113",
+              "path": "build.kselftest.devices.probe",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a114",
+              "path": "build.kselftest.dmabuf-heaps",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a115",
+              "path": "build.kselftest.drivers.dma-buf",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a116",
+              "path": "build.kselftest.drivers.ntsync",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a117",
+              "path": "build.kselftest.drivers.s390x.uvdevice",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a118",
+              "path": "build.kselftest.drivers.net",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a119",
+              "path": "build.kselftest.drivers.net.bonding",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a11a",
+              "path": "build.kselftest.drivers.net.netconsole",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a11b",
+              "path": "build.kselftest.drivers.net.team",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a11c",
+              "path": "build.kselftest.drivers.net.virtio_net",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a11d",
+              "path": "build.kselftest.drivers.platform.x86.intel.ifs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a11e",
+              "path": "build.kselftest.dt",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a11f",
+              "path": "build.kselftest.efivarfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a120",
+              "path": "build.kselftest.exec",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a121",
+              "path": "build.kselftest.fchmodat2",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a122",
+              "path": "build.kselftest.filesystems",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a123",
+              "path": "build.kselftest.filesystems.binderfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a124",
+              "path": "build.kselftest.filesystems.configfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a125",
+              "path": "build.kselftest.filesystems.epoll",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a126",
+              "path": "build.kselftest.filesystems.eventfd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a127",
+              "path": "build.kselftest.filesystems.failfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a128",
+              "path": "build.kselftest.filesystems.fat",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a129",
+              "path": "build.kselftest.filesystems.file_stressor",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a12a",
+              "path": "build.kselftest.filesystems.freeze",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a12b",
+              "path": "build.kselftest.filesystems.openat2",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a12c",
+              "path": "build.kselftest.filesystems.open_tree_ns",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a12d",
+              "path": "build.kselftest.filesystems.overlayfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a12e",
+              "path": "build.kselftest.filesystems.statmount",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a12f",
+              "path": "build.kselftest.filesystems.mount-notify",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a130",
+              "path": "build.kselftest.filesystems.mount_cycle",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a131",
+              "path": "build.kselftest.filesystems.nsfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a132",
+              "path": "build.kselftest.filesystems.fuse",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a133",
+              "path": "build.kselftest.filesystems.move_mount",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a134",
+              "path": "build.kselftest.filesystems.empty_mntns",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a135",
+              "path": "build.kselftest.filesystems.fsmount_ns",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a136",
+              "path": "build.kselftest.filesystems.fscontext_ns",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a137",
+              "path": "build.kselftest.filesystems.xattr",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a138",
+              "path": "build.kselftest.filesystems.mntns_unbindable",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a139",
+              "path": "build.kselftest.filesystems.umount_propagation",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a13a",
+              "path": "build.kselftest.firmware",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a13b",
+              "path": "build.kselftest.fpu",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a13c",
+              "path": "build.kselftest.ftrace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a13d",
+              "path": "build.kselftest.futex",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a13e",
+              "path": "build.kselftest.gpio",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a13f",
+              "path": "build.kselftest.hid",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a140",
+              "path": "build.kselftest.intel_pstate",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a141",
+              "path": "build.kselftest.iommu",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a142",
+              "path": "build.kselftest.ipc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a143",
+              "path": "build.kselftest.ir",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a144",
+              "path": "build.kselftest.kcmp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a145",
+              "path": "build.kselftest.kexec",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a146",
+              "path": "build.kselftest.kselftest_harness",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a147",
+              "path": "build.kselftest.kvm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a148",
+              "path": "build.kselftest.landlock",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a149",
+              "path": "build.kselftest.lib",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a14a",
+              "path": "build.kselftest.livepatch",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a14b",
+              "path": "build.kselftest.liveupdate",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a14c",
+              "path": "build.kselftest.lkdtm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a14d",
+              "path": "build.kselftest.lsm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a14e",
+              "path": "build.kselftest.membarrier",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a14f",
+              "path": "build.kselftest.memfd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a150",
+              "path": "build.kselftest.memory-hotplug",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a151",
+              "path": "build.kselftest.mincore",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a152",
+              "path": "build.kselftest.mount",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a153",
+              "path": "build.kselftest.mount_setattr",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a154",
+              "path": "build.kselftest.move_mount_set_group",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a155",
+              "path": "build.kselftest.mqueue",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a156",
+              "path": "build.kselftest.mseal_system_mappings",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a157",
+              "path": "build.kselftest.namespaces",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a158",
+              "path": "build.kselftest.nci",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a159",
+              "path": "build.kselftest.net",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a15a",
+              "path": "build.kselftest.net.af_unix",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a15b",
+              "path": "build.kselftest.net.can",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a15c",
+              "path": "build.kselftest.net.forwarding",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a15d",
+              "path": "build.kselftest.net.hsr",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a15e",
+              "path": "build.kselftest.net.mptcp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a15f",
+              "path": "build.kselftest.net.netfilter",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a160",
+              "path": "build.kselftest.net.openvswitch",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a161",
+              "path": "build.kselftest.net.ovpn",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a162",
+              "path": "build.kselftest.net.packetdrill",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a163",
+              "path": "build.kselftest.net.ppp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a164",
+              "path": "build.kselftest.net.rds",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a165",
+              "path": "build.kselftest.net.tcp_ao",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a166",
+              "path": "build.kselftest.nfsd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a167",
+              "path": "build.kselftest.nolibc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a168",
+              "path": "build.kselftest.pci_endpoint",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a169",
+              "path": "build.kselftest.pcie_bwctrl",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a16a",
+              "path": "build.kselftest.perf_events",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a16b",
+              "path": "build.kselftest.pidfd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a16c",
+              "path": "build.kselftest.pid_namespace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a16d",
+              "path": "build.kselftest.pipe",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a16e",
+              "path": "build.kselftest.power_supply",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a16f",
+              "path": "build.kselftest.powercap",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a170",
+              "path": "build.kselftest.powerpc",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a171",
+              "path": "build.kselftest.prctl",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a172",
+              "path": "build.kselftest.proc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a173",
+              "path": "build.kselftest.pstore",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a174",
+              "path": "build.kselftest.ptrace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a175",
+              "path": "build.kselftest.rdma",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a176",
+              "path": "build.kselftest.resctrl",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a177",
+              "path": "build.kselftest.riscv",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a178",
+              "path": "build.kselftest.rlimits",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a179",
+              "path": "build.kselftest.rseq",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a17a",
+              "path": "build.kselftest.rtc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a17b",
+              "path": "build.kselftest.rust",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a17c",
+              "path": "build.kselftest.seccomp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a17d",
+              "path": "build.kselftest.sgx",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a17e",
+              "path": "build.kselftest.signal",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a17f",
+              "path": "build.kselftest.size",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a180",
+              "path": "build.kselftest.sparc64",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a181",
+              "path": "build.kselftest.splice",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a182",
+              "path": "build.kselftest.static_keys",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a183",
+              "path": "build.kselftest.sync",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a184",
+              "path": "build.kselftest.syscall_user_dispatch",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a185",
+              "path": "build.kselftest.sysctl",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a186",
+              "path": "build.kselftest.tc-testing",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a187",
+              "path": "build.kselftest.tdx",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a188",
+              "path": "build.kselftest.thermal.intel.power_floor",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a189",
+              "path": "build.kselftest.thermal.intel.workload_hint",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a18a",
+              "path": "build.kselftest.timens",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a18b",
+              "path": "build.kselftest.timers",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a18c",
+              "path": "build.kselftest.tmpfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a18d",
+              "path": "build.kselftest.tpm2",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a18e",
+              "path": "build.kselftest.tty",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a18f",
+              "path": "build.kselftest.ublk",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a190",
+              "path": "build.kselftest.uevent",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a191",
+              "path": "build.kselftest.user_events",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a192",
+              "path": "build.kselftest.vDSO",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a193",
+              "path": "build.kselftest.mm",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a194",
+              "path": "build.kselftest.vfio",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a195",
+              "path": "build.kselftest.x86",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a196",
+              "path": "build.kselftest.x86.bugs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b1333761849c4b872a8a197",
+              "path": "build.kselftest.zram",
+              "result": "pass"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Mainline",
+      "revision": "d14d00a5fea1",
+      "finding": "Not found in sample",
+      "detail": "148 suite records agree with native build reports and installed files",
+      "samples": [
+        {
+          "tree": "mainline",
+          "branch": "master",
+          "revision": "v7.4-rc5-656-gd14d00a5fea1e",
+          "commit": "d14d00a5fea1ee2540be6a2238314b7ba1e41f86",
+          "repository": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git",
+          "origin": "maestro",
+          "build_id": "maestro:6b14cfcb1849c4b872b3a60c",
+          "build_status": "PASS",
+          "suite_job_id": "maestro:6b14e50a1849c4b872b45bc7",
+          "architecture": "arm64",
+          "compiler": "gcc-14",
+          "config": "defconfig+lab-setup+kselftest",
+          "build_time": "2026-12-06T03:00:27.148000Z",
+          "suite_count": 148,
+          "reported_counts": {
+            "pass": 138,
+            "fail": 3,
+            "skip": 7
+          },
+          "finding": "not_found_in_sample",
+          "false_pass_count": 0,
+          "false_pass_records": [],
+          "build_report_version": "1",
+          "native_report_failures": {
+            "kexec": [
+              2,
+              2,
+              2
+            ],
+            "prctl": [
+              2,
+              2,
+              2
+            ],
+            "vfio": [
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          "memfd_files": [
+            "./memfd/config",
+            "./memfd/fuse_mnt",
+            "./memfd/fuse_test",
+            "./memfd/memfd_test",
+            "./memfd/run_fuse_test.sh",
+            "./memfd/run_hugetlbfs_test.sh"
+          ],
+          "memfd_build_statuses": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "evidence": {
+            "build_kselftest_stderr_log": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b14cfcb1849c4b872b3a60c/build_kselftest_stderr.log.gz",
+            "build_kselftest_log": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b14cfcb1849c4b872b3a60c/build_kselftest.log.gz",
+            "build_kselftest_report_tsv": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b14cfcb1849c4b872b3a60c/build_kselftest_report.tsv",
+            "kselftest_targets_txt": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b14cfcb1849c4b872b3a60c/kselftest_targets.txt",
+            "kselftest_report_version_txt": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b14cfcb1849c4b872b3a60c/kselftest_report_version.txt",
+            "kselftest_metadata_json": "https://files.kernelci.org/kbuild-gcc-14-arm64-6b14cfcb1849c4b872b3a60c/kselftest_metadata.json"
+          },
+          "make_failure_excerpts": [
+            "make[1]: *** No targets.  Stop.",
+            "make[1]: *** No targets.  Stop.",
+            "make[1]: *** [Makefile:33: /tmp/kci/kernel_build/kselftest/vfio/vfio_dma_mapping_mmio_test] Error 1",
+            "make[1]: *** [Makefile:33: /tmp/kci/kernel_build/kselftest/vfio/vfio_dma_mapping_test] Error 1",
+            "make[1]: *** [Makefile:33: /tmp/kci/kernel_build/kselftest/vfio/vfio_pci_sriov_uapi_test] Error 1",
+            "make[1]: *** [Makefile:33: /tmp/kci/kernel_build/kselftest/vfio/vfio_pci_device_init_perf_test] Error 1",
+            "make[1]: *** [Makefile:33: /tmp/kci/kernel_build/kselftest/vfio/vfio_iommufd_setup_test] Error 1",
+            "make[1]: *** [Makefile:33: /tmp/kci/kernel_build/kselftest/vfio/vfio_pci_device_test] Error 1",
+            "make[1]: *** [Makefile:33: /tmp/kci/kernel_build/kselftest/vfio/vfio_pci_driver_test] Error 1",
+            "make[1]: *** No targets.  Stop.",
+            "make[1]: *** No targets.  Stop.",
+            "make[1]: *** No rule to make target 'install'.",
+            "make[1]: *** No rule to make target 'install'."
+          ],
+          "evidence_sha256": {
+            "build_kselftest.log": "ee882259972af7fb3f4d437037c73f83bca69d415ccad410f9718452fcf2e958",
+            "build_kselftest_report.tsv": "87b0ef438e83991016f671a4f15143abcad1d87711c0e6370b7fad3940819e34",
+            "build_kselftest_stderr.log": "336fd3dc48d703bd81cded4e0b47039061f04576654956e6f129021a430e9ebc",
+            "kselftest_metadata.json": "2f5c4a0a6d26e15be5781d212ad6af346faaf226c6154520103c08104c457f32",
+            "kselftest_report_version.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+            "kselftest_targets.txt": "b7962d10700ee62f363cd157483dbd1a6181f30d725f6078f766ab1cf82c1add"
+          },
+          "suite_records": [
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bc8",
+              "path": "build.kselftest.acct",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bc9",
+              "path": "build.kselftest.alloc_tag",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bca",
+              "path": "build.kselftest.alsa",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bcb",
+              "path": "build.kselftest.amd-pstate",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bcc",
+              "path": "build.kselftest.arm64",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bcd",
+              "path": "build.kselftest.breakpoints",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bce",
+              "path": "build.kselftest.cachestat",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bcf",
+              "path": "build.kselftest.capabilities",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bd0",
+              "path": "build.kselftest.cgroup",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bd1",
+              "path": "build.kselftest.clone3",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bd2",
+              "path": "build.kselftest.connector",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bd3",
+              "path": "build.kselftest.core",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bd4",
+              "path": "build.kselftest.cpufreq",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bd5",
+              "path": "build.kselftest.cpu-hotplug",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bd6",
+              "path": "build.kselftest.damon",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bd7",
+              "path": "build.kselftest.dax",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bd8",
+              "path": "build.kselftest.devices.error_logs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bd9",
+              "path": "build.kselftest.devices.probe",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bda",
+              "path": "build.kselftest.dmabuf-heaps",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bdb",
+              "path": "build.kselftest.drivers.dma-buf",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bdc",
+              "path": "build.kselftest.drivers.ntsync",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bdd",
+              "path": "build.kselftest.drivers.s390x.uvdevice",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bde",
+              "path": "build.kselftest.drivers.net",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bdf",
+              "path": "build.kselftest.drivers.net.bonding",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45be0",
+              "path": "build.kselftest.drivers.net.netconsole",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45be1",
+              "path": "build.kselftest.drivers.net.team",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45be2",
+              "path": "build.kselftest.drivers.net.virtio_net",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45be3",
+              "path": "build.kselftest.drivers.platform.x86.intel.ifs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45be4",
+              "path": "build.kselftest.dt",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45be5",
+              "path": "build.kselftest.efivarfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45be6",
+              "path": "build.kselftest.exec",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45be7",
+              "path": "build.kselftest.fchmodat2",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45be8",
+              "path": "build.kselftest.filesystems",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45be9",
+              "path": "build.kselftest.filesystems.binderfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bea",
+              "path": "build.kselftest.filesystems.configfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45beb",
+              "path": "build.kselftest.filesystems.epoll",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bec",
+              "path": "build.kselftest.filesystems.eventfd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bed",
+              "path": "build.kselftest.filesystems.failfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bee",
+              "path": "build.kselftest.filesystems.fat",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bef",
+              "path": "build.kselftest.filesystems.file_stressor",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bf0",
+              "path": "build.kselftest.filesystems.freeze",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bf1",
+              "path": "build.kselftest.filesystems.openat2",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bf2",
+              "path": "build.kselftest.filesystems.open_tree_ns",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bf3",
+              "path": "build.kselftest.filesystems.overlayfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bf4",
+              "path": "build.kselftest.filesystems.statmount",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bf5",
+              "path": "build.kselftest.filesystems.mount-notify",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bf6",
+              "path": "build.kselftest.filesystems.mount_cycle",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bf7",
+              "path": "build.kselftest.filesystems.nsfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bf8",
+              "path": "build.kselftest.filesystems.fuse",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bf9",
+              "path": "build.kselftest.filesystems.move_mount",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bfa",
+              "path": "build.kselftest.filesystems.empty_mntns",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bfb",
+              "path": "build.kselftest.filesystems.fsmount_ns",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bfc",
+              "path": "build.kselftest.filesystems.fscontext_ns",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bfd",
+              "path": "build.kselftest.filesystems.xattr",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bfe",
+              "path": "build.kselftest.filesystems.mntns_unbindable",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45bff",
+              "path": "build.kselftest.filesystems.umount_propagation",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c00",
+              "path": "build.kselftest.firmware",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c01",
+              "path": "build.kselftest.fpu",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c02",
+              "path": "build.kselftest.ftrace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c03",
+              "path": "build.kselftest.futex",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c04",
+              "path": "build.kselftest.gpio",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c05",
+              "path": "build.kselftest.hid",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c06",
+              "path": "build.kselftest.intel_pstate",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c07",
+              "path": "build.kselftest.iommu",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c08",
+              "path": "build.kselftest.ipc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c09",
+              "path": "build.kselftest.ir",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c0a",
+              "path": "build.kselftest.kcmp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c0b",
+              "path": "build.kselftest.kexec",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c0c",
+              "path": "build.kselftest.kselftest_harness",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c0d",
+              "path": "build.kselftest.kvm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c0e",
+              "path": "build.kselftest.landlock",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c0f",
+              "path": "build.kselftest.lib",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c10",
+              "path": "build.kselftest.livepatch",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c11",
+              "path": "build.kselftest.liveupdate",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c12",
+              "path": "build.kselftest.lkdtm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c13",
+              "path": "build.kselftest.lsm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c14",
+              "path": "build.kselftest.membarrier",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c15",
+              "path": "build.kselftest.memfd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c16",
+              "path": "build.kselftest.memory-hotplug",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c17",
+              "path": "build.kselftest.mincore",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c18",
+              "path": "build.kselftest.mount",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c19",
+              "path": "build.kselftest.mount_setattr",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c1a",
+              "path": "build.kselftest.move_mount_set_group",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c1b",
+              "path": "build.kselftest.mqueue",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c1c",
+              "path": "build.kselftest.mseal_system_mappings",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c1d",
+              "path": "build.kselftest.nci",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c1e",
+              "path": "build.kselftest.net",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c1f",
+              "path": "build.kselftest.net.af_unix",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c20",
+              "path": "build.kselftest.net.can",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c21",
+              "path": "build.kselftest.net.forwarding",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c22",
+              "path": "build.kselftest.net.hsr",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c23",
+              "path": "build.kselftest.net.mptcp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c24",
+              "path": "build.kselftest.net.netfilter",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c25",
+              "path": "build.kselftest.net.openvswitch",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c26",
+              "path": "build.kselftest.net.ovpn",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c27",
+              "path": "build.kselftest.net.packetdrill",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c28",
+              "path": "build.kselftest.net.ppp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c29",
+              "path": "build.kselftest.net.rds",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c2a",
+              "path": "build.kselftest.net.tcp_ao",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c2b",
+              "path": "build.kselftest.nfsd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c2c",
+              "path": "build.kselftest.nolibc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c2d",
+              "path": "build.kselftest.pci_endpoint",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c2e",
+              "path": "build.kselftest.pcie_bwctrl",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c2f",
+              "path": "build.kselftest.perf_events",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c30",
+              "path": "build.kselftest.pidfd",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c31",
+              "path": "build.kselftest.pid_namespace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c32",
+              "path": "build.kselftest.pipe",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c33",
+              "path": "build.kselftest.power_supply",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c34",
+              "path": "build.kselftest.powerpc",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c35",
+              "path": "build.kselftest.prctl",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c36",
+              "path": "build.kselftest.proc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c37",
+              "path": "build.kselftest.pstore",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c38",
+              "path": "build.kselftest.ptrace",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c39",
+              "path": "build.kselftest.rdma",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c3a",
+              "path": "build.kselftest.resctrl",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c3b",
+              "path": "build.kselftest.riscv",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c3c",
+              "path": "build.kselftest.rlimits",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c3d",
+              "path": "build.kselftest.rseq",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c3e",
+              "path": "build.kselftest.rtc",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c3f",
+              "path": "build.kselftest.rust",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c40",
+              "path": "build.kselftest.seccomp",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c41",
+              "path": "build.kselftest.sgx",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c42",
+              "path": "build.kselftest.signal",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c43",
+              "path": "build.kselftest.size",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c44",
+              "path": "build.kselftest.sparc64",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c45",
+              "path": "build.kselftest.splice",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c46",
+              "path": "build.kselftest.static_keys",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c47",
+              "path": "build.kselftest.sync",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c48",
+              "path": "build.kselftest.syscall_user_dispatch",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c49",
+              "path": "build.kselftest.sysctl",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c4a",
+              "path": "build.kselftest.tc-testing",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c4b",
+              "path": "build.kselftest.tdx",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c4c",
+              "path": "build.kselftest.thermal.intel.power_floor",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c4d",
+              "path": "build.kselftest.thermal.intel.workload_hint",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c4e",
+              "path": "build.kselftest.timens",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c4f",
+              "path": "build.kselftest.timers",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c50",
+              "path": "build.kselftest.tmpfs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c51",
+              "path": "build.kselftest.tpm2",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c52",
+              "path": "build.kselftest.tty",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c53",
+              "path": "build.kselftest.ublk",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c54",
+              "path": "build.kselftest.uevent",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c55",
+              "path": "build.kselftest.user_events",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c56",
+              "path": "build.kselftest.vDSO",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c57",
+              "path": "build.kselftest.mm",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c58",
+              "path": "build.kselftest.vfio",
+              "result": "fail"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c59",
+              "path": "build.kselftest.x86",
+              "result": "skip"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c5a",
+              "path": "build.kselftest.x86.bugs",
+              "result": "pass"
+            },
+            {
+              "id": "maestro:6b14e50a1849c4b872b45c5b",
+              "path": "build.kselftest.zram",
+              "result": "pass"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Android common",
+      "revision": "android13-5.10",
+      "finding": "Not assessed",
+      "detail": "No selftest build records exposed by the sampled build",
+      "samples": [
+        {
+          "tree": "android",
+          "branch": "android13-5.10",
+          "revision": "android13-5.10.272_r00-19-g1e78a68a8f974",
+          "commit": "1e78a68a8f974ec6f1723e225894feac15741a07",
+          "repository": "https://android.googlesource.com/kernel/common",
+          "origin": "maestro",
+          "build_id": "maestro:6b0e15a6286e1965eceb7e48",
+          "architecture": "arm64",
+          "compiler": "gcc-14",
+          "config": "defconfig+lab-setup+kselftest",
+          "build_time": "2026-12-01T00:32:38.596000Z",
+          "suite_count": 0,
+          "finding": "not_assessed",
+          "false_pass_count": null,
+          "note": "This sampled build exposes no selftest build child or per-suite build records. Its kernel-build PASS cannot answer whether selftest builds are falsely labelled PASS."
+        }
+      ]
+    }
+  ]
+}

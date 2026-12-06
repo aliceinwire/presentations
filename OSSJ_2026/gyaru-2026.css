@@ -131,6 +131,21 @@ section.tree-comparison td:nth-child(2) { width: 34%; }
 section.tree-comparison code { font-size: 16px; }
 section.tree-comparison .sample-scope { font-size: 20px; margin-top: 10px; color: #674052; }
 
+/* Build failures and the evidence retained by kselftest reporting. */
+section.suite-comparison table { margin-top: 8px; }
+section.suite-comparison td:first-child { width: 36%; }
+section.suite-comparison td:nth-child(2) { width: 40%; }
+section.suite-comparison td { padding-top: 20px; padding-bottom: 20px; }
+section.suite-comparison .comparison-scope { font-size: 20px; color: #674052; }
+section.vfio-evidence .evidence-columns { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; margin: 8px 0 18px; }
+section.vfio-evidence h3 { font-size: 28px; margin: 8px 0 20px; }
+section.vfio-evidence pre { font-size: 25px; line-height: 1.65; }
+section.vfio-evidence .evidence-columns p { margin: 12px 0 20px; }
+section.reporting-code pre { font-size: 23px; margin-bottom: 8px; }
+section.reporting-code .small-note { margin: 4px 0 16px; }
+section.reporting-code .hljs-deletion { color: #ffb1c5; background: transparent; }
+section.reporting-code .hljs-addition { color: #b8f0d8; background: transparent; }
+
 /* Readable excerpt of the published release-review report. */
 section.release-review-example { font-size: 23px; }
 section.release-review-example h2 { margin-bottom: 22px; }

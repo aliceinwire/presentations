@@ -1,0 +1,6 @@
+# Ignore generated presentation outputs
+*.html
+*.pdf
+!LPC_2026_MC/examples/patchwork-series-1178390/report.html
+!OSSJ_2026/examples/CIP_Selftest_Report.html
+!OSSJ_2026/examples/Tree_Build_Status.html

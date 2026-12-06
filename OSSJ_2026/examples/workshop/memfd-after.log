@@ -1,0 +1,4 @@
+make: Entering directory '<workdir>/source/tools/testing/selftests/memfd'
+gcc-14 -D_FILE_OFFSET_BITS=64 -I../../../../include/uapi/ -I../../../../include/ -I../../../../usr/include/     memfd_test.c common.c  -o <workdir>/after/memfd_test
+gcc-14 -D_FILE_OFFSET_BITS=64 -I../../../../include/uapi/ -I../../../../include/ -I../../../../usr/include/     fuse_test.c common.c  -o <workdir>/after/fuse_test
+make: Leaving directory '<workdir>/source/tools/testing/selftests/memfd'

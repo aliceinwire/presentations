@@ -1,0 +1,150 @@
+/* @theme gyaru-2026 */
+@import 'default';
+section {
+  width: 1280px; height: 720px;
+  padding: 48px 64px 54px;
+  font-family: 'DejaVu Sans', sans-serif;
+  font-size: 27px; line-height: 1.40;
+  color: #301020;
+  background: linear-gradient(125deg, #fff8fc 0%, #fff2f8 67%, #ffd8eb 100%);
+  justify-content: flex-start;
+}
+h1, h2, h3 { color: #a60050; font-weight: 700; letter-spacing: -0.025em; }
+h2 { font-size: 43px; line-height: 1.15; margin: 0 0 28px; }
+h3 { font-size: 32px; line-height: 1.30; margin: 12px 0 22px; }
+p { margin: 12px 0; }
+strong { color: #8e0044; }
+a { color: #8e0044; text-decoration: underline; text-underline-offset: 4px; }
+ul, ol { margin-top: 8px; padding-left: 32px; }
+li { margin: 13px 0; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 0.81em; background: #f7dce9; color: #49142f; padding: 0.10em 0.22em; border-radius: 0; }
+pre { margin: 8px 0 22px; padding: 22px 26px; background: #2a1423; color: #fff1f8; border: none; border-radius: 0; line-height: 1.45; font-size: 22px; }
+pre code { color: #fff1f8; background: none; padding: 0; font-size: inherit; }
+pre code .hljs-string { color: #ffbddc; }
+pre code .hljs-keyword, pre code .hljs-built_in { color: #ffc7e3; }
+pre code .hljs-variable, pre code .hljs-template-variable, pre code .hljs-number { color: #ffc7e3; }
+pre code .hljs-comment { color: #d9b6c9; }
+table { display: table; width: 100%; margin: 12px 0 22px; border-collapse: collapse; font-size: 25px; }
+thead { border-bottom: 3px solid #bd3275; }
+th { background: transparent !important; color: #8e0044; font-weight: 700; }
+td, th { border: none; padding: 13px 16px; vertical-align: top; }
+tr { background: transparent !important; border-bottom: 1px solid #e5b5cc; }
+tbody tr:last-child { border-bottom: none; }
+td:first-child, th:first-child { padding-left: 0; }
+td:last-child, th:last-child { padding-right: 0; }
+section.table table { font-size: 24px; }
+section.compact table { font-size: 22px; }
+section.compact code { font-size: .80em; }
+section.code pre { font-size: 21px; }
+section.code > p, section.code > ul { font-size: 24px; }
+section.diagram p:has(img) { margin: 0; text-align: center; }
+section.diagram img { object-fit: contain; max-height: 420px; max-width: 100%; }
+section.diagram > p:last-of-type { font-size: 24px; }
+footer { position: absolute; bottom: 19px; left: 64px; font-size: 14px; color: #744458; }
+section::after { position: absolute; bottom: 18px; right: 48px; color: #744458; font-size: 16px; padding: 0; }
+.sources { position: absolute; left: 64px; right: 64px; bottom: 46px; font-size: 13px; color: #795466; line-height: 1.4; }
+.sources a { color: inherit; text-decoration: none; margin-right: 15px; white-space: nowrap; }
+section.title { background: linear-gradient(120deg, #fff1f9, #ffb6dc); justify-content: center; padding: 54px 72px; }
+section.title h1 { font-size: 76px; margin: 0 0 8px; line-height: 1.08; }
+section.title h3 { font-size: 35px; max-width: 1040px; margin: 8px 0 35px; }
+section.title p { font-size: 25px; }
+section.title p:first-of-type { font-size: 31px; margin-bottom: 0; }
+section.closing { background: linear-gradient(120deg, #fff1f9, #ffb6dc); }
+section.closing h2 { font-size: 54px; }
+section.closing p { font-size: 26px; margin-bottom: 20px; }
+section.takeaway p { margin: 24px 0; font-size: 29px; }
+section.references li { font-size: 24px; margin: 12px 0; }
+section.backup { background: #fff6fb; }
+section.report-request, section.report-example { font-size: 24px; }
+section.report-request table, section.report-example table { font-size: 23px; }
+section.report-example h3 { font-size: 29px; margin: 12px 0 18px; }
+.b4-capture { position: relative; width: 1060px; height: 410px; overflow: hidden; margin: 8px auto 12px; background: #262626; }
+.b4-capture img { position: absolute; width: 2187.66px; height: 1147.98px; max-width: none; left: -150.48px; top: -266.76px; }
+section:has(.b4-capture) > p { font-size: 24px; }
+/* Readable request and result examples, shared with the HTML companion. */
+section.plugin-example { font-size: 23px; }
+section.plugin-example, section.plugin-report { align-content: start; }
+section.plugin-example h2 { margin-bottom: 24px; }
+.chat-request { margin: 0 0 16px 100px; padding: 15px 24px; background: #f8dce9; border-radius: 18px 18px 4px 18px; }
+.chat-request p, .chat-response p { margin: 0; }
+.chat-label { font-size: 14px; font-weight: 700; letter-spacing: .08em; color: #835067; }
+.chat-request .chat-label, .chat-response .chat-label { margin-bottom: 7px; }
+.chat-response { padding: 20px 24px; background: #ffffff; border-left: 5px solid #bd3275; border-radius: 4px 14px 14px 4px; }
+.chat-response .chat-context { font-size: 20px; margin-bottom: 8px; color: #63354b; }
+.chat-response table { margin: 6px 0 14px; font-size: 23px; }
+.chat-response th, .chat-response td { padding: 10px 12px; border: none; }
+.chat-response th:first-child, .chat-response td:first-child { padding-left: 0; }
+.chat-response .chat-takeaway { font-size: 22px; line-height: 1.4; }
+.summary-results td, .summary-results th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.summary-results th:first-child { text-align: left; }
+.arm64-results th { text-align: left; }
+.arm64-results td:first-child { width: 78%; }
+.arm64-results code { font-size: 17px; background: transparent; padding: 0; }
+.arm64-results a { text-decoration-thickness: 1px; }
+.status-pass { color: #23634f; font-size: 17px; font-weight: 700; }
+section.plugin-builds .chat-response td, section.plugin-builds .chat-response th { padding-top: 6px; padding-bottom: 6px; }
+section.plugin-builds .chat-response table { font-size: 20px; }
+.chat-response .result-path { font-size: 21px; line-height: 1.4; margin: 8px 0 15px; }
+.chat-response .result-path code { background: transparent; padding: 0; }
+.chat-response .evidence-log { padding: 18px; margin: 0 0 16px; font-size: 17px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+section.plugin-report .chat-response h3 { margin-top: 4px; margin-bottom: 12px; }
+section.plugin-report .chat-response table { font-size: 22px; }
+section.plugin-report .chat-response > p:not(.chat-label) { font-size: 23px; margin-top: 15px; }
+section.plugin-report .report-link { font-size: 20px; margin-top: 18px; }
+
+.companion-web { display: none; }
+section.mcp-connection .mcp-url { margin: 20px 0 24px; padding: 18px 0; font-family: 'DejaVu Sans Mono', monospace; font-size: 34px; font-weight: 700; }
+section.mcp-connection .mcp-detail { font-size: 21px; color: #674052; }
+/* Evidence walkthroughs in the main talk and backup section. */
+section.workshop { font-size: 24px; }
+section.workshop h2 { margin-bottom: 22px; }
+section.workshop pre { font-size: 19px; padding: 18px 22px; line-height: 1.45; }
+section.workshop table { font-size: 24px; }
+section.workshop .identity { padding: 11px 18px; margin: 0 0 18px; border-left: 4px solid #bd3275; background: #f7e5ef; font-size: 17px; line-height: 1.65; }
+section.workshop .identity code { font-size: 16px; background: transparent; padding: 0; }
+section.workshop .workshop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 20px 0; }
+section.workshop .workshop-card { padding: 20px; background: #fff; border: 1px solid #e6bfd2; border-top: 5px solid #bd3275; }
+section.workshop .workshop-card h3 { font-size: 28px; margin: 0 0 18px; }
+section.workshop .workshop-card p { font-size: 22px; line-height: 1.5; }
+section.workshop .workshop-card code { font-size: 16px; overflow-wrap: anywhere; }
+section.workshop .small-note { font-size: 20px; line-height: 1.45; color: #674052; }
+section.workshop .chat-request { margin-left: 60px; padding: 14px 20px; }
+section.workshop .chat-response { padding: 16px 22px; }
+section.workshop .chat-response p { font-size: 22px; margin: 6px 0; }
+section.workshop .chat-label { font-size: 13px; }
+section.workshop .chat-response p.chat-label { font-size: 13px; }
+section.workshop .workshop-qr { display: grid; grid-template-columns: 320px 1fr; align-items: center; gap: 45px; margin-top: 20px; }
+section.workshop .workshop-qr img { width: 300px; height: 300px; }
+section.workshop .workshop-qr code { font-size: 20px; }
+@media print {
+  .companion-local { display: none; }
+  .companion-web { display: inline; }
+}
+
+/* Scope and outcomes of the selected kernel-tree samples. */
+section.tree-comparison { font-size: 22px; }
+section.tree-comparison h2 { margin-bottom: 20px; }
+section.tree-comparison table { font-size: 22px; margin: 8px 0 16px; }
+section.tree-comparison td, section.tree-comparison th { padding: 10px 12px; }
+section.tree-comparison td:first-child, section.tree-comparison th:first-child { padding-left: 0; width: 37%; }
+section.tree-comparison td:nth-child(2) { width: 34%; }
+section.tree-comparison code { font-size: 16px; }
+section.tree-comparison .sample-scope { font-size: 20px; margin-top: 10px; color: #674052; }
+
+/* Readable excerpt of the published release-review report. */
+section.release-review-example { font-size: 23px; }
+section.release-review-example h2 { margin-bottom: 22px; }
+.release-review-panel { background: #fff; border: 1px solid #d9e1e8; border-radius: 12px; padding: 20px 24px; color: #172b3a; }
+.release-review-panel .release-review-label { color: #526a7c; font-size: 17px; margin: 0 0 12px; }
+.release-review-status { background: #fff6dc; border: 1px solid #dfb965; border-radius: 8px; padding: 12px 16px; font-size: 22px; line-height: 1.45; }
+.release-review-status strong { color: #604513; }
+.release-review-panel .release-review-path { margin: 16px 0 10px; }
+.release-review-path code { font-size: 21px; background: transparent; padding: 0; color: #172b3a; }
+.release-review-panel table { margin: 8px 0 12px; font-size: 21px; }
+.release-review-panel th { color: #526a7c; }
+.release-review-panel thead { border-bottom: 2px solid #d9e1e8; }
+.release-review-panel th, .release-review-panel td { padding: 8px 12px; width: 50%; }
+.release-review-panel td { line-height: 1.65; }
+.release-review-panel td code { font-size: 16px; background: transparent; color: #172b3a; padding: 0; }
+.release-review-panel a { color: #075b80; }
+.release-review-panel .release-review-limit { font-size: 20px; margin: 10px 0 0; color: #526a7c; }

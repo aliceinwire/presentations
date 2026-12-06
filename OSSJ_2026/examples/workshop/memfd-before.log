@@ -1,0 +1,29 @@
+make: Entering directory '<workdir>/source/tools/testing/selftests/memfd'
+gcc-14 -D_FILE_OFFSET_BITS=64 -I../../../../include/uapi/ -I../../../../include/ -I../../../../usr/include/     memfd_test.c common.c  -o <workdir>/before/memfd_test
+memfd_test.c: In function 'mfd_assert_reopen_fd':
+memfd_test.c:64:14: error: implicit declaration of function 'open'; did you mean 'popen'? [-Wimplicit-function-declaration]
+   64 |         fd = open(path, O_RDWR);
+      |              ^~~~
+      |              popen
+memfd_test.c: In function 'mfd_assert_get_seals':
+memfd_test.c:90:13: error: implicit declaration of function 'fcntl' [-Wimplicit-function-declaration]
+   90 |         r = fcntl(fd, F_GET_SEALS);
+      |             ^~~~~
+memfd_test.c: In function 'mfd_assert_write':
+memfd_test.c:415:13: error: implicit declaration of function 'fallocate'; did you mean 'alloca'? [-Wimplicit-function-declaration]
+  415 |         r = fallocate(fd,
+      |             ^~~~~~~~~
+      |             alloca
+make: *** [../lib.mk:151: <workdir>/before/memfd_test] Error 1
+gcc-14 -D_FILE_OFFSET_BITS=64 -I../../../../include/uapi/ -I../../../../include/ -I../../../../usr/include/     fuse_test.c common.c  -o <workdir>/before/fuse_test
+fuse_test.c: In function 'mfd_assert_get_seals':
+fuse_test.c:68:13: error: implicit declaration of function 'fcntl' [-Wimplicit-function-declaration]
+   68 |         r = fcntl(fd, F_GET_SEALS);
+      |             ^~~~~
+fuse_test.c: In function 'main':
+fuse_test.c:262:14: error: implicit declaration of function 'open'; did you mean 'popen'? [-Wimplicit-function-declaration]
+  262 |         fd = open(argv[1], O_RDONLY | O_CLOEXEC);
+      |              ^~~~
+      |              popen
+make: *** [../lib.mk:151: <workdir>/before/fuse_test] Error 1
+make: Leaving directory '<workdir>/source/tools/testing/selftests/memfd'

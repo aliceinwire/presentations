@@ -1,0 +1,8 @@
+flowchart LR
+  KCI["kci-dev"] --> C["KernelCIClient"]
+  APP["Release review"] --> C
+  MCP["MCP"] --> C
+  C --> D["Results and history"]
+  C --> R["RegressionReport"]
+  D --> R
+  R --> O["Changes and source IDs"]

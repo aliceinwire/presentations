@@ -472,23 +472,31 @@ Recorded comparison and full hashes: https://github.com/aliceinwire/presentation
 
 <!-- _class: table -->
 
-## Compare the same work on both revisions
+## Match comparable results to find regressions
 
-`base` and `head` identify the revisions.
+Fewer failures can simply mean fewer results.
 
-Each execution is matched using:
+Illustrative comparisons of a baseline and a candidate:
 
-| Identity dimension | Fields |
-| :--- | :--- |
-| Result scope | Kind and origin |
-| Build environment | Platform, architecture, compiler, configuration |
-| Test selection | Test path |
+| Baseline (`base`) | Candidate (`head`) | Interpretation |
+| :--- | :--- | :--- |
+| PASS | FAIL | Regression candidate |
+| FAIL | FAIL | Failure already present |
+| FAIL | No comparable result | Cannot claim a fix |
 
-Result IDs remain attached as links back to the evidence.
+Match **test path, kind and origin**, plus the **build environment**.
+
+Environment: platform, architecture, compiler and configuration.
 
 <div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/libs/regression.py">Identity implementation</a></div>
 
 <!--
+The previous slide showed a lower failure count that still contained a regression candidate. Totals alone cannot tell us whether the candidate improved: fewer failed results may reflect fewer observations. Matching lets us ask whether a comparable result changed between the baseline and candidate revisions.
+
+The three rows are illustrative comparisons. A matching PASS followed by FAIL identifies a regression candidate to investigate. FAIL on both revisions means a failure was already present, without proving that both failures have the same cause. A baseline FAIL with no comparable candidate result does not establish a fix. Missing results can reflect unfinished jobs, changed coverage or unavailable records; they do not by themselves prove that a test never ran.
+
+These examples introduce the comparison. History can refine its classification, as the next slide explains. The result labels remain investigation signals, without establishing that the new revision caused the failure.
+
 The release totals combine different observation sets. A test with the same short name on another board or configuration is not an interchangeable observation.
 
 Comparing only a test name would mix unrelated environments. The shared report keeps the result kind, origin, platform, architecture, compiler, configuration and path. Builds, boots and tests are processed separately. Within each kind, the remaining identity fields determine the comparison groups.

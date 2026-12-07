@@ -228,9 +228,15 @@ The useful next step is to match individual observations. That is how the report
 Sources:
 Recorded comparison and full hashes: https://github.com/aliceinwire/presentations/blob/a8999eae0c9ddc168a485a1e7f9961880189f60b/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json
 
-## 15. Compare the same work on both revisions
+## 15. Match comparable results to find regressions
 
 Timing: 16:10-17:15
+
+The previous slide showed a lower failure count that still contained a regression candidate. Totals alone cannot tell us whether the candidate improved: fewer failed results may reflect fewer observations. Matching lets us ask whether a comparable result changed between the baseline and candidate revisions.
+
+The three rows are illustrative comparisons. A matching PASS followed by FAIL identifies a regression candidate to investigate. FAIL on both revisions means a failure was already present, without proving that both failures have the same cause. A baseline FAIL with no comparable candidate result does not establish a fix. Missing results can reflect unfinished jobs, changed coverage or unavailable records; they do not by themselves prove that a test never ran.
+
+These examples introduce the comparison. History can refine its classification, as the next slide explains. The result labels remain investigation signals, without establishing that the new revision caused the failure.
 
 The release totals combine different observation sets. A test with the same short name on another board or configuration is not an interchangeable observation.
 

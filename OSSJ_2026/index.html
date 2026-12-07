@@ -331,32 +331,37 @@ CIP <code>bd8b111</code> compared with mainline <code>d14d00a</code></p>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="15" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="table" data-theme="gyaru-2026" data-lang="en" lang="en" class="table" data-marpit-pagination="15" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:table;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="71" data-size="16:9">
-<h2 id="compare-the-same-work-on-both-revisions">Compare the same work on both revisions</h2>
-<p><code>base</code> and <code>head</code> identify the revisions.</p>
-<p>Each execution is matched using:</p>
+<h2 id="match-comparable-results-to-find-regressions">Match comparable results to find regressions</h2>
+<p>Fewer failures can simply mean fewer results.</p>
+<p>Illustrative comparisons of a baseline and a candidate:</p>
 <table>
 <thead>
 <tr>
-<th style="text-align:left">Identity dimension</th>
-<th style="text-align:left">Fields</th>
+<th style="text-align:left">Baseline (<code>base</code>)</th>
+<th style="text-align:left">Candidate (<code>head</code>)</th>
+<th style="text-align:left">Interpretation</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left">Result scope</td>
-<td style="text-align:left">Kind and origin</td>
+<td style="text-align:left">PASS</td>
+<td style="text-align:left">FAIL</td>
+<td style="text-align:left">Regression candidate</td>
 </tr>
 <tr>
-<td style="text-align:left">Build environment</td>
-<td style="text-align:left">Platform, architecture, compiler, configuration</td>
+<td style="text-align:left">FAIL</td>
+<td style="text-align:left">FAIL</td>
+<td style="text-align:left">Failure already present</td>
 </tr>
 <tr>
-<td style="text-align:left">Test selection</td>
-<td style="text-align:left">Test path</td>
+<td style="text-align:left">FAIL</td>
+<td style="text-align:left">No comparable result</td>
+<td style="text-align:left">Cannot claim a fix</td>
 </tr>
 </tbody>
 </table>
-<p>Result IDs remain attached as links back to the evidence.</p>
+<p>Match <strong>test path, kind and origin</strong>, plus the <strong>build environment</strong>.</p>
+<p>Environment: platform, architecture, compiler and configuration.</p>
 <div class="sources"><a href="https://github.com/kernelci/kci-dev/blob/121e45044c50de414b6112bd9ead415e77ba9673/kcidev/libs/regression.py">Identity implementation</a></div>
 <footer>Arisu Tachibana / Open Source Summit Japan 2026</footer>
 </section>
@@ -1832,7 +1837,13 @@ The identity-based comparison retained one regression candidate. It also contain
 The useful next step is to match individual observations. That is how the report finds the regression candidate hidden by the improved total.
 
 Sources:
-Recorded comparison and full hashes: https://github.com/aliceinwire/presentations/blob/a8999eae0c9ddc168a485a1e7f9961880189f60b/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json</p></div><div class="bespoke-marp-note" data-index="14" tabindex="0"><p>The release totals combine different observation sets. A test with the same short name on another board or configuration is not an interchangeable observation.
+Recorded comparison and full hashes: https://github.com/aliceinwire/presentations/blob/a8999eae0c9ddc168a485a1e7f9961880189f60b/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json</p></div><div class="bespoke-marp-note" data-index="14" tabindex="0"><p>The previous slide showed a lower failure count that still contained a regression candidate. Totals alone cannot tell us whether the candidate improved: fewer failed results may reflect fewer observations. Matching lets us ask whether a comparable result changed between the baseline and candidate revisions.
+
+The three rows are illustrative comparisons. A matching PASS followed by FAIL identifies a regression candidate to investigate. FAIL on both revisions means a failure was already present, without proving that both failures have the same cause. A baseline FAIL with no comparable candidate result does not establish a fix. Missing results can reflect unfinished jobs, changed coverage or unavailable records; they do not by themselves prove that a test never ran.
+
+These examples introduce the comparison. History can refine its classification, as the next slide explains. The result labels remain investigation signals, without establishing that the new revision caused the failure.
+
+The release totals combine different observation sets. A test with the same short name on another board or configuration is not an interchangeable observation.
 
 Comparing only a test name would mix unrelated environments. The shared report keeps the result kind, origin, platform, architecture, compiler, configuration and path. Builds, boots and tests are processed separately. Within each kind, the remaining identity fields determine the comparison groups.
 

@@ -103,12 +103,12 @@
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-paginate="true" data-footer="Arisu Tachibana – LPC 2025" data-theme="gyaru" lang="C" data-marpit-pagination="9" style="--paginate:true;--footer:Arisu Tachibana – LPC 2025;--theme:gyaru;" data-marpit-pagination-total="16">
 <h2 id="triggering-builds-with-job-filter">Triggering builds with job filter</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">kci-dev checkout \
-  --giturl https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git \
-  --branch master \
-  --tipoftree \
-  --job-filter baseline-arm64-foundriesio \
-  --watch \
-  --<span class="hljs-built_in">test</span> crit
+  <span class="hljs-attr">--giturl</span> https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git \
+  <span class="hljs-attr">--branch</span> master \
+  <span class="hljs-attr">--tipoftree</span> \
+  <span class="hljs-attr">--job-filter</span> baseline-arm64-foundriesio \
+  <span class="hljs-attr">--watch</span> \
+  <span class="hljs-attr">--test</span> crit
 Retrieving latest commit on tree: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git branch: master
 Commit to checkout: d358e5254674b70f34c847715ca509e46eb81e6f
 OK

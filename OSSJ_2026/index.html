@@ -469,11 +469,11 @@ Required coverage remains <strong>not assessed</strong>.</p>
 <p>Use the <strong>same baseline and candidate</strong> as the release-review report.</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">gate_status=0
 kci-dev results gate \
-  --giturl https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git \
-  --branch linux-6.6.y --origin maestro \
-  --base 79643295eba17affbd16ca97f3ef04c90266b28c \
-  --<span class="hljs-built_in">head</span> a91a6aa9253c64936f0bd8273a2a3c11522ec9c3 \
-  --fail-on regression --format json \
+  <span class="hljs-attr">--giturl</span> https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git \
+  <span class="hljs-attr">--branch</span> linux-6.6.y <span class="hljs-attr">--origin</span> maestro \
+  <span class="hljs-attr">--base</span> 79643295eba17affbd16ca97f3ef04c90266b28c \
+  <span class="hljs-attr">--head</span> a91a6aa9253c64936f0bd8273a2a3c11522ec9c3 \
+  <span class="hljs-attr">--fail-on</span> regression <span class="hljs-attr">--format</span> json \
   &gt; gate-report.json || gate_status=$?
 </code></pre>
 <p>Observed: <strong>1 regression candidate</strong> · <code>incomplete: false</code> · <strong>exit 1</strong>.</p>
@@ -493,10 +493,10 @@ Retain the JSON; check required coverage and job completion separately.</p>
 <h2 id="when-a-patch-has-no-results-yet">When a patch has no results yet</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">kci-patchwork run \
   <span class="hljs-string">&#x27;https://patchwork.kernel.org/series/1178390/&#x27;</span> \
-  --config ~/.config/kci-dev/kci-dev.toml \
-  --instance staging \
-  --checkout <span class="hljs-string">&quot;<span class="hljs-variable">$BASE_NODE</span>&quot;</span> \
-  --job kbuild-gcc-14-arm64-510-cip
+  <span class="hljs-attr">--config</span> ~/.config/kci-dev/kci-dev.toml \
+  <span class="hljs-attr">--instance</span> staging \
+  <span class="hljs-attr">--checkout</span> <span class="hljs-string">&quot;<span class="hljs-variable">$BASE_NODE</span>&quot;</span> \
+  <span class="hljs-attr">--job</span> kbuild-gcc-14-arm64-510-cip
 </code></pre>
 <p>Preparation saves ordered patches and a manifest.<br />
 Adding <code>--submit</code> requests submission and watching.</p>
@@ -570,9 +570,9 @@ The integration imports <code>KernelCIClient</code> from kci-dev v0.1.13.</p>
 <div class="identity">stable-rc / <code>linux-6.6.y</code> / origin <code>maestro</code><br />Commit <code>b0c1855e4ea966753189f251d526cdd52d3372f9</code><br />Selected result <code>maestro:6b12a6581849c4b872a1cc88</code></div>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-sh">COMMIT=b0c1855e4ea966753189f251d526cdd52d3372f9
 REPO=https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
-kci-dev results summary --origin maestro --giturl <span class="hljs-string">&quot;<span class="hljs-variable">$REPO</span>&quot;</span> \
-  --branch linux-6.6.y --commit <span class="hljs-string">&quot;<span class="hljs-variable">$COMMIT</span>&quot;</span> --json
-kci-dev results <span class="hljs-built_in">test</span> --<span class="hljs-built_in">id</span> maestro:6b12a6581849c4b872a1cc88 --json
+kci-dev results summary <span class="hljs-attr">--origin</span> maestro <span class="hljs-attr">--giturl</span> <span class="hljs-string">&quot;<span class="hljs-variable">$REPO</span>&quot;</span> \
+  <span class="hljs-attr">--branch</span> linux-6.6.y <span class="hljs-attr">--commit</span> <span class="hljs-string">&quot;<span class="hljs-variable">$COMMIT</span>&quot;</span> <span class="hljs-attr">--json</span>
+kci-dev results <span class="hljs-built_in">test</span> <span class="hljs-attr">--id</span> maestro:6b12a6581849c4b872a1cc88 <span class="hljs-attr">--json</span>
 </code></pre>
 <table>
 <thead>
@@ -681,10 +681,10 @@ kci-dev results <span class="hljs-built_in">test</span> --<span class="hljs-buil
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">from</span> kcidev <span class="hljs-keyword">import</span> KernelCIClient
 
 client = KernelCIClient()
-data = client.get_summary(<span class="hljs-string">&quot;maestro&quot;</span>, REPO, <span class="hljs-string">&quot;linux-6.6.y&quot;</span>, COMMIT)
+data = client.<span class="hljs-title function_ invoke__">get_summary</span>(<span class="hljs-string">&quot;maestro&quot;</span>, REPO, <span class="hljs-string">&quot;linux-6.6.y&quot;</span>, COMMIT)
 <span class="hljs-keyword">for</span> kind <span class="hljs-keyword">in</span> (<span class="hljs-string">&quot;builds&quot;</span>, <span class="hljs-string">&quot;boots&quot;</span>, <span class="hljs-string">&quot;tests&quot;</span>):
     counts = data[<span class="hljs-string">&quot;summary&quot;</span>][kind][<span class="hljs-string">&quot;status&quot;</span>]
-    <span class="hljs-built_in">print</span>(kind, {k: v <span class="hljs-keyword">for</span> k, v <span class="hljs-keyword">in</span> counts.items() <span class="hljs-keyword">if</span> v})
+    <span class="hljs-built_in">print</span>(kind, {k: v <span class="hljs-keyword">for</span> k, v <span class="hljs-keyword">in</span> counts.<span class="hljs-title function_ invoke__">items</span>() <span class="hljs-keyword">if</span> v})
 </code></pre>
 <p>Actual output, 6 December 2026:</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-text">builds {&#x27;PASS&#x27;: 46, &#x27;FAIL&#x27;: 3}
@@ -1337,8 +1337,8 @@ checkout = <span class="hljs-built_in">dict</span>(
     commit=<span class="hljs-string">&quot;bd8b111cdf1d9897bf4d826b7305a9c16bfe5f71&quot;</span>,
 )
 client = KernelCIClient()
-missing = client.get_missing_issues(**checkout, kind=<span class="hljs-string">&quot;all&quot;</span>)
-new = client.get_new_issues(**checkout)
+missing = client.<span class="hljs-title function_ invoke__">get_missing_issues</span>(**checkout, kind=<span class="hljs-string">&quot;all&quot;</span>)
+new = client.<span class="hljs-title function_ invoke__">get_new_issues</span>(**checkout)
 </code></pre>
 <p>Shared checkout reports return Python lists.<br />
 Lookup failures raise <code>KciDevError</code>.</p>
@@ -1425,10 +1425,10 @@ Lookup failures raise <code>KciDevError</code>.</p>
 <h2 id="backup-keep-the-gate-report-and-exit-code">Backup: keep the gate report and exit code</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">gate_status=0
 kci-dev results gate \
-  --giturl <span class="hljs-string">&quot;<span class="hljs-variable">$KERNEL_REPO</span>&quot;</span> --branch <span class="hljs-string">&quot;<span class="hljs-variable">$KERNEL_BRANCH</span>&quot;</span> \
-  --base <span class="hljs-string">&quot;<span class="hljs-variable">$BASE_COMMIT</span>&quot;</span> --<span class="hljs-built_in">head</span> <span class="hljs-string">&quot;<span class="hljs-variable">$HEAD_COMMIT</span>&quot;</span> \
-  --fail-on regression,missing \
-  --format json &gt; gate-report.json || gate_status=$?
+  <span class="hljs-attr">--giturl</span> <span class="hljs-string">&quot;<span class="hljs-variable">$KERNEL_REPO</span>&quot;</span> <span class="hljs-attr">--branch</span> <span class="hljs-string">&quot;<span class="hljs-variable">$KERNEL_BRANCH</span>&quot;</span> \
+  <span class="hljs-attr">--base</span> <span class="hljs-string">&quot;<span class="hljs-variable">$BASE_COMMIT</span>&quot;</span> <span class="hljs-attr">--head</span> <span class="hljs-string">&quot;<span class="hljs-variable">$HEAD_COMMIT</span>&quot;</span> \
+  <span class="hljs-attr">--fail-on</span> regression,missing \
+  <span class="hljs-attr">--format</span> json &gt; gate-report.json || gate_status=$?
 <span class="hljs-comment"># Archive gate-report.json in your CI before exiting.</span>
 <span class="hljs-built_in">exit</span> <span class="hljs-string">&quot;<span class="hljs-variable">$gate_status</span>&quot;</span>
 </code></pre>
@@ -1580,9 +1580,9 @@ Hardware results cover the last 7 days, with status and lab filters.</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="65" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="code backup" data-theme="gyaru-2026" data-lang="en" lang="en" class="code backup" data-marpit-pagination="65" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:code backup;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="71" data-size="16:9">
 <h2 id="backup-local-mcp-setup">Backup: local MCP setup</h2>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">python3 -m venv .venv
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">python3 <span class="hljs-attr">-m</span> venv .venv
 . .venv/bin/activate
-python -m pip install <span class="hljs-string">&#x27;kci-dev[mcp]==0.1.13&#x27;</span>
+python <span class="hljs-attr">-m</span> pip install <span class="hljs-string">&#x27;kci-dev[mcp]==0.1.13&#x27;</span>
 kci-dev mcp
 </code></pre>
 <p>Register the command as a stdio server in a compatible MCP client.</p>
@@ -1595,8 +1595,8 @@ Its MCP extra requires <strong>MCP 1.30+ within 1.x</strong> for Pydantic 2.14 c
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="66" data-paginate="true" data-footer="Arisu Tachibana / Open Source Summit Japan 2026" data-class="code backup" data-theme="gyaru-2026" data-lang="en" lang="en" class="code backup" data-marpit-pagination="66" style="--paginate:true;--footer:Arisu Tachibana / Open Source Summit Japan 2026;--class:code backup;--theme:gyaru-2026;--lang:en;" data-marpit-pagination-total="71" data-size="16:9">
 <h2 id="backup-b4-result-links-and-test-requests">Backup: b4 result links and test requests</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">b4 review kernelci-link <span class="hljs-string">&quot;<span class="hljs-variable">$SERIES_URL</span>&quot;</span> \
-  --git-url <span class="hljs-string">&quot;<span class="hljs-variable">$TESTED_REPO</span>&quot;</span> --branch <span class="hljs-string">&quot;<span class="hljs-variable">$TESTED_BRANCH</span>&quot;</span> \
-  --commit <span class="hljs-string">&quot;<span class="hljs-variable">$TESTED_COMMIT</span>&quot;</span>
+  <span class="hljs-attr">--git-url</span> <span class="hljs-string">&quot;<span class="hljs-variable">$TESTED_REPO</span>&quot;</span> <span class="hljs-attr">--branch</span> <span class="hljs-string">&quot;<span class="hljs-variable">$TESTED_BRANCH</span>&quot;</span> \
+  <span class="hljs-attr">--commit</span> <span class="hljs-string">&quot;<span class="hljs-variable">$TESTED_COMMIT</span>&quot;</span>
 b4 review tui
 </code></pre>
 <ul>

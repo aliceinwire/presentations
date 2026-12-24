@@ -132,7 +132,7 @@
 </ul>
 </li>
 </ul>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">$ kci-dev checkout --giturl https://git.kernel.org/pub/scm/linux/kernel/git/cip/linux-cip.git --branch linux-6.1.y-cip --tipoftree
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">$ kci-dev checkout <span class="hljs-attr">--giturl</span> https://git.kernel.org/pub/scm/linux/kernel/git/cip/linux-cip.git <span class="hljs-attr">--branch</span> linux-6.1.y-cip <span class="hljs-attr">--tipoftree</span>
 No job filter defined. All <span class="hljs-built_in">jobs</span> will be triggered!
 Retrieving latest commit on tree: https://git.kernel.org/pub/scm/linux/kernel/git/cip/linux-cip.git branch: linux-6.1.y-cip
 Commit to checkout: 81cb6c23dfa8aae5f1aa5f7a1f9518946503fc15
@@ -228,17 +228,17 @@ checkout_nodeid: 6937035a93bfb52307cd26b2
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="17" data-paginate="true" data-footer="Arisu Tachibana – OSS Japan 2025" data-class="highlight" data-theme="gyaru" lang="C" class="highlight" data-marpit-pagination="17" style="--paginate:true;--footer:Arisu Tachibana – OSS Japan 2025;--class:highlight;--theme:gyaru;" data-marpit-pagination-total="36">
 <h2 id="kci-dev-what-you-can-do-today">kci-dev: What You Can Do Today</h2>
 <p>Dashboard (<code>results</code>) commands</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">kci-dev results summary --giturl &lt;git url&gt; --branch &lt;branch&gt; --<span class="hljs-built_in">history</span>
-kci-dev results compare --giturl &lt;git url&gt; --branch &lt;branch&gt; &lt;older&gt; &lt;newer&gt;
-kci-dev results hardware summary --name &lt;vendor,board&gt; --origin maestro --json
-kci-dev results tests --giturl &lt;git url&gt; --branch &lt;branch&gt; --commit &lt;sha&gt; --filter filter.yaml
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">kci-dev results summary <span class="hljs-attr">--giturl</span> &lt;git url&gt; <span class="hljs-attr">--branch</span> &lt;branch&gt; <span class="hljs-attr">--history</span>
+kci-dev results compare <span class="hljs-attr">--giturl</span> &lt;git url&gt; <span class="hljs-attr">--branch</span> &lt;branch&gt; &lt;older&gt; &lt;newer&gt;
+kci-dev results hardware summary <span class="hljs-attr">--name</span> &lt;vendor,board&gt; <span class="hljs-attr">--origin</span> maestro <span class="hljs-attr">--json</span>
+kci-dev results tests <span class="hljs-attr">--giturl</span> &lt;git url&gt; <span class="hljs-attr">--branch</span> &lt;branch&gt; <span class="hljs-attr">--commit</span> &lt;sha&gt; <span class="hljs-attr">--filter</span> filter.yaml
 </code></pre>
 <p>Maestro commands (trigger commands need config/token)</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">kci-dev checkout --branch &lt;branch&gt; --giturl &lt;git url&gt; --commit &lt;sha&gt; --job-filter &lt;regex&gt; --watch
-kci-dev testretry --nodeid &lt;node-id&gt;
-kci-dev watch --nodeid &lt;node-id&gt; --job-filter &lt;regex&gt;
-kci-dev maestro validate builds --all-checkouts --days 7 --table-output
-kci-dev maestro results --nodeid &lt;node-id&gt; --json
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">kci-dev checkout <span class="hljs-attr">--branch</span> &lt;branch&gt; <span class="hljs-attr">--giturl</span> &lt;git url&gt; <span class="hljs-attr">--commit</span> &lt;sha&gt; <span class="hljs-attr">--job-filter</span> &lt;regex&gt; <span class="hljs-attr">--watch</span>
+kci-dev testretry <span class="hljs-attr">--nodeid</span> &lt;node-id&gt;
+kci-dev watch <span class="hljs-attr">--nodeid</span> &lt;node-id&gt; <span class="hljs-attr">--job-filter</span> &lt;regex&gt;
+kci-dev maestro validate builds <span class="hljs-attr">--all-checkouts</span> <span class="hljs-attr">--days</span> 7 <span class="hljs-attr">--table-output</span>
+kci-dev maestro results <span class="hljs-attr">--nodeid</span> &lt;node-id&gt; <span class="hljs-attr">--json</span>
 </code></pre>
 <footer>Arisu Tachibana – OSS Japan 2025</footer>
 </section>
@@ -506,14 +506,14 @@ kci-dev config     <span class="hljs-comment"># writes ~/.config/kci-dev/kci-dev
 
 <span class="hljs-comment"># Morning health check</span>
 kci-dev results summary \
-  --giturl https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git \
-  --branch master \
-  --<span class="hljs-built_in">history</span>
+  <span class="hljs-attr">--giturl</span> https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git \
+  <span class="hljs-attr">--branch</span> master \
+  <span class="hljs-attr">--history</span>
 
 kci-dev results hardware summary \
-  --name mediatek,mt8195 \
-  --origin maestro \
-  --json
+  <span class="hljs-attr">--name</span> mediatek,mt8195 \
+  <span class="hljs-attr">--origin</span> maestro \
+  <span class="hljs-attr">--json</span>
 
 </code></pre>
 <footer>Arisu Tachibana – OSS Japan 2025</footer>
@@ -521,16 +521,16 @@ kci-dev results hardware summary \
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="36" data-paginate="true" data-footer="Arisu Tachibana – OSS Japan 2025" data-theme="gyaru" lang="C" data-marpit-pagination="36" style="--paginate:true;--footer:Arisu Tachibana – OSS Japan 2025;--theme:gyaru;" data-marpit-pagination-total="36">
 <h2 id="demo-from-dashboard-noise-to-a-focused-terminal-workflow-2">Demo: from dashboard noise to a focused terminal workflow #2</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash"><span class="hljs-comment"># Investigate a failure</span>
-kci-dev results boot --<span class="hljs-built_in">id</span> maestro:&lt;boot-node-id&gt; --download-logs | less
+kci-dev results boot <span class="hljs-attr">--id</span> maestro:&lt;boot-node-id&gt; <span class="hljs-attr">--download-logs</span> | less
 
 <span class="hljs-comment"># Retry if needed</span>
-kci-dev testretry --nodeid &lt;node-id&gt;
+kci-dev testretry <span class="hljs-attr">--nodeid</span> &lt;node-id&gt;
 
 <span class="hljs-comment"># Look at raw Maestro nodes when needed</span>
-kci-dev maestro results --nodeid &lt;node-id&gt; --json
+kci-dev maestro results <span class="hljs-attr">--nodeid</span> &lt;node-id&gt; <span class="hljs-attr">--json</span>
 
 <span class="hljs-comment"># (Optional) validate that dashboard &amp; Maestro agree for the last week</span>
-kci-dev maestro validate builds --all-checkouts --days 7 --table-output
+kci-dev maestro validate builds <span class="hljs-attr">--all-checkouts</span> <span class="hljs-attr">--days</span> 7 <span class="hljs-attr">--table-output</span>
 </code></pre>
 <footer>Arisu Tachibana – OSS Japan 2025</footer>
 </section>

@@ -8,43 +8,32 @@ style: |
   section {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: 62px 72px;
-    font: 30px/1.65 "Noto Sans CJK JP", "Hiragino Sans", sans-serif;
+    justify-content: center;
+    gap: 56px;
+    padding: 64px 88px;
+    font: 36px/1.6 "Noto Sans CJK JP", "Hiragino Sans", sans-serif;
     color: #301020;
     background: linear-gradient(125deg, #fff8fc, #fff2f8 70%, #ffd8eb);
   }
   p { margin: 0; }
-  code { background: transparent; padding: 0; color: inherit; }
-  strong, th { color: #99004a; }
-  table {
-    display: table;
-    width: 100%;
-    margin: 0;
-    font-size: 28px;
-    font-variant-numeric: tabular-nums;
-  }
-  table tr, table tr:nth-child(even) { background: transparent; border: 0; }
-  table th, table td { padding: 12px 0; border: 0; border-bottom: 1px solid #e5b5cc; }
-  table th { border-bottom: 3px solid #bd3275; }
-  th:first-child { width: 49%; }
-  th:last-child { width: 23%; }
+  strong { color: #99004a; }
+  p:first-child strong { font-size: 1.5em; margin-right: 0.12em; }
 ---
 
-KernelCI は CIP のセルフテスト `memfd` のビルドを **PASS** と記録した\
-ログには**コンパイルエラー**が残り、実行ファイル `memfd_test` は生成されなかった
+CIP カーネルのテスト準備で、KernelCI が「成功」とした\
+**62件のうち8件**でエラーが起きていた
 
-| 調査したビルド（ARM64、GCC 14） | PASS 判定のスイート数 | うちビルド失敗 |
-| :--- | ---: | ---: |
-| CIP v5.10.275-cip80 | 62件 | **8件** |
-| stable v5.10.276 | 62件 | **8件** |
-| stable-rc linux-6.6.y | 90件 | **3件** |
+例えば、テストを起動するファイルはあったが、\
+**テスト本体が作られていなかった**
 
-誤判定を防ぐため、kernelci-core でテストスイートごとに\
-**ビルドとインストールの成否**を個別に記録する仕組みを提案した
+途中の失敗を見逃さないよう、プログラムの作成と\
+インストールの結果を別々に記録する仕組みを提案した
 
 <!--
-各ツリーで調べたのは1ビルドずつで、テストの実行結果とは区別する
+CIP v5.10.275-cip80（ARM64、GCC 14）の1回のビルドで、セルフテストのビルド結果が PASS だった62スイートのうち、8スイートで一部のターゲットが失敗した
+memfd ではスクリプトが残っていたが、コンパイルに失敗した memfd_test の実行ファイルはなかった
+ここでの PASS はビルドに対する判定で、実機でのテスト結果はこの記録からは分からない
+kernelci-core の改善案では、スイートごとにビルドとインストールの終了状態を記録する
 
 出典
 - https://aliceinwire.github.io/presentations/OSSJ_2026/examples/CIP_Selftest_Report.html
@@ -54,21 +43,21 @@ KernelCI は CIP のセルフテスト `memfd` のビルドを **PASS** と記�
 
 ---
 
-linux-6.6.y ではテストの失敗が**142件減った**が、\
-同じ条件のテストを個別に比べると、**リグレッションの候補が1件**見つかった
+Linux 6.6 系では、テストの失敗が\
+**1,093件から951件**に減った
 
-| テスト結果（2026年10月5日の比較） | 比較元 | 比較先 |
-| :--- | ---: | ---: |
-| テスト総数 | 5,873件 | 7,380件 |
-| 失敗件数 | 1,093件 | 951件 |
-| ウォッチドッグのタイムアウト値の取得 | PASS | **FAIL** |
+ところが、同じ機種と設定で一つずつ比べると、\
+**前回は成功し、今回は失敗したテストが1件**見つかった
 
-kci-dev の Python API で、機種やビルド設定をそろえて結果を自動比較できる\
-MCP 経由で失敗したテストのログを取得し、原因を調べられる
+kci-dev でこの比較を自動化すれば、\
+開発者はまず、その1件のログから原因を調べられる
 
 <!--
-2026年10月5日の比較で、wdt-get-timeout が PASS から FAIL に変わった
-この結果だけでは、どの変更が原因かは特定できない
+2026年10月5日に linux-6.6.y の2つのコミットを比較した例
+テストの総数も5,873件から7,380件に変わっている
+機種やビルド設定が一致する結果を照合すると、ウォッチドッグのタイムアウト値を取得する wdt-get-timeout が PASS から FAIL に変わった
+これはリグレッションの候補で、原因を特定するにはログの確認や再現が必要になる
+kci-dev の Python API で結果を比較し、MCP 経由で対象のログを確認できる
 
 出典
 - https://github.com/aliceinwire/presentations/blob/e0a8e6ab03609dd8afc594c81653ad5bcd5ab01d/LPC_2026_MC/notes/evidence/release-review-2026-10-05.json

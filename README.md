@@ -27,6 +27,10 @@ The Markdown comments contain the speaker notes. A separate copy and build
 instructions are in `OSSJ_2026/notes/`. The report is available in Markdown and
 HTML under `OSSJ_2026/examples/` and is published alongside the slides.
 
+The [two-slide Japanese summary](OSSJ_2026_Summary_JA/) builds separately
+with `make -C OSSJ_2026_Summary_JA`. PDF export needs a Japanese font
+such as Noto Sans CJK JP.
+
 ## LPC 2026
 
 `LPC_2026_MC/` contains the kci-dev presentation for the Kernel Testing &
